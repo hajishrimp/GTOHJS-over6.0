@@ -1,0 +1,237 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.141'
+    id 'org.jetbrains.kotlin.jvm' version '2.3.20'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def dev33Mods = file(providers.gradleProperty('dev33ModsDir')
+        .orElse(providers.environmentVariable('GTOHJS_DEV33_MODS'))
+        .getOrElse('libs/dev33'))
+def dev33ReferenceDir = providers.gradleProperty('dev33ReferenceDir')
+def dev33RecipeSearch = files({
+    zipTree(new File(dev33Mods, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')).matching {
+        include 'META-INF/jarjar/RecipeSearch-26.8.4.jar'
+    }.singleFile
+})
+def dev33FastCollection = files({
+    zipTree(new File(dev33Mods, 'leanobject-1.20-26.11.1-forge.jar')).matching {
+        include 'META-INF/jarjar/FastCollection-26.11.1.jar'
+    }.singleFile
+})
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    parchment {
+        minecraftVersion = parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+    }
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+        client {
+            client()
+            gameDirectory.set(file('run/client'))
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        }
+        server {
+            server()
+            gameDirectory.set(file('run/server'))
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+repositories {
+    // Keep the exact pack JARs as modules so LegacyForge handles SRG remapping.
+    exclusiveContent {
+        forRepository { flatDir { dirs dev33Mods } }
+        filter { includeGroup 'gtohjs.dev33' }
+    }
+    if (dev33ReferenceDir.isPresent()) {
+        exclusiveContent {
+            forRepository { flatDir { dirs file(dev33ReferenceDir.get()) } }
+            filter { includeGroup 'gtohjs.dev33.reference' }
+        }
+    }
+    mavenCentral()
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+    gradlePluginPortal()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    maven { url = 'https://maven.parchmentmc.org' }
+    maven { url = 'https://maven.theillusivec4.top/' }
+}
+
+dependencies {
+    modCompileOnly 'gtohjs.dev33:appliedenergistics2-forge-1.20.1:15.2611.17'
+    compileOnly dev33RecipeSearch
+    compileOnly dev33FastCollection
+    modCompileOnly 'gtohjs.dev33:Jade-1.20.1-Forge:11.13.3'
+    modCompileOnly 'gtohjs.dev33:curios-forge:5.14.1+1.20.1'
+    modCompileOnly 'gtohjs.dev33:datasynclib-forge-1.20.1:26.11.2'
+    modCompileOnly 'gtohjs.dev33:extendedae-forge-1.20.1:1.26.1107'
+    modCompileOnly 'gtohjs.dev33:gtoutils-forge-1.20.1:26.11.7'
+    modCompileOnly 'gtohjs.dev33:gtorenders-forge-1.20.1:26.10.5'
+    modImplementation 'gtohjs.dev33:configuration-forge:3.1.1-1.20.1'
+    modImplementation 'gtohjs.dev33:ldlib-forge-1.20.1:1.0.52.a'
+    modImplementation 'gtohjs.dev33:gtceu-1.20.1-forge-1.20.1:26.11.26'
+    if (dev33ReferenceDir.isPresent()) {
+        modCompileOnly 'gtohjs.dev33.reference:gtocore-dev33-compile-reference:26.11.10'
+    } else {
+        modCompileOnly 'gtohjs.dev33:gtocore-forge-1.20.1:26.11.10'
+    }
+    // Match GTOCore's Kotlin ABI; the runtime is supplied by the GTO client/Kotlin-for-Forge setup.
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.3.20'
+    testImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.3.20'
+}
+
+// Match GTOHJS on GTO 0.5.6. Most Kotlin modules sit beside Java entry points,
+// while the small Kotlin-only source tree keeps its existing paths.
+// Compile Kotlin before Java so existing @JvmStatic entry points stay available.
+sourceSets.main.kotlin.srcDirs = ['src/main/kotlin', 'src/main/java']
+
+kotlin {
+    jvmToolchain(21)
+    compilerOptions.jvmTarget.set(JvmTarget.JVM_21)
+    compilerOptions.javaParameters.set(true)
+    compilerOptions.freeCompilerArgs.add('-Xjsr305=strict')
+}
+
+tasks.named('compileJava', JavaCompile).configure {
+    dependsOn tasks.named('compileKotlin')
+    classpath += files(tasks.named('compileKotlin').map { it.destinationDirectory })
+}
+
+// A stale generated package would compile successfully but evade discovery.
+def verifyRecipePackages = tasks.register('verifyRecipePackages') {
+    inputs.files(fileTree('src/main') { include '**/*.java', '**/*.kt' })
+    doLast {
+        def stale = inputs.files.files.findAll {
+            it.getText('UTF-8') =~ /(?m)^\s*package\s+com\.gtohjs\.gtrecipe(?:\s*;|\s*$|\.)/
+        }
+        if (!stale.empty) {
+            throw new GradleException('Recipe sources must use com.gtohjs.recipes: ' +
+                    stale.collect { project.relativePath(it) }.sort().join(', '))
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn verifyRecipePackages }
+tasks.named('compileKotlin') { dependsOn verifyRecipePackages }
+
+tasks.register('verifyOptimizationContracts', JavaExec) {
+    group = 'verification'
+    description = 'Checks the actual cooperative queue, lifecycle, routing and bounded-cache contracts.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.machine.wildcard.OptimizationContractChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('verifyOptimizationContracts') }
+
+tasks.register('verifySafetyReviewContracts', JavaExec) {
+    group = 'verification'
+    description = 'Checks recipe draft identifiers and native registration slot state transitions.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass.set('com.gtohjs.item.SafetyReviewChecks')
+}
+tasks.named('check') { dependsOn tasks.named('verifySafetyReviewContracts') }
+
+tasks.register('verifyManaConversion', JavaExec) {
+    group = 'verification'
+    description = 'Checks lossless native-storage transfer planning, refusal, rollback and overflow.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.machine.ManaConversionChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('verifyManaConversion') }
+
+tasks.register('verifySteamParallelBudget', JavaExec) {
+    group = 'verification'
+    description = 'Checks native-steam startup affordability, refill and parallel ceiling boundaries.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.machine.SteamParallelBudgetChecks'
+}
+
+tasks.named('check') { dependsOn tasks.named('verifySteamParallelBudget') }
+
+// Regression checks above are JavaExec entry points, not JUnit test methods.
+tasks.named('test', Test) { failOnNoDiscoveredTests = false }
+
+tasks.named('processResources', ProcessResources).configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    Map<File, String> encodedTextures = [
+        (file('src/main/encoded-assets/infinite_wireless_energy_storage_unit.png.b64')): 'assets/gtohjs/textures/block/infinite_wireless_energy_storage_unit.png',
+        (file('src/main/encoded-assets/dev15_widget_icons.png.b64')): 'assets/gtohjs/textures/gui/dev15_widget_icons.png',
+        (file('src/main/encoded-assets/biochemical_extraction_marker.png.b64')): 'assets/gtohjs/textures/item/biochemical_extraction_marker.png',
+        (file('src/main/encoded-assets/biochemical_reaction_marker.png.b64')): 'assets/gtohjs/textures/item/biochemical_reaction_marker.png',
+        (file('src/main/encoded-assets/incubator_marker.png.b64')): 'assets/gtohjs/textures/item/incubator_marker.png',
+    ]
+    inputs.files(encodedTextures.keySet())
+    doLast {
+        encodedTextures.each { File source, String path ->
+            File texture = new File(destinationDir, path)
+            texture.parentFile.mkdirs()
+            texture.bytes = Base64.getDecoder().decode(source.text.trim())
+        }
+    }
+    def replacements = [
+        minecraft_version_range: minecraft_version_range,
+        forge_version_range: forge_version_range,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_license: mod_license,
+        mod_version: mod_version,
+        mod_authors: mod_authors,
+        mod_description: mod_description,
+    ]
+    inputs.properties replacements
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replacements
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE') {
+        into 'META-INF'
+        rename { 'LICENSE_GTOHJS' }
+    }
+    manifest {
+        attributes([
+            'Specification-Title': mod_id,
+            'Specification-Vendor': mod_authors,
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version.toString(),
+            'Implementation-Vendor': mod_authors,
+            'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+            'MixinConfigs': 'gtohjs.mixins.json',
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xlint:-removal', '-Xlint:-deprecation']
+}

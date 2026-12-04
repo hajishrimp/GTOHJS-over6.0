@@ -1,0 +1,91 @@
+tiny	2	0	port	addon
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferProxyPartMachine	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferProxyPartMachine
+	m	()Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine;	ㅤࣰࣧࣧ	getBuffer
+c	com/gtocore/common/machine/multiblock/part/ae/PatternBufferType	com/gtocore/common/machine/multiblock/part/ae/PatternBufferType
+	m	(Lcom/gtolib/api/registries/GTORegistration;Ljava/lang/String;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰ࣭ࣵ	builder
+	m	(Lcom/gregtechceu/gtceu/api/machine/MachineDefinition;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType;	ㅤࣰ࣭ࣵ	of
+c	com/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder	com/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder
+	m	(Ljava/lang/String;Ljava/lang/String;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰ࣭ࣵ	name
+	m	(Ljava/util/function/IntSupplier;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰ࣭ࣵ	slots
+	m	(I)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰࣧࣧ	tier
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰ࣭ࣵ	texture
+	m	(Lcom/gregtechceu/gtceu/api/tooltip/TipSpec;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰ࣭ࣵ	tips
+	m	(Ljava/util/function/BiFunction;)Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣰ࣭ࣵ	machine
+	m	()Lcom/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder;	ㅤࣷࣼࣻ	noRecipeCacheButtons
+	m	()Lcom/gregtechceu/gtceu/api/machine/MachineDefinition;	ㅤࣹࣨࣷ	register
+c	com/gtocore/common/data/translation/GTOMachineTooltips	com/gtocore/common/data/translation/GTOMachineTooltips
+	f	Lcom/gregtechceu/gtceu/api/tooltip/TipSpec;	ㅤ࣮ࣻࣥ	MeWildcardPatternBufferTooltips
+	f	Lcom/gregtechceu/gtceu/api/tooltip/TipSpec;	ㅤࣵ࣬࣪	AutoConnectMETooltips
+c	com/gtolib/api/registries/GTORegistration	com/gtolib/api/registries/GTORegistration
+	f	Lcom/gtolib/api/registries/GTORegistration;	ㅤࣦࣵࣥ	GTO
+c	com/gtocore/ㅤࣧ࣬ࣾ	com/gtocore/api/gui/configurators/CustomModeFancyConfigurator
+	m	(I)V	ㅤࣰ࣭ࣵ	setMode
+	m	()I	ㅤࣰ࣭ࣵ	getCurrentMode
+	m	(I)Ljava/lang/String;	ㅤࣰࣧࣧ	getLanguageKey
+c	com/gtocore/ㅤࣶࣧࣽ	com/gtocore/api/gui/configurators/MultiMachineModeFancyConfigurator
+	m	(I)V	ㅤࣰ࣭ࣵ	setMode
+	m	()I	ㅤࣰ࣭ࣵ	getCurrentMode
+	m	(I)Ljava/lang/String;	ㅤࣰࣧࣧ	getLanguageKey
+c	com/gtocore/ㅤ࣭ࣺࣾ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEItemList
+	m	()[Lcom/gtocore/ㅤࣷࣵࣥ;	ㅤࣹࣨࣷ	getInventory
+	m	()Z	ㅤࣰࣧࣧ	isAutoPull
+c	com/gtocore/ㅤࣶࣸ࣪	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEFluidList
+	m	()[Lcom/gtocore/ㅤࣤ࣬ࣥ;	ㅤࣹࣨࣷ	getInventory
+	m	()Z	ㅤࣰࣧࣧ	isAutoPull
+c	com/gtocore/ㅤࣷࣵࣥ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEItemSlot
+	m	(Lappeng/api/stacks/GenericStack;)V	ㅤࣰ࣭ࣵ	addStack
+	m	(JZZ)J	ㅤࣰ࣭ࣵ	extract
+c	com/gtocore/ㅤࣤ࣬ࣥ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEFluidSlot
+	m	(Lappeng/api/stacks/GenericStack;)V	ㅤࣰ࣭ࣵ	addStack
+	m	(JZZ)J	ㅤࣰ࣭ࣵ	extract
+c	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAESlot	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAESlot
+	m	()Lappeng/api/stacks/GenericStack;	ㅤࣷࣼࣻ	requestStack
+	m	()Lappeng/api/stacks/GenericStack;	ㅤࣹࣨࣷ	exceedStack
+c	com/gtocore/ㅤࣩ࣯ࣼ	com/gtocore/common/machine/multiblock/part/ae/widget/AEItemConfigWidget
+c	com/gtocore/ㅤࣰࣦࣦ	com/gtocore/common/machine/multiblock/part/ae/widget/AEFluidConfigWidget
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine
+	m	(Lnet/minecraft/world/item/ItemStack;)Z	ㅤࣰ࣭ࣵ	patternFilter
+	m	(Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine;Lnet/minecraft/world/item/ItemStack;)Z	ㅤࣰ࣭ࣵ	checkDuplicatedPattern
+	m	()V	ㅤࣷࣼࣻ	onDetailsPostInit
+	m	(I)V	ㅤࣷࣼࣻ	onPatternChange
+	m	(Lnet/minecraft/world/item/ItemStack;I)Lappeng/api/crafting/IPatternDetails;	ㅤࣰ࣭ࣵ	decodePattern
+	m	(Lappeng/api/crafting/IPatternDetails;I)Lappeng/api/crafting/IPatternDetails;	ㅤࣰ࣭ࣵ	convertPattern
+	m	()[Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot;	ㅤࣩࣾࣽ	getInternalInventory
+	m	()Lcom/google/common/collect/BiMap;	ㅤ࣪࣫࣫	getDetailsSlotMap
+	m	()Lcom/gregtechceu/gtceu/api/transfer/key/StackInventory;	ㅤ࣯࣮ࣺ	getPatternInventory
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine
+	m	()Ljava/util/ArrayList;	ㅤࣱ࣬ࣸ	getRecipeTypes
+	m	(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;)V	ㅤࣰࣧࣧ	setRecipeType
+c	com/gtolib/api/ae2/pattern/IParallelPatternDetails	com/gtolib/api/ae2/pattern/IParallelPatternDetails
+	m	(Lappeng/api/crafting/IPatternDetails;Lnet/minecraft/world/level/Level;J)Lcom/gtolib/api/ae2/pattern/IParallelPatternDetails;	ㅤࣦࣵࣥ	of
+c	com/gtocore/ㅤ࣭ࣺࣾ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEItemList
+	m	(I)Lappeng/api/stacks/AEItemKey;	ㅤࣰ࣭ࣵ	keyAt
+	m	(ILappeng/api/stacks/AEItemKey;JZ)J	ㅤࣰ࣭ࣵ	insert
+	m	(ILappeng/api/stacks/AEItemKey;JZ)J	ㅤࣰࣧࣧ	extract
+	m	()Z	ㅤࣰ࣭ࣵ	isStocking
+c	com/gtocore/ㅤࣶࣸ࣪	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEFluidList
+	m	(I)Lappeng/api/stacks/AEFluidKey;	ㅤࣰ࣭ࣵ	keyAt
+	m	(ILappeng/api/stacks/AEFluidKey;JZ)J	ㅤࣰ࣭ࣵ	insert
+	m	(ILappeng/api/stacks/AEFluidKey;JZ)J	ㅤࣰࣧࣧ	extract
+	m	()Z	ㅤࣰ࣭ࣵ	isStocking
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine
+	m	(I)Lcom/gtocore/common/machine/multiblock/part/ae/widget/slot/MEPatternViewSlotWidget;	ㅤ࣯ࣴ࣬	createPatternSlot
+	m	()V	ㅤ࣯ࣴ࣬	clearMachineRecipeCache
+	m	()V	ㅤࣻࣷࣼ	clearPatternRecipeCache
+	m	()Z	ㅤࣩࣳࣸ	hasRecipeCacheButtons
+	m	()[Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot;	ㅤࣰࣧࣧ	createInternalSlotArray
+	m	(I)Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot;	ㅤࣰࣧࣧ	createInternalSlot
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine
+	m	()V	ㅤ࣯ࣴ࣬	clearMachineRecipeCache
+	m	()V	ㅤࣻࣷࣼ	clearPatternRecipeCache
+	m	()Z	ㅤࣩࣳࣸ	hasRecipeCacheButtons
+	m	()[Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine$InternalSlot;	ㅤࣲࣻ࣪	createInternalSlotArray
+	m	(I)Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine$InternalSlot;	ㅤࣰ࣭ࣵ	createInternalSlot
+	m	()[Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot;	ㅤࣰࣧࣧ	createInternalSlotArray
+	m	(I)Lcom/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot;	ㅤࣰࣧࣧ	createInternalSlot
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot
+	m	(Lappeng/api/crafting/IPatternDetails;[Lappeng/api/stacks/KeyCounter;)Z	ㅤࣰ࣭ࣵ	pushPattern
+c	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine$InternalSlot	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine$InternalSlot
+	m	(Lappeng/api/crafting/IPatternDetails;[Lappeng/api/stacks/KeyCounter;)Z	ㅤࣰ࣭ࣵ	pushPattern
+	m	(Z)V	ㅤࣰࣧࣧ	setShouldLockRecipe
+	f	I	ㅤࣹࣨࣷ	index

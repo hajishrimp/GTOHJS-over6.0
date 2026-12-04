@@ -1,5 +1,8 @@
 # GTOHJS for GTO 6.0+
 
+The [dev33 cloud handoff](GTOHJS-dev33/CLOUD_HANDOFF.md) describes the
+separate Kotlin port, exact build inputs, and remaining compiler work.
+
 [中文](README.md) | English
 
 Current development target: `gtohjs-dev1-for-gtocore-0.6.0-dev19.jar`.

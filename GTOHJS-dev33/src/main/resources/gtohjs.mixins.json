@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.gtohjs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GTAEMachinesMixin",
+    "GTORecipeTypesMixin",
+    "GTOMachinesMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

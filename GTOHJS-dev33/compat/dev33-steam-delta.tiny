@@ -1,0 +1,16 @@
+tiny	2	0	port	addon
+c	com/gtolib/utils/MachineUtils	com/gtolib/utils/MachineUtils
+	m	(IIILnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;	ㅤࣦࣵࣥ	getOffsetPos
+c	com/gtolib/api/registries/MultiblockBuilder	com/gtolib/api/registries/MultiblockBuilder
+	m	(I[Lnet/minecraft/network/chat/Component;)Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣦࣵࣥ	attribute
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣺ࣬ࣾ	generator
+	m	(I)Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣺ࣬ࣾ	steamOverclock
+	m	(I)Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤ࣮࣭ࣺ	maxTier
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤ࣯ࣴ࣪	largeSteamRuleTooltips
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣲࣶࣥ	multipleRecipesTooltips
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣹ࣪ࣵ	parallelizableTooltips
+c	com/gtolib/api/machine/MultiblockDefinition	com/gtolib/api/machine/MultiblockDefinition
+	f	I	ㅤࣦࣵࣥ	maxTier
+c	com/gtocore/ㅤࣨࣾࣳ	com/gtocore/common/machine/multiblock/steam/LargeSteamMultiblockMachine
+c	com/gtolib/ㅤࣰࣣ࣪	com/gtolib/api/lang/GTOAttributes
+	f	I	ㅤ࣭ࣤࣳ	ORDER_RECIPE_TYPES

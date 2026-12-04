@@ -1,0 +1,11 @@
+tiny	2	0	port	addon
+c	com/gtolib/api/ae2/storage/CellDataStorage	com/gtolib/api/ae2/storage/CellDataStorage
+	f	Lcom/gtolib/api/ae2/storage/CellDataStorage;	ㅤࣺ࣬ࣾ	EMPTY
+	f	Lappeng/api/storage/MEStorage$AvailableStacksCache;	ㅤ࣮࣭ࣺ	cache
+	m	(Ljava/util/UUID;)Lcom/gtolib/api/ae2/storage/CellDataStorage;	ㅤࣦࣵࣥ	get
+	m	()Lappeng/api/stacks/AEKeyLongMap;	ㅤࣱࣳࣥ	getStoredMap
+	m	()D	ㅤ࣯ࣴ࣪	getBytes
+	m	(D)V	ㅤࣦࣵࣥ	setBytes
+	m	(Lappeng/api/stacks/AEKeyLongMap;)V	ㅤࣦࣵࣥ	setStoredMap
+	m	()Z	ㅤࣦࣨࣻ	isDirty
+	m	()V	ㅤࣺ࣬ࣾ	markDirty

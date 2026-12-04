@@ -1,0 +1,43 @@
+tiny	2	0	port	addon
+c	com/gtocore/ㅤࣲࣧࣽ	com/gtocore/common/machine/mana/multiblock/ElectricManaMultiblockMachine
+c	com/gtocore/ㅤࣱࣨࣸ	com/gtocore/client/renderer/machine/ArrayMachineRenderer
+c	com/gtocore/ㅤࣦࣥ࣬	com/gtocore/common/machine/multiblock/part/RadiationHatchPartMachine
+c	com/gtocore/ㅤ࣭ࣼࣻ	com/gtocore/common/item/DimensionDataItem
+	m	(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/ItemStack;	ㅤࣰ࣭ࣵ	getDimensionData
+c	com/gtolib/api/recipe/GTORecipeModifiers	com/gtolib/api/recipe/GTORecipeModifiers
+	f	Lcom/gregtechceu/gtceu/api/recipe/modifier/RecipeModifier;	ㅤ࣮࣭ࣺ	PARALLEL
+	f	Lcom/gregtechceu/gtceu/api/recipe/modifier/RecipeModifier;	ㅤࣹࣳࣷ	UPGRADE_OVERCLOCK
+c	com/gtolib/api/registries/MultiblockBuilder	com/gtolib/api/registries/MultiblockBuilder
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤ࣫ࣼࣴ	specialParallelizableTooltips
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣩ࣭ࣨ	parallelizableOverclock
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣩࣴࣻ	coilParallelTooltips
+	m	()Lcom/gtolib/api/registries/MultiblockBuilder;	ㅤࣹࣦ࣪	laserTooltips
+c	com/gtolib/utils/MachineUtils	com/gtolib/utils/MachineUtils
+	m	(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;)J	ㅤࣦࣵࣥ	getHatchParallel
+c	com/gtolib/api/recipe/RecipeBuilder	com/gtolib/api/recipe/RecipeBuilder
+	m	(Lnet/minecraft/resources/ResourceLocation;Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;)Lnet/minecraft/resources/ResourceLocation;	ㅤࣦࣵࣥ	getTypeID
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;	ㅤࣦࣵࣥ	get
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;	ㅤࣺ࣬ࣾ	remove
+	m	()Ljava/util/Collection;	ㅤࣦࣵࣥ	values
+c	com/gtolib/ㅤࣲࣺࣴ	com/gtolib/api/machine/multiblock/CoilMultiblockMachine
+c	com/gtolib/ㅤࣣࣶࣼ	com/gtolib/api/machine/multiblock/NoEnergyCustomParallelMultiblockMachine
+	m	(Ljava/util/function/ToLongFunction;)Ljava/util/function/Function;	ㅤࣦࣵࣥ	createParallel
+c	com/gtolib/api/machine/multiblock/CustomParallelMultiblockMachine	com/gtolib/api/machine/multiblock/CustomParallelMultiblockMachine
+	m	(Ljava/util/function/ToLongFunction;)Ljava/util/function/Function;	ㅤࣦࣵࣥ	createParallel
+c	com/gtolib/api/recipe/RecipeType	com/gtolib/api/recipe/RecipeType
+	f	Lit/unimi/dsi/fastutil/ints/IntSet;	ㅤࣺ࣬ࣾ	itemsCanBeProduced
+	f	Lit/unimi/dsi/fastutil/ints/IntSet;	ㅤ࣮࣭ࣺ	fluidsCanBeProduced
+c	com/gtocore/ㅤࣹࣺࣨ	com/gtocore/client/renderer/machine/IHeaterRenderer
+	m	(Ljava/util/List;Lcom/gregtechceu/gtceu/api/machine/MachineDefinition;Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Lnet/minecraft/core/Direction;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/Direction;Lnet/minecraft/client/resources/model/ModelState;)V	ㅤࣰ࣭ࣵ	renderHeater
+c	com/gtolib/ㅤࣱ࣮ࣹ	com/gtolib/utils/register/ItemRegisterUtils
+	m	()Lcom/gregtechceu/gtceu/api/item/component/IItemComponent;	ㅤࣦࣵࣥ	getRecipeEditor
+c	com/gtolib/api/machine/multiblock/CrossRecipeMultiblockMachine	com/gtolib/api/machine/multiblock/CrossRecipeMultiblockMachine
+	m	(Lcom/gregtechceu/gtceu/api/blockentity/MetaMachineBlockEntity;)Lcom/gtolib/api/machine/multiblock/CrossRecipeMultiblockMachine;	ㅤ࣮࣭ࣺ	createHatchParallel
+c	com/gtolib/api/machine/multiblock/CoilCrossRecipeMultiblockMachine	com/gtolib/api/machine/multiblock/CoilCrossRecipeMultiblockMachine
+	m	(Lcom/gregtechceu/gtceu/api/blockentity/MetaMachineBlockEntity;)Lcom/gtolib/api/machine/multiblock/CrossRecipeMultiblockMachine;	ㅤࣦࣵࣥ	createCoilParallel
+c	com/gtolib/ㅤ࣭ࣹࣽ	com/gtolib/utils/register/RecipeTypeRegisterUtils
+	f	Ljava/lang/String;	ㅤࣦࣵࣥ	MAGIC
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/gtolib/api/recipe/RecipeType;	ㅤࣦࣵࣥ	register
+	f	Ljava/util/function/BiConsumer;	ㅤ࣮࣭ࣺ	TEMPERATURE
+	f	Ljava/util/function/BiConsumer;	ㅤࣦࣨࣻ	COIL
+	f	Ljava/util/function/BiConsumer;	ㅤ࣯ࣴ࣪	COIL_UI

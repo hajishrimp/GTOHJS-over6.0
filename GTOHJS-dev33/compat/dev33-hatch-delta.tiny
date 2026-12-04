@@ -1,0 +1,11 @@
+tiny	2	0	port	addon
+c	com/gtolib/ㅤࣱࣹ࣪	com/gtolib/api/machine/part/AmountConfigurationPartMachine
+	m	()J	ㅤ࣯ࣴ࣪	getCurrent
+	m	(J)V	ㅤࣦࣵࣥ	onAmountChange
+c	com/gtolib/ㅤࣺࣵࣷ	com/gtolib/api/machine/part/WorkableAmountConfigurationPartMachine
+c	com/gtolib/api/machine/heat/HeatHandler	com/gtolib/api/machine/heat/HeatHandler
+	f	J	ㅤࣥࣼࣷ	maxHeat
+	m	()V	ㅤࣦࣵࣥ	onLoad
+	m	()V	ㅤࣺ࣬ࣾ	onUnLoad
+	m	(Ljava/lang/Runnable;)Lcom/lowdragmc/lowdraglib/syncdata/ISubscription;	ㅤࣦࣵࣥ	addChangedListener
+	m	(Ljava/util/function/Predicate;)V	ㅤࣦࣵࣥ	setSideIOCondition
