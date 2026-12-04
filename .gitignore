@@ -3,6 +3,8 @@
 .gradle-home/
 .kotlin/
 build/
+!src/remap/java/com/gtohjs/build/
+!src/remap/java/com/gtohjs/build/*.java
 out/
 bin/
 outputs/
@@ -27,6 +29,7 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # Local development records, references and tools
+/DUMP/
 README_codex.md
 *_codex.md
 **/*_codex.md

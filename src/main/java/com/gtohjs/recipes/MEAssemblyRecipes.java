@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtohjs.GTOHJS;
 import com.gtohjs.methods.GTRecipeBatchSource;
+import com.gtohjs.methods.RecipeSourceSupport;
 import com.gtolib.api.recipe.RecipeBuilder;
 import com.gtolib.api.recipe.RecipeType;
 import net.minecraft.resources.ResourceLocation;
@@ -44,23 +45,23 @@ public final class MEAssemblyRecipes implements GTRecipeBatchSource {
     @Override
     public void configure(RecipeBuilder builder, int index) {
         if (index == 0) {
-            builder.inputItems("gtceu:ev_dual_input_hatch", 1)
-                    .inputItems("ae2:cable_interface", 1)
-                    .inputItems("ae2:speed_card", 1)
-                    .outputItems("gtocore:me_input_assembly", 1)
+            builder.inputItems(RecipeSourceSupport.itemStack("gtceu:ev_dual_input_hatch", 1, null))
+                    .inputItems(RecipeSourceSupport.itemStack("ae2:cable_interface", 1, null))
+                    .inputItems(RecipeSourceSupport.itemStack("ae2:speed_card", 1, null))
+                    .outputItems(RecipeSourceSupport.itemStack("gtocore:me_input_assembly", 1, null))
                     .EUt(480L)
                     .duration(300);
             return;
         }
         if (index == 1) {
-            builder.inputItems("gtceu:luv_dual_input_hatch", 1)
-                    .inputItems("gtocore:me_input_assembly", 1)
-                    .inputItems("ae2:cable_interface", 4)
-                    .inputItems("gtceu:luv_conveyor_module", 1)
-                    .inputItems("gtceu:luv_electric_pump", 1)
-                    .inputItems("ae2:speed_card", 4)
-                    .inputItems("gtceu:luv_sensor", 1)
-                    .outputItems("gtocore:me_stocking_input_assembly", 1)
+            builder.inputItems(RecipeSourceSupport.itemStack("gtceu:luv_dual_input_hatch", 1, null))
+                    .inputItems(RecipeSourceSupport.itemStack("gtocore:me_input_assembly", 1, null))
+                    .inputItems(RecipeSourceSupport.itemStack("ae2:cable_interface", 4, null))
+                    .inputItems(RecipeSourceSupport.itemStack("gtceu:luv_conveyor_module", 1, null))
+                    .inputItems(RecipeSourceSupport.itemStack("gtceu:luv_electric_pump", 1, null))
+                    .inputItems(RecipeSourceSupport.itemStack("ae2:speed_card", 4, null))
+                    .inputItems(RecipeSourceSupport.itemStack("gtceu:luv_sensor", 1, null))
+                    .outputItems(RecipeSourceSupport.itemStack("gtocore:me_stocking_input_assembly", 1, null))
                     .EUt(30720L)
                     .duration(300);
             return;

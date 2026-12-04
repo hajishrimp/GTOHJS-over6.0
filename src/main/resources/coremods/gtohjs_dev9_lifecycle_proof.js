@@ -670,15 +670,17 @@ function dev11StationCapacityBridge(clazz) {
     }
     requireOne(count,'station capacity supplier');
     var register=uniqueMethod(clazz,'register','()V'),registerNodes=register.instructions.toArray();
-    var tierJump=null,tierLoad=null,tierCount=0,providerCall=null,providerIndex=-1,providerCount=0,overTierCount=0;
+    var tierJump=null,tierLoad=null,tierCount=0,providerCall=null,providerIndex=-1,providerCount=0,overTierCount=0,absorbCall=null,absorbCount=0;
     for(var j=0;j<registerNodes.length;j++) {
         var node=registerNodes[j];
         var previous=previousOpcode(node),beforePrevious=previous===null?null:previousOpcode(previous);
         if(node.getOpcode()===Opcodes.IF_ICMPLE && previous!==null && previous.getOpcode()===Opcodes.ILOAD &&
                 previous.var===1 && beforePrevious!==null && beforePrevious.getOpcode()===Opcodes.ILOAD &&
-                beforePrevious.var===10) {tierJump=node;tierLoad=beforePrevious;tierCount++;}
+                beforePrevious.var===11) {tierJump=node;tierLoad=beforePrevious;tierCount++;}
         if(node.getOpcode()===Opcodes.INVOKESTATIC && node.owner==='com/gtocore/api/wireless/energy/ProviderRegistry' &&
                 node.name==='registerTower') {providerCall=node;providerIndex=j;providerCount++;}
+        if(node.getOpcode()===Opcodes.INVOKESTATIC && node.owner==='com/gtocore/common/blockentity/WirelessEnergyUnitBlockEntity' &&
+                node.name==='absorb' && node.desc==='(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Lcom/google/common/collect/Multimap;I)V') {absorbCall=node;absorbCount++;}
         if(node.getOpcode()===Opcodes.INVOKESTATIC && node.owner===clazz.name && node.name==='overTier') {
             register.instructions.insertBefore(node,new VarInsnNode(Opcodes.ALOAD,0));
             node.owner='com/gtohjs/methods/InfiniteWirelessEnergyPredicate';node.name='overTier';
@@ -686,19 +688,20 @@ function dev11StationCapacityBridge(clazz) {
             overTierCount++;
         }
     }
-    requireOne(tierCount,'dev15 station glass-tier guard');
-    requireOne(providerCount,'dev15 station provider registration');
-    if(overTierCount!==2)throw new Error('Expected two dev15 tower warning calls, found '+overTierCount);
+    requireOne(tierCount,'dev19 station glass-tier guard');
+    requireOne(providerCount,'dev19 station provider registration');
+    requireOne(absorbCount,'dev19 station unit charge absorption');
+    if(overTierCount!==4)throw new Error('Expected four dev19 tower warning calls, found '+overTierCount);
     anchor.owner='com/gtohjs/methods/InfiniteEnergyPresentation';anchor.name='stationCapacitySupplier';
-    register.instructions.insertBefore(tierLoad,new VarInsnNode(Opcodes.ALOAD,9));
+    register.instructions.insertBefore(tierLoad,new VarInsnNode(Opcodes.ALOAD,10));
     register.instructions.remove(tierLoad);
     register.instructions.insertBefore(tierJump,ASMAPI.buildMethodCall('com/gtohjs/methods/InfiniteWirelessEnergyPredicate',
         'countsAtCasingTier','(Lcom/gtocore/common/block/WirelessEnergyTowerUnit;I)Z',ASMAPI.MethodType.STATIC));
     tierJump.setOpcode(Opcodes.IFNE);
     var unitsLoad=null;
     for(var k=providerIndex-1;k>=Math.max(0,providerIndex-8);k--)
-        if(registerNodes[k].getOpcode()===Opcodes.ALOAD && registerNodes[k].var===7){unitsLoad=registerNodes[k];break;}
-    if(unitsLoad===null)throw new Error('Missing dev15 tower units load');
+        if(registerNodes[k].getOpcode()===Opcodes.ALOAD && registerNodes[k].var===8){unitsLoad=registerNodes[k];break;}
+    if(unitsLoad===null)throw new Error('Missing dev19 tower units load');
     // Keep the original machine reference for ProviderRegistry.registerTower.
     var positions=new InsnList();positions.add(new VarInsnNode(Opcodes.ALOAD,0));
     positions.add(new VarInsnNode(Opcodes.ALOAD,0));
@@ -706,7 +709,50 @@ function dev11StationCapacityBridge(clazz) {
     register.instructions.insertBefore(unitsLoad,positions);
     register.instructions.insert(unitsLoad,ASMAPI.buildMethodCall('com/gtohjs/methods/InfiniteWirelessEnergyPredicate',
         'withInfiniteUnit','(Lcom/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine;Lcom/google/common/collect/Multimap;Ljava/util/List;)Ljava/util/List;',ASMAPI.MethodType.STATIC));
+    var absorbAddon=new InsnList();absorbAddon.add(new VarInsnNode(Opcodes.ALOAD,0));
+    absorbAddon.add(new VarInsnNode(Opcodes.ALOAD,0));
+    absorbAddon.add(new FieldInsnNode(Opcodes.GETFIELD,clazz.name,'storagePositions','Lcom/google/common/collect/Multimap;'));
+    absorbAddon.add(ASMAPI.buildMethodCall('com/gtohjs/methods/InfiniteWirelessEnergyLifecycle','absorb',
+        '(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Lcom/google/common/collect/Multimap;)V',ASMAPI.MethodType.STATIC));
+    register.instructions.insert(absorbCall,absorbAddon);
     register.maxStack+=3;
+    recordMarker(clazz,marker);return clazz;
+}
+function dev19UnitChargeBridge(clazz) {
+    var marker='gtohjs$dev19$unitCharge';requireMarkerAbsent(clazz,marker);
+    var method=uniqueMethod(clazz,'release','(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Lcom/gtocore/common/blockentity/WirelessEnergyUnitBlockEntity$Snapshot;Lnet/minecraft/core/BlockPos;)V');
+    var nodes=method.instructions.toArray(),store=null,count=0,firstBlock=null,firstSkip=null,firstCount=0,skipCount=0;
+    for(var i=0;i<nodes.length;i++) {
+        var n=nodes[i],previous=previousOpcode(n);
+        if(n.getOpcode()===Opcodes.ASTORE && n.var===5 && previous!==null &&
+                previous.getOpcode()===Opcodes.INVOKEVIRTUAL &&
+                previous.owner==='com/gtocore/api/wireless/energy/ProviderRegistry$TowerCharge' &&
+                previous.name==='energy' && previous.desc==='()Ljava/math/BigInteger;') {store=n;count++;}
+        if(n.getOpcode()===Opcodes.ASTORE && n.var===6 && previous!==null &&
+                previous.getOpcode()===Opcodes.CHECKCAST &&
+                previous.desc==='com/gtocore/common/block/WirelessEnergyUnitBlock') {firstBlock=n;firstCount++;}
+        if(n.getOpcode()===Opcodes.IF_ICMPGT && previous!==null &&
+                previous.getOpcode()===Opcodes.INVOKEVIRTUAL &&
+                previous.owner==='com/gtocore/common/blockentity/WirelessEnergyUnitBlockEntity$Snapshot' &&
+                previous.name==='glassTier') {firstSkip=n;skipCount++;}
+    }
+    requireOne(count,'dev19 unit release balance');
+    requireOne(firstCount,'dev19 first released unit');
+    requireOne(skipCount,'dev19 first unit glass guard');
+    var handoff=new InsnList();
+    handoff.add(new VarInsnNode(Opcodes.ALOAD,0));
+    handoff.add(new VarInsnNode(Opcodes.ALOAD,1));
+    handoff.add(new VarInsnNode(Opcodes.ALOAD,2));
+    handoff.add(new VarInsnNode(Opcodes.ALOAD,5));
+    handoff.add(ASMAPI.buildMethodCall('com/gtohjs/methods/InfiniteWirelessEnergyLifecycle','release',
+        '(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Lcom/gtocore/common/blockentity/WirelessEnergyUnitBlockEntity$Snapshot;Lnet/minecraft/core/BlockPos;Ljava/math/BigInteger;)Ljava/math/BigInteger;',ASMAPI.MethodType.STATIC));
+    handoff.add(new VarInsnNode(Opcodes.ASTORE,5));
+    method.instructions.insert(store,handoff);method.maxStack+=4;
+    var addonFirst=new InsnList();addonFirst.add(new VarInsnNode(Opcodes.ALOAD,6));
+    addonFirst.add(ASMAPI.buildMethodCall('com/gtohjs/methods/InfiniteWirelessEnergyMethods','isInfiniteUnit',
+        '(Lnet/minecraft/world/level/block/Block;)Z',ASMAPI.MethodType.STATIC));
+    addonFirst.add(new JumpInsnNode(Opcodes.IFNE,firstSkip.label));
+    method.instructions.insert(firstBlock,addonFirst);
     recordMarker(clazz,marker);return clazz;
 }
 function stationThroughputTextBridge(clazz) {
@@ -719,38 +765,30 @@ function stationThroughputTextBridge(clazz) {
             method=candidate;anchorCount++;
         }
     }
-    requireOne(anchorCount,'dev15 station throughput translation anchor');
+    requireOne(anchorCount,'dev19 station throughput translation anchor');
     var nodes=method.instructions.toArray(),format=null,count=0;
     for(var k=0;k<nodes.length;k++) { var n=nodes[k];
-        if(n.getOpcode()===Opcodes.INVOKESTATIC && n.owner==='com/gregtechceu/gtceu/utils/FormattingUtil' &&
-                n.name==='formatNumbers' && n.desc==='(J)Ljava/lang/String;') {format=n;count++;}
+        if(n.getOpcode()===Opcodes.INVOKESTATIC && n.owner==='com/gtocore/api/wireless/energy/WirelessText' &&
+                n.name==='power' && n.desc==='(DI[Ljava/lang/String;)Lnet/minecraft/network/chat/Component;') {format=n;count++;}
     }
-    requireOne(count,'dev15 station throughput formatter');
+    requireOne(count,'dev19 station throughput formatter');
     format.owner='com/gtohjs/methods/InfiniteEnergyPresentation';format.name='limitText';
-    format.desc='(J)Lnet/minecraft/network/chat/Component;';
+    format.desc='(DI[Ljava/lang/String;)Lnet/minecraft/network/chat/Component;';
     recordMarker(clazz,marker);return clazz;
 }
 function bankLimitTextBridge(clazz) {
     var marker='gtohjs$dev15$bankLimit';requireMarkerAbsent(clazz,marker);
     var method=uniqueMethod(clazz,'bankText','(Z)Lnet/minecraft/network/chat/Component;');
-    var nodes=method.instructions.toArray(),keyCount=0,limits=[];
+    var nodes=method.instructions.toArray(),limits=[];
     for(var i=0;i<nodes.length;i++) { var n=nodes[i];
-        if(n instanceof LdcInsnNode && n.cst==='gtocore.machine.wireless_energy_substation.bank_value') keyCount++;
-        if(n.getOpcode()===Opcodes.INVOKEVIRTUAL && n.owner==='com/gtocore/api/wireless/energy/GridNode' &&
-                (n.name==='outputCapacity' || n.name==='inputCapacity') && n.desc==='(I)J') {
-            var format=nextOpcode(n);
-            if(format===null || format.getOpcode()!==Opcodes.INVOKESTATIC ||
-                    format.owner!=='com/gregtechceu/gtceu/utils/FormattingUtil' ||
-                    format.name!=='formatNumbers' || format.desc!=='(J)Ljava/lang/String;')
-                throw new Error('GTOHJS dev15 bank capacity formatter changed');
-            limits.push(format);
-        }
+        if(n.getOpcode()===Opcodes.INVOKESTATIC && n.owner==='com/gtocore/api/wireless/energy/WirelessText' &&
+                n.name==='powerUsage' && n.desc==='(DDI[Ljava/lang/String;)Lnet/minecraft/network/chat/Component;') limits.push(n);
     }
-    if(keyCount!==2 || limits.length!==2)
-        throw new Error('GTOHJS dev15 bank limit anchors changed: '+keyCount+'/'+limits.length);
+    if(limits.length!==2)
+        throw new Error('GTOHJS dev19 bank limit anchors changed: '+limits.length);
     for(var j=0;j<limits.length;j++) {
         limits[j].owner='com/gtohjs/methods/InfiniteEnergyPresentation';
-        limits[j].name='limitText';limits[j].desc='(J)Lnet/minecraft/network/chat/Component;';
+        limits[j].name='limitUsage';limits[j].desc='(DDI[Ljava/lang/String;)Lnet/minecraft/network/chat/Component;';
     }
     recordMarker(clazz,marker);return clazz;
 }
@@ -776,6 +814,7 @@ function initializeCoreMod() {
         'gtohjs_dev11_monitor_storage': {'target':{'type':'CLASS','name':'com.gtocore.common.machine.monitor.MonitorEU'},'transformer':dev11MonitorStorageBridge},
         'gtohjs_dev11_summary_storage': {'target':{'type':'CLASS','name':'com.gtocore.common.wireless.energy.map.GridSummaryPanel'},'transformer':dev11SummaryStorageBridge},
         'gtohjs_dev11_station_capacity': {'target':{'type':'CLASS','name':'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine'},'transformer':dev11StationCapacityBridge},
+        'gtohjs_dev19_unit_charge': {'target':{'type':'CLASS','name':'com.gtocore.common.blockentity.WirelessEnergyUnitBlockEntity'},'transformer':dev19UnitChargeBridge},
         'gtohjs_dev15_station_throughput': {'target':{'type':'CLASS','name':'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine'},'transformer':stationThroughputTextBridge},
         'gtohjs_dev15_bank_limit': {'target':{'type':'CLASS','name':'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine'},'transformer':bankLimitTextBridge},
         'gtohjs_dev11_jade': {'target':{'type':'CLASS','name':'com.gtocore.integration.jade.GTOJadePlugin'},'transformer':dev11JadeBridge},

@@ -2,6 +2,7 @@ package com.gtohjs.methods;
 
 import com.gtocore.api.wireless.energy.EnergyAccount;
 import com.gtocore.api.wireless.energy.GridView;
+import com.gtocore.api.wireless.energy.WirelessText;
 import com.gtocore.common.wireless.energy.GridReadouts;
 import com.gregtechceu.gtceu.uiwidgets.multiblock.MultiblockPage;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
@@ -37,6 +38,17 @@ public final class InfiniteEnergyPresentation {
     public static Component limitText(long value) {
         return value == Long.MAX_VALUE ? infiniteText()
                 : Component.literal(FormattingUtil.formatNumbers(value));
+    }
+
+    public static Component limitText(double value, int tier, String[] tierNames) {
+        return value >= (double) Long.MAX_VALUE ? infiniteText()
+                : WirelessText.power(value, tier, tierNames);
+    }
+
+    public static Component limitUsage(double used, double capacity, int tier, String[] tierNames) {
+        if (capacity < (double) Long.MAX_VALUE) return WirelessText.powerUsage(used, capacity, tier, tierNames);
+        return Component.empty().append(WirelessText.power(used, tier, tierNames))
+                .append(" / ").append(infiniteText());
     }
 
     public static Component monitorStorage(EnergyAccount account) {

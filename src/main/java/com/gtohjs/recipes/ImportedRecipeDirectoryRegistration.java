@@ -18,6 +18,7 @@ import com.gtocore.common.data.machines.GCYMMachines;
 import com.gtocore.common.data.machines.MultiBlockA;
 import com.gtohjs.GTOHJS;
 import com.gtohjs.methods.ModLog;
+import com.gtohjs.methods.RecipeSourceSupport;
 import com.gtolib.api.recipe.RecipeBuilder;
 import com.gtolib.api.recipe.RecipeType;
 import java.util.ArrayList;
@@ -175,13 +176,13 @@ public final class ImportedRecipeDirectoryRegistration {
         Objects.requireNonNull(builder, "Large petal apothecary recipe builder");
         builder.inputItems(TagPrefix.frameGt, GTOMaterials.Livingsteel, 2)
                 .inputItems(TagPrefix.block, GTOMaterials.Livingrock, 8)
-                .inputItems("botania:apothecary_default")
+                .inputItems(RecipeSourceSupport.itemStack("botania:apothecary_default", 1, null))
                 .inputItems(TagPrefix.ingot, GTOMaterials.Manasteel, 4)
                 .inputItems(TagPrefix.gem, GTOMaterials.ManaDiamond, 8)
                 .inputItems(TagPrefix.plate, GTOMaterials.InfusedGold, 2)
-                .inputItems("appbot:fluix_mana_pool")
+                .inputItems(RecipeSourceSupport.itemStack("appbot:fluix_mana_pool", 1, null))
                 .inputItems(TagPrefix.ingot, GTOMaterials.OriginalBronze, 4)
-                .outputItems("gtocore:large_petal_apothecary")
+                .outputItems(RecipeSourceSupport.itemStack("gtocore:large_petal_apothecary", 1, null))
                 .EUt(7L)
                 .duration(400);
     }
@@ -198,7 +199,7 @@ public final class ImportedRecipeDirectoryRegistration {
                 .inputItems(TagPrefix.plateDouble, GTMaterials.Naquadria, 32)
                 .inputItems(TagPrefix.pipeNonupleFluid, GTMaterials.Polytetrafluoroethylene, 64)
                 .inputItems(TagPrefix.plateDouble, GTMaterials.WatertightSteel, 32)
-                .outputItems("gtocore:hyperdimensional_chemical_factory")
+                .outputItems(RecipeSourceSupport.itemStack("gtocore:hyperdimensional_chemical_factory", 1, null))
                 .inputFluids(GTMaterials.SolderingAlloy, 5760)
                 .inputFluids(GTMaterials.Polytetrafluoroethylene, 11520)
                 .EUt(122880L)
@@ -225,7 +226,7 @@ public final class ImportedRecipeDirectoryRegistration {
                 .inputItems(TagPrefix.plateDouble, GTMaterials.Chromium, 64)
                 .inputItems(TagPrefix.plateDouble, GTMaterials.Cobalt, 64)
                 .inputItems(TagPrefix.plateDouble, GTOMaterials.AbyssalAlloy, 64)
-                .outputItems("gtocore:hyperdimensional_smelter")
+                .outputItems(RecipeSourceSupport.itemStack("gtocore:hyperdimensional_smelter", 1, null))
                 .inputFluids(GTMaterials.Cobalt, 11520)
                 .inputFluids(GTMaterials.Niobium, 11520)
                 .inputFluids(GTMaterials.Astatine, 11520)
@@ -397,7 +398,7 @@ public final class ImportedRecipeDirectoryRegistration {
                 GTRecipeDefinition definition = definitions.get(index);
                 validate(spec, definition);
                 ResourceLocation id = savedId(spec);
-                if (RecipeBuilder.get(id) != definition || spec.recipeType().recipes.get(id) != definition) {
+                if (spec.recipeType().recipes.get(id) != definition) {
                     throw new IllegalStateException("GTO recipe tables do not retain " + id);
                 }
             }

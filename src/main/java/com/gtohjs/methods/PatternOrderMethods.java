@@ -3,12 +3,12 @@ package com.gtohjs.methods;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gtocore.common.machine.multiblock.part.ae.MEPatternBufferPartMachine;
 import com.gtocore.common.machine.multiblock.part.ae.MEPatternBufferProxyPartMachine;
 import com.gtocore.common.machine.multiblock.part.ae.MEWildcardPatternBufferPartMachine;
 import com.gtohjs.machines.MESuperWildcardPatternBufferPartMachine;
 import com.gtolib.api.machine.multiblock.ElectricMultiblockMachine;
-import com.gtolib.api.recipe.RecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import java.util.Map;
 import java.util.TreeMap;
@@ -51,14 +51,14 @@ public final class PatternOrderMethods {
         if (mode != null) {
             if (!GTRecipeType.available(recipe.recipeType, mode)) return new Decision(Failure.WRONG_MODE);
             if (!searchBased && recorded != null) {
-                GTRecipeDefinition tagged = RecipeBuilder.get(recorded);
+                GTRecipeDefinition tagged = findRecordedRecipe(recorded);
                 if (tagged == null) return new Decision(Failure.MISSING_RECIPE);
                 if (!GTRecipeType.available(tagged.recipeType, mode)) return new Decision(Failure.WRONG_MODE);
             }
             return new Decision(Failure.NONE);
         }
         if (!searchBased && recorded != null) {
-            GTRecipeDefinition tagged = RecipeBuilder.get(recorded);
+            GTRecipeDefinition tagged = findRecordedRecipe(recorded);
             if (tagged == null) return new Decision(Failure.MISSING_RECIPE);
             return new Decision(tagged == recipe ? Failure.NONE : Failure.WRONG_RECIPE);
         }
@@ -76,5 +76,13 @@ public final class PatternOrderMethods {
         }
         if (matches.isEmpty()) return new Decision(Failure.NO_MATCH);
         return new Decision(matches.values().iterator().next() == recipe ? Failure.NONE : Failure.WRONG_RECIPE);
+    }
+
+    private static GTRecipeDefinition findRecordedRecipe(ResourceLocation id) {
+        for (GTRecipeType type : GTRegistries.RECIPE_TYPES.values()) {
+            GTRecipeDefinition found = type.recipes.get(id);
+            if (found != null) return found;
+        }
+        return null;
     }
 }

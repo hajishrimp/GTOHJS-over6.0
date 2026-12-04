@@ -3,6 +3,11 @@ plugins {
     id 'net.minecraftforge.gradle' version '6.0.54'
     id 'org.jetbrains.kotlin.jvm' version '2.3.20'
 }
+idea {
+    module {
+        excludeDirs += file('Agent cache')
+    }
+}
 version = mod_version
 group = mod_group_id
 base { archivesName = mod_id }
@@ -15,7 +20,31 @@ if (localBuildFile.exists()) {
 }
 def localReferenceDirs = localBuildProperties.getProperty('gtohjs.referenceDirs', '')
         .split(/\|/).findAll { !it.isBlank() }
+def dev19CoreClassesPath = localBuildProperties.getProperty('gtohjs.dev19CoreClasses', '')
+if (dev19CoreClassesPath.isBlank()) {
+    throw new GradleException('Set gtohjs.dev19CoreClasses in local.properties to the compiled dev19 plaintext Core classes.')
+}
+def dev19CoreClasses = file(dev19CoreClassesPath)
+if (!file("${dev19CoreClasses}/com/gtocore").isDirectory() ||
+        !file("${dev19CoreClasses}/com/gtolib").isDirectory()) {
+    throw new GradleException("Missing dev19 plaintext Core and GTOLib classes at ${dev19CoreClasses}")
+}
+def dev19ClientCorePath = localBuildProperties.getProperty('gtohjs.dev19ClientCore', '')
+def dev19ClassMatchesPath = localBuildProperties.getProperty('gtohjs.dev19ClassMatches', '')
+if (dev19ClientCorePath.isBlank() || dev19ClassMatchesPath.isBlank()) {
+    throw new GradleException('Set gtohjs.dev19ClientCore and gtohjs.dev19ClassMatches in local.properties.')
+}
+def dev19ClientCore = file(dev19ClientCorePath)
+def dev19ClassMatches = file(dev19ClassMatchesPath)
+if (!dev19ClientCore.isFile() || !dev19ClassMatches.isFile()) {
+    throw new GradleException('Missing original dev19 Core JAR or candidate class map.')
+}
 kotlin { jvmToolchain(21) }
+sourceSets {
+    dev19Remapper {
+        java.srcDir 'src/remap/java'
+    }
+}
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
@@ -39,22 +68,25 @@ repositories {
 }
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    // Compile against the authoritative release API; never embed its JAR.
-    // Isolate the dev15 mapped Core cache from prior pack snapshots.
-    compileOnly fg.deobf('local.gtohjs.dev15:gtocore-forge-1.20.1:26.10.5')
-    compileOnly fg.deobf('local.gtohjs:gtceu-1.20.1-forge-1.20.1:26.10.41')
-    compileOnly fg.deobf('local.gtohjs:datasynclib-forge-1.20.1:26.10.9')
+    // The original dev19 Core JAR renames most internal classes in production.
+    // Compile against the matching Community plaintext classes, then verify and
+    // remap every production reference before a client artifact is deployed.
+    compileOnly files(dev19CoreClasses)
+    compileOnly fg.deobf('local.gtohjs.dev19:gtceu-1.20.1-forge-1.20.1:26.10.56')
+    compileOnly fg.deobf('local.gtohjs.dev19:datasynclib-forge-1.20.1:26.10.11')
     compileOnly('com.gto.fastcollection:FastCollection:26.8.7') { transitive = false }
     compileOnly fg.deobf('local.gtohjs:ldlib-forge-1.20.1:1.0.52.a')
-    compileOnly fg.deobf('local.gtohjs:appliedenergistics2-forge-1.20.1:15.2610.8')
+    compileOnly fg.deobf('local.gtohjs.dev19:appliedenergistics2-forge-1.20.1:15.2610.13')
     compileOnly fg.deobf('local.gtohjs:fastrecipesearch-1.20.1:26.8.4-forge')
     compileOnly('local.gtohjs:RecipeSearch:26.8.4')
     compileOnly fg.deobf('local.gtohjs:Botania-1.20.1:456-FORGE')
     compileOnly fg.deobf('local.gtohjs:emi:1.1.24+1.20.1+forge')
     compileOnly fg.deobf('local.gtohjs:configuration-forge-1.20.1:3.1.0')
-    compileOnly fg.deobf('maven.modrinth:jade:11.13.1+forge')
+    compileOnly fg.deobf('local.gtohjs:Jade-1.20.1-Forge:11.13.3')
     compileOnly('org.jetbrains.kotlin:kotlin-stdlib:2.3.20') { transitive = false }
     testRuntimeOnly('org.jetbrains.kotlin:kotlin-stdlib:2.3.20') { transitive = false }
+    dev19RemapperImplementation 'org.ow2.asm:asm-commons:9.9.1'
+    dev19RemapperImplementation 'org.ow2.asm:asm-tree:9.9.1'
 }
 configurations.testCompileOnly.extendsFrom(configurations.compileOnly)
 tasks.register('verifyGeneratedRecipes', JavaExec) {
@@ -112,7 +144,22 @@ tasks.named('jar', Jar).configure {
     from('LICENSE') { into 'META-INF'; rename { 'LICENSE_GTOHJS' } }
     manifest {
         attributes 'Implementation-Version': project.version,
-                   'Implementation-Title': 'GTOHJS dev15 machine adaptation'
+                   'Implementation-Title': 'GTOHJS dev19 machine adaptation'
     }
     finalizedBy 'reobfJar'
 }
+tasks.register('remapDev19Jar', JavaExec) {
+    dependsOn tasks.named('reobfJar'), tasks.named('dev19RemapperClasses')
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    classpath = sourceSets.dev19Remapper.runtimeClasspath
+    mainClass = 'com.gtohjs.build.Dev19Remap'
+    args layout.buildDirectory.file("libs/${mod_version}.jar").get().asFile.absolutePath,
+            dev19ClientCore.absolutePath,
+            dev19CoreClasses.absolutePath,
+            dev19ClassMatches.absolutePath,
+            layout.buildDirectory.file("dev19-client/${mod_version}.jar").get().asFile.absolutePath
+    inputs.files(dev19ClientCore, dev19ClassMatches)
+    inputs.dir(dev19CoreClasses)
+    outputs.file(layout.buildDirectory.file("dev19-client/${mod_version}.jar"))
+}
+tasks.named('build').configure { finalizedBy tasks.named('remapDev19Jar') }

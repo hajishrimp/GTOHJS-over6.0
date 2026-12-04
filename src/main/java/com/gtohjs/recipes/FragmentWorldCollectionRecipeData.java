@@ -2,6 +2,7 @@ package com.gtohjs.recipes;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gtocore.common.data.GTOItems;
@@ -378,7 +379,8 @@ final class FragmentWorldCollectionRecipeData {
         builder.notConsumable(fragment(dimension, 1));
         builder.chancedInput(drill(drill), 100 - drill * 10, 0);
         builder.chancedOutput(fragment(dimension, 1), 50, 0);
-        builder.outputFluids(FLUID_TEMPLATES[fluidIndex], amount);
+        ((GTRecipeBuilder) builder).outputFluids(
+                new FluidStack(FLUID_TEMPLATES[fluidIndex].getFluid(), amount));
         builder.circuitMeta(dimension == 0 ? mapPosition + 2 : mapPosition + 1);
         finish(builder, 200);
     }

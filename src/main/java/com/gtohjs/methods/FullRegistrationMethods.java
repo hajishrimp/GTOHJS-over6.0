@@ -2,8 +2,11 @@ package com.gtohjs.methods;
 
 import com.gtohjs.coremod.ProofLog;
 import com.gtohjs.machines.*;
+import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.registries.ForgeRegistries;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -46,6 +49,22 @@ public final class FullRegistrationMethods {
         VacuumCoverRegistration.validateLoaded();
         if(OWNED.size()!=35) throw new IllegalStateException("Expected 35 HJS machine IDs");
         for(var id:OWNED) if(GTRegistries.MACHINES.get(id)==null) throw new IllegalStateException("HJS machine missing: "+id);
+        verifyUpwardMachineBlock(MEInputAssemblyRegistration.STOCKING_INPUT_ID);
+        verifyUpwardMachineBlock(ThermalAndIntakeHatchRegistration.THERMAL_ID);
         ProofLog.record("35 machine IDs and vacuum cover verified; added-by tooltip ownership ready");
+    }
+
+    private static void verifyUpwardMachineBlock(ResourceLocation id) {
+        var definition = GTRegistries.MACHINES.get(id);
+        var registeredBlock = ForgeRegistries.BLOCKS.getValue(id);
+        if (!(registeredBlock instanceof MetaMachineBlock machineBlock) ||
+                machineBlock.definition != definition || registeredBlock != definition.get()) {
+            throw new IllegalStateException("Old-save machine block definition mismatch: " + id);
+        }
+        var facing = registeredBlock.getStateDefinition().getProperty("facing");
+        if (facing == null || !facing.getPossibleValues().contains(Direction.UP)) {
+            throw new IllegalStateException("Old-save machine block cannot face upward: " + id);
+        }
+        ModLog.info("Verified upward-facing old-save machine block: {}", id);
     }
 }

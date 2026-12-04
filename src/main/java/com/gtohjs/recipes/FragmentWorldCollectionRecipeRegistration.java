@@ -183,8 +183,7 @@ public final class FragmentWorldCollectionRecipeRegistration {
             ResourceLocation id = savedId(FragmentWorldCollectionRecipeData.rawId(index));
             GTRecipeDefinition definition = DEFINITIONS.get(id);
             validateCandidate(definition, index);
-            if (RecipeBuilder.get(id) != definition ||
-                    FragmentWorldCollectionRecipeTypeRegistration.definition().recipes.get(id) != definition) {
+            if (FragmentWorldCollectionRecipeTypeRegistration.definition().recipes.get(id) != definition) {
                 throw new IllegalStateException("Fragment-world recipe tables do not retain " + id);
             }
         }

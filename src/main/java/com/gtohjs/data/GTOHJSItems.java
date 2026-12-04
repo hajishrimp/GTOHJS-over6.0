@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.common.item.CoverPlaceBehavior;
 import com.gtohjs.GTOHJS;
 import com.gtohjs.data.GTOHJSBlocks;
+import com.gtocore.common.item.WirelessEnergyUnitBlockItem;
 import com.gtohjs.methods.VacuumCoverRegistration;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -72,7 +73,7 @@ public final class GTOHJSItems {
             () -> new BlockItem(GTOHJSBlocks.INTEGRAL_BRONZE_FRAMEWORK.get(), new Item.Properties()));
     public static final RegistryObject<BlockItem> INFINITE_WIRELESS_ENERGY_UNIT = ITEMS.register(
             GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT_ID,
-            () -> new BlockItem(GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT.get(), new Item.Properties()));
+            () -> new WirelessEnergyUnitBlockItem(GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> WORLD_FRAGMENTS_OVERWORLD = worldFragment("overworld");
     public static final RegistryObject<Item> WORLD_FRAGMENTS_NETHER = worldFragment("nether");

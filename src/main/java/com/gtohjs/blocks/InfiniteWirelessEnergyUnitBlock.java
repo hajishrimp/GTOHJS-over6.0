@@ -2,6 +2,8 @@ package com.gtohjs.blocks;
 
 import com.gtocore.common.block.WirelessEnergyUnitBlock;
 import com.gtocore.common.data.machines.MultiBlockG;
+import com.gtocore.common.blockentity.WirelessEnergyUnitBlockEntity;
+import com.gtohjs.data.GTOHJSBlockEntities;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gtohjs.methods.InfiniteEnergyPresentation;
 import com.gtohjs.methods.InfiniteWirelessEnergyMethods;
@@ -12,6 +14,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -38,6 +43,11 @@ public final class InfiniteWirelessEnergyUnitBlock extends WirelessEnergyUnitBlo
     }
 
     @Override
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
+        return GTOHJSBlockEntities.INFINITE_WIRELESS_ENERGY_UNIT.get().create(pos, state);
+    }
+
+    @Override
     public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter level,
                                 @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("gtocore.machine.tooltip.upgrade_action",
@@ -48,5 +58,6 @@ public final class InfiniteWirelessEnergyUnitBlock extends WirelessEnergyUnitBlo
         tooltip.add(Component.translatable("gtohjs.wireless_energy.throughput", InfiniteEnergyPresentation.infiniteText()));
         tooltip.add(Component.translatable("gtohjs.wireless_energy.loss"));
         tooltip.add(Component.translatable("gtohjs.wireless_energy.any_glass"));
+        WirelessEnergyUnitBlockEntity.appendTooltip(stack, getTier(), tooltip);
     }
 }

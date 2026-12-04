@@ -165,7 +165,7 @@ public final class GeneratedRecipeCodeCheck {
                 "Chinese attribution segmentation lost");
         require(Files.readString(resources.resolve("assets/gtohjs/lang/en_us.json")).contains("\"Added by %s\""),
                 "English attribution segmentation lost");
-        System.out.println("PASS five actual generator samples compiled against dev15/JVM21, production directory/JAR discovery 3 GT + 2 crafting");
+        System.out.println("PASS five actual generator samples compiled against dev19 plaintext Core/JVM21, production directory/JAR discovery 3 GT + 2 crafting");
         System.out.println("PASS control-character Java/SNBT round-trip, quantities/NBT/blank-grid source, invalid data and collision controls");
         System.out.println("PASS fourteen Kotlin class targets and static Forge tooltip event ABI; no game/runtime acceptance claimed");
     }

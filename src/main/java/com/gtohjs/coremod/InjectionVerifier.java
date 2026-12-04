@@ -28,6 +28,7 @@ public final class InjectionVerifier {
             {"com.gtocore.common.machine.monitor.MonitorEU", "gtohjs$dev11$monitorStorage"},
             {"com.gtocore.common.wireless.energy.map.GridSummaryPanel", "gtohjs$dev11$summaryStorage"},
             {"com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine", "gtohjs$dev11$stationCapacity"},
+            {"com.gtocore.common.blockentity.WirelessEnergyUnitBlockEntity", "gtohjs$dev19$unitCharge"},
             {"com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine", "gtohjs$dev15$stationThroughput"},
             {"com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine", "gtohjs$dev15$bankLimit"}
             ,{"com.gtocore.common.wireless.energy.map.GridNodeCard", "gtohjs$adaptive$nodeCard"}
@@ -37,13 +38,13 @@ public final class InjectionVerifier {
 
     public static void verifyLoading() {
         var core = ModList.get().getModContainerById("gtocore").orElseThrow(
-                () -> new IllegalStateException("GTOHJS requires GTOCore dev11 capabilities"));
+                () -> new IllegalStateException("GTOHJS requires GTOCore dev19 capabilities"));
         Object packVersion = core.getModInfo().getModProperties().get("pack_version");
         if (packVersion == null) {
             throw new IllegalStateException("GTOHJS requires GTOCore pack_version metadata");
         }
         ProofLog.record("GTOCore=" + core.getModInfo().getVersion() +
-                " pack=" + packVersion + " profile=dev15 semantic anchors");
+                " pack=" + packVersion + " profile=dev19 semantic anchors");
         ClassLoader loader = InjectionVerifier.class.getClassLoader();
         for (String[] target : TARGETS) {
             try {
@@ -75,7 +76,7 @@ public final class InjectionVerifier {
         ULVFragmentWorldCollectionMachine.verifyLoaded();
         FullRegistrationMethods.verifyLoaded();
         Fix2RegistrationMethods.verifyLoaded();
-        ProofLog.record("dev15 twenty required class transformations verified: PASS");
+        ProofLog.record("dev19 " + TARGETS.length + " required class transformations verified: PASS");
         // Client Data.commonInit is asynchronous; pending is not a missing transform.
         if (!GTOHJSBootstrap.allExecuted()) {
             ProofLog.record("recipe bridge pending asynchronous GTO data loading");

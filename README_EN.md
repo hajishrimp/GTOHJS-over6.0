@@ -2,27 +2,30 @@
 
 [中文](README.md) | English
 
-Current development version: `gtohjs-dev1-for-gtocore-0.6.0-dev15-fix3.jar`
+Current development target: `gtohjs-dev1-for-gtocore-0.6.0-dev19.jar`.
+Production Core symbol verification and crash repair are in progress.
 
 - [Changelog](CHANGELOG.md)
 - [Local build dependencies](libs/README.md)
+- [dev17 porting pitfalls](docs/DEV17-PORTING-PITFALLS.md) — what breaks when
+  moving this addon from the dev15 baseline to dev17, and what to check first.
 
 GTO HJS expands the Minecraft 1.20.1 Forge edition of GregTech Odyssey
-0.6.0-dev15 with additional machines, recipes and development tools. It registers
+0.6.0-dev19 with additional machines, recipes and development tools. It registers
 its content through GTO's native loading windows. The original GTOCore,
 GTOLib and GTOSeal files are read-only references.
 
-The dev15 adaptation keeps the adaptive wireless grid: four energy and laser hatches, a terminal
+The dev19 adaptation keeps the adaptive wireless grid: four energy and laser hatches, a terminal
 that fits the wireless energy substation, and a portable frequency flash item.
 The flash tooltip includes the same GTO HJS attribution as the addon's other items.
 The terminal holds up to 64 physical native wireless hatch templates in each
 of four slots; its positive frequency is unique across the server and remains
 reserved through unload, invalid structure and restart. Only mining the
 terminal or a successful frequency change releases its previous reservation.
-In the dev15 tower pattern, the terminal replaces one
+In the dev19 tower pattern, the terminal replaces one
 `gtocore:wireless_energy_tower_frame` block. Glass positions still require glass.
 Adaptive hatches use the tower owner's native grid balance, voltage reach and
-relay topology. Dev15 no longer has the native account-rate limit, so the
+relay topology. The current native grid has no account-rate limit, so the
 former rate-bypass injection has been removed. The
 local buffer is capped at `Long.MAX_VALUE`; shrinking templates discards EU
 above the new capacity. The tower terminal and hatches show status in their
@@ -38,8 +41,16 @@ glass casing tier; native wireless energy units keep their own glass-tier
 restriction. The addon shows animated Infinite/无限 for its capacity in Jade,
 the substation summary and the wireless energy monitor. The station throughput
 row and bank input/output limits show Infinite/无限 at `Long.MAX_VALUE`; finite
-values keep native formatting. The old registry ID has no migration mapping.
-The Java 21 online clean build and package checks passed. The user's first
+values keep native formatting. The dev19 unit uses the native block-entity
+charge format when placed, removed or reattached. The grid itself still stores
+at most `2^126 - 1 EU`; the addon does not change its storage or transfer code.
+The old registry ID has no migration mapping.
+
+Java 21 online clean builds have passed against reconstructed plaintext dev19
+classes. At the user's request, the addon was deployed and independent client
+launches began. The latest deployed build reaches machine registration but
+still crashes before world entry; production symbol and CoreMod repairs are
+continuing. In the earlier dev15 release, the user's first
 dev15 client run exposed a stale filename-keyed GTO resource cache that hid
 the new block and item models. The fix1 artifact uses a fresh filename so the
 models are indexed on the next launch. The adaptive grid terminal also uses
@@ -63,8 +74,9 @@ the user confirmed testing passed.
 - 23 independent `gtohjs` items: Recipe Editor, Custom Multiblock Structure
   Exporter, Vacuum Cover, two preloaded AE Component Packs, Integral Bronze
   Framework, Infinite Wireless Energy Tower Storage Unit and sixteen world fragments.
-- 30 `gtocore` machine or part definitions: twenty multiblocks plus the
-  collector, thermal forms, intake hatches and ME assemblies/buffers.
+- 35 `gtocore` machine or part definitions: twenty multiblocks plus the
+  collector, thermal forms, intake hatches, ME assemblies/buffers, five
+  adaptive-grid parts.
 - One Vacuum Cover definition with vacuum levels 1-3.
 - Seven additional recipe types: Rare Earth Processing, Fragment World
   Collection, Hyperdimensional Biochemical Processing, Large Petal Apothecary,
@@ -89,21 +101,22 @@ the user confirmed testing passed.
 | Minecraft | 1.20.1 |
 | Forge | 47.4.20 |
 | Java | Java 21; Java and Kotlin bytecode target JVM 21 |
-| GTOCore | dev15, original artifact version 26.10.5 |
-| GTM / GTCEu | 26.10.41 |
-| AE2 | 15.2610.8 |
+| GTOCore | dev19, original artifact version 26.10.5, build `ci-39008756421.1-39d0cf644a` |
+| GTM / GTCEu | 26.10.56 |
+| AE2 | 15.2610.13 |
+| DataSyncLib | 26.10.11 |
 | Configuration | 3.1.0 |
 | Kotlin | Compiler/stdlib API 2.3.20; runtime supplied by the existing pack |
 
-Botania, AppBot, LDLib, DataSyncLib and related integrations use the versions
-already supplied by the target dev15 pack. Third-party Mod JARs are not embedded
+Botania, AppBot, LDLib and related integrations use the versions
+already supplied by the target dev19 pack. Third-party Mod JARs are not embedded
 in GTOHJS. The separately published ME Placement Tool for gto is not a dependency.
 
 ## Install and build
 
-Close Minecraft, place the current GTOHJS JAR in the dev15 instance's `mods`
-directory, and keep only one GTOHJS version there. Keep the original GTOCore and
-GTOSeal artifacts supplied by the pack.
+After production symbol verification, close Minecraft, place the GTOHJS JAR in
+the dev19 instance's `mods` directory, and keep only one GTOHJS version there.
+Keep the original GTOCore and GTOSeal artifacts supplied by the pack.
 
 Use Java 21 and network access. From the project root in Git Bash, with the
 Java 21 runtime configured, run:
@@ -113,8 +126,8 @@ Java 21 runtime configured, run:
 ```
 
 The artifact is written to
-`build/libs/gtohjs-dev1-for-gtocore-0.6.0-dev15-fix3.jar`.
-Its numeric Forge loader version is `1.0.0-dev15`.
+`build/libs/gtohjs-dev1-for-gtocore-0.6.0-dev19.jar`.
+Its numeric Forge loader version is `1.0.0-dev19`.
 
 ## Standalone items and block
 
@@ -138,7 +151,7 @@ items and all explicitly owned machine items; only the "GTO HJS" name is rainbow
 
 ## All machines and multiblock parts
 
-All 30 definitions use the `gtocore` namespace.
+All 35 definitions use the `gtocore` namespace.
 
 | Name | Registry path | Core behavior |
 | --- | --- | --- |
@@ -165,6 +178,11 @@ All 30 definitions use the `gtocore` namespace.
 | Electromagnetic Thermal Control Machine | `electromagnetic_thermal_control_machine` | Standalone zero-energy heat form and selectable output direction. |
 | Advanced Infinite Intake Hatch | `advanced_infinite_intake_hatch` | MV intake with selectable air, oxygen or nitrogen. |
 | Ultimate Infinite Intake Hatch | `ultimate_infinite_intake_hatch` | IV intake with large capacity and per-tick refill. |
+| Adaptive Grid Energy Input Hatch | `adaptive_net_energy_input_hatch` | Draws power from the tower owner's native grid. |
+| Adaptive Grid Power Output Hatch | `adaptive_net_energy_output_hatch` | Supplies power through the tower owner's native grid. |
+| Adaptive Grid Laser Target Hatch | `adaptive_net_laser_target_hatch` | Native-grid laser power input. |
+| Adaptive Grid Laser Source Hatch | `adaptive_net_laser_source_hatch` | Native-grid laser power output. |
+| Adaptive Grid Terminal | `adaptive_net_energy_terminal` | Frequency-bound terminal for the wireless energy tower. |
 | Plasma Machine Tool | `plasma_machine_tool` | Order-aware processing with item and fluid outputs on X/Q. |
 | Hadron Catalytic Refinery | `hadron_catalytic_refinery` | Order-aware processing with item and fluid outputs on X/Q. |
 | Quantum Mass Spectrum Array | `quantum_mass_spectrum_array` | Order-aware processing with item and fluid outputs on X/Q. |

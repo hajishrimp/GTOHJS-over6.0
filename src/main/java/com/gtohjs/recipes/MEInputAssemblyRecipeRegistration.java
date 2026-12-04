@@ -214,8 +214,7 @@ public final class MEInputAssemblyRecipeRegistration {
                 GTRecipeDefinition definition = definitions.get(index);
                 validate(spec, definition);
                 ResourceLocation id = savedId(spec.rawId());
-                if (RecipeBuilder.get(id) != definition ||
-                        GTORecipeTypes.ASSEMBLER_RECIPES.recipes.get(id) != definition) {
+                if (GTORecipeTypes.ASSEMBLER_RECIPES.recipes.get(id) != definition) {
                     throw new IllegalStateException("GTO assembler recipe tables do not retain " + id);
                 }
             }

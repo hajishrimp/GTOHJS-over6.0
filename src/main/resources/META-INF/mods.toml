@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_loader_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-description='''GTOHJS dev11: multiblocks, recipes, hatches, ME assemblies, pattern buffers, tools, component packs and infinite wireless energy unit.'''
+description='''GTOHJS dev19: multiblocks, recipes, hatches, ME assemblies, pattern buffers, tools, component packs and infinite wireless energy unit.'''
 
 [[dependencies.${mod_id}]]
 modId="minecraft"
@@ -26,20 +26,27 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="gtocore"
 mandatory=true
-versionRange="[26.9.5,)"
+versionRange="[26.10.5,26.10.6)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="gtceu"
 mandatory=true
-versionRange="[26.10.8,)"
+versionRange="[26.10.56,26.10.57)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="ae2"
 mandatory=true
-versionRange="[15.2610.2,)"
+versionRange="[15.2610.13,15.2610.14)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="datasynclib"
+mandatory=true
+versionRange="[26.10.11,26.10.12)"
 ordering="AFTER"
 side="BOTH"

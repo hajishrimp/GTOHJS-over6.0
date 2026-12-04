@@ -382,8 +382,7 @@ public final class OneStopRareEarthRecipeRegistration {
                 GTRecipeDefinition definition = definitions.get(index);
                 validate(spec, definition);
                 ResourceLocation id = savedId(spec.rawId());
-                if (RecipeBuilder.get(id) != definition ||
-                        OneStopRareEarthRecipeTypeRegistration.definition().recipes.get(id) != definition) {
+                if (OneStopRareEarthRecipeTypeRegistration.definition().recipes.get(id) != definition) {
                     throw new IllegalStateException("GTO recipe tables do not retain " + id);
                 }
             }

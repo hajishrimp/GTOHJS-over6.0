@@ -128,7 +128,7 @@ public final class RecipeRegistrationMethods {
             GTRecipeDefinition definition = acceptedDefinitions.get(index);
             validateGTDefinition(entry, definition);
             ResourceLocation finalId = RecipeBuilder.getTypeID(entry.rawId(), entry.recipeType());
-            if (RecipeBuilder.get(finalId) != definition || entry.recipeType().recipes.get(finalId) != definition) {
+            if (entry.recipeType().recipes.get(finalId) != definition) {
                 throw new IllegalStateException("Final GT recipe tables do not retain " + finalId);
             }
         }

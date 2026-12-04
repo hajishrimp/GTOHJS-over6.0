@@ -14,7 +14,6 @@ import com.gtolib.api.ae2.stacks.TagPrefixKey;
 import com.gtolib.api.annotation.DataGeneratorScanned;
 import com.gtolib.api.annotation.language.RegisterLanguage;
 import com.gtolib.api.recipe.RecipeType;
-import com.gtolib.api.recipe.lookup.IIngredientConvertible;
 import com.gtolib.utils.GTOUtils;
 
 import com.gregtechceu.gtceu.api.GTCEuAPI;
@@ -537,14 +536,14 @@ public final class MESuperWildcardPatternBufferPartMachine extends MEOutputCapab
         }
     }
 
-    private static void addSearchKey(IntLongMap map, AEKey key) {
+    private static void addSearchKey(GTRecipeType type, IntLongMap map, AEKey key) {
         var normalized = normalizeSearchKey(key);
         if (normalized != null) {
-            ((IIngredientConvertible) normalized).gtolib$convert(Integer.MAX_VALUE, map);
+            type.convertKey(normalized, Integer.MAX_VALUE, map);
         }
     }
 
-    private static @Nullable Object normalizeSearchKey(AEKey key) {
+    private static @Nullable AEKey normalizeSearchKey(AEKey key) {
         if (key instanceof AEItemKey what &&
                 what.getItem() == CustomItems.VIRTUAL_ITEM_PROVIDER.get() &&
                 what.getTag() != null &&
@@ -660,7 +659,7 @@ public final class MESuperWildcardPatternBufferPartMachine extends MEOutputCapab
                 if (what == null) {
                     return null;
                 }
-                addSearchKey(working, what);
+                addSearchKey(activeType, working, what);
             }
             return working;
         }
@@ -680,7 +679,7 @@ public final class MESuperWildcardPatternBufferPartMachine extends MEOutputCapab
         private IntLongMap buildFixedInputMap(GTRecipeType type) {
             var map = new IntLongMap();
             for (var stack : fixedInputKeys) {
-                addSearchKey(map, stack.what());
+                addSearchKey(type, map, stack.what());
             }
             return map;
         }

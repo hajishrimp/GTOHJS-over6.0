@@ -5,6 +5,7 @@ import com.gtohjs.adaptivenet.AdaptiveTemplateRegistry;
 import com.gtohjs.adaptivenet.AdaptiveTemplateCommand;
 import com.gtohjs.coremod.ProofLog;
 import com.gtohjs.data.GTOHJSBlocks;
+import com.gtohjs.data.GTOHJSBlockEntities;
 import com.gtohjs.data.GTOHJSItems;
 import com.gtohjs.methods.Fix2RegistrationMethods;
 import com.gtohjs.config.MEPatternBufferConfig;
@@ -24,12 +25,13 @@ public final class GTOHJS {
         var modBus = context.getModEventBus();
         MEPatternBufferConfig.HOLDER.getConfigInstance();
         GTOHJSBlocks.register(modBus);
+        GTOHJSBlockEntities.register(modBus);
         GTOHJSItems.register(modBus);
         modBus.addListener(this::loadComplete);
         MinecraftForge.EVENT_BUS.addListener(this::beforeServer);
         MinecraftForge.EVENT_BUS.addListener(this::serverStarted);
         MinecraftForge.EVENT_BUS.addListener(AdaptiveTemplateCommand::register);
-        ProofLog.record("addon constructed; fix3 complete feature adaptation");
+        ProofLog.record("addon constructed; dev19 adaptation");
     }
 
     private void loadComplete(FMLLoadCompleteEvent event) {

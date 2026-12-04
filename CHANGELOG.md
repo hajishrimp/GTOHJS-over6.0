@@ -1,5 +1,23 @@
 # GTO HJS Changelog
 
+## dev1-for-gtocore-0.6.0-dev19 (local adaptation in progress, 2026-10-18)
+
+- Retargeted the build to the original dev19 client prerequisites: GTCEu
+  26.10.56, AE2 15.2610.13 and DataSyncLib 26.10.11. Java 21 online clean
+  build passes against matching reconstructed plaintext Core/GTOLib classes.
+- Removed the abandoned fully adaptive maintenance hatch's current source,
+  registration, resources and gravity injection. Its dev15 record below is
+  historical only.
+- Adapted infinite wireless units to dev19 super-unit counting and native
+  block-entity charge handoff while keeping their registry ID and the native
+  grid's `2^126 - 1 EU` storage limit.
+- Replaced the obsolete AE ingredient-conversion interface call with dev19's
+  recipe-type conversion method.
+- The original Core JAR uses production class and member obfuscation, and some
+  method descriptors differ from the plaintext compile classes. At the user's
+  explicit request, the current addon was placed in the dev19 client with
+  matching build/install hashes. It has not been launched or load-verified.
+
 ## dev1-for-gtocore-0.6.0-dev15-fix3 vs 5.0per2-for-gtocore-0.5.6-beta (2026-10-14)
 
 对比基准 / Comparison baseline: local 0.5.6-beta build

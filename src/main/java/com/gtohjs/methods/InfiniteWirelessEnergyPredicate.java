@@ -1,7 +1,6 @@
 package com.gtohjs.methods;
 
 import com.gtocore.api.pattern.GTOPredicates;
-import com.gtocore.common.block.WirelessEnergyUnitBlock;
 import com.gtocore.common.block.WirelessEnergyTowerUnit;
 import com.gtocore.api.wireless.energy.Provider;
 import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
@@ -55,10 +54,13 @@ public final class InfiniteWirelessEnergyPredicate {
         }
         if (count == 0) return nativeUnits;
         var result = new ArrayList<Provider.Unit>(nativeUnits.size() + 1);
-        var nativeMax = WirelessEnergyUnitBlock.get(GTValues.MAX);
+        boolean replaced = false;
         for (var unit : nativeUnits) {
-            if (nativeMax != null && unit.tier() == GTValues.MAX &&
-                    unit.capacity().equals(nativeMax.getCapacity()) && unit.loss() == nativeMax.getLoss()) {
+            // dev19 applies super-unit multipliers before building Provider.Unit.
+            // Its ordinary MAX entry includes both native and addon blocks.
+            if (unit.tier() == GTValues.MAX) {
+                if (replaced) throw new IllegalStateException("Multiple native MAX wireless unit entries");
+                replaced = true;
                 int remaining = unit.count() - count;
                 if (remaining < 0) throw new IllegalStateException("Infinite wireless unit count exceeds native MAX count");
                 if (remaining > 0) result.add(new Provider.Unit(unit.tier(), remaining, unit.capacity(), unit.loss()));
@@ -66,6 +68,7 @@ public final class InfiniteWirelessEnergyPredicate {
                 result.add(unit);
             }
         }
+        if (!replaced) throw new IllegalStateException("Missing dev19 MAX wireless unit entry");
         var addon = GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT.get();
         result.add(new Provider.Unit(addon.isGridScaled() ? GTValues.MAX : Provider.Unit.FIXED,
                 count, addon.getCapacity(), addon.getLoss()));

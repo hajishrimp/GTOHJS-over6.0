@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
 import com.gregtechceu.gtceu.api.recipe.content.ContentList;
 import com.gregtechceu.gtceu.api.recipe.content.KeyIngredient;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -114,10 +115,11 @@ public final class ImportedChemicalReactorRecipeRegistration {
         builder.inputItems(ChemicalHelper.get(TagPrefix.dust, spec.inputMaterial(), 1))
                 .outputItems(ChemicalHelper.get(TagPrefix.dust, GTMaterials.PlatinumGroupSludge,
                         spec.outputDustAmount()))
-                .inputFluids(GTMaterials.NitricAcid, NITRIC_ACID_AMOUNT)
-                .outputFluids(spec.outputFluidMaterial(), NITRIC_ACID_AMOUNT)
                 .EUt(EU_PER_TICK)
                 .duration(spec.duration());
+        ((GTRecipeBuilder) builder).inputFluids(GTMaterials.NitricAcid, NITRIC_ACID_AMOUNT);
+        ((GTRecipeBuilder) builder).outputFluids(
+                new FluidStack(spec.outputFluidMaterial().getFluid(), NITRIC_ACID_AMOUNT));
     }
 
     public static void accept(GTRecipeDefinition candidate, int index) {
@@ -344,8 +346,7 @@ public final class ImportedChemicalReactorRecipeRegistration {
                 validate(spec, definition);
 
                 ResourceLocation id = savedId(spec.rawId());
-                if (RecipeBuilder.get(id) != definition ||
-                        GTORecipeTypes.CHEMICAL_RECIPES.recipes.get(id) != definition) {
+                if (GTORecipeTypes.CHEMICAL_RECIPES.recipes.get(id) != definition) {
                     throw new IllegalStateException("GTO recipe tables do not retain " + id);
                 }
             }

@@ -171,7 +171,7 @@ public final class ForgeHammerBulkRecipeRegistration {
         try {
             for (Map.Entry<ResourceLocation, GTRecipeDefinition> entry : DEFINITIONS.entrySet()) {
                 ResourceLocation savedId = RecipeBuilder.getTypeID(entry.getKey(), GTORecipeTypes.CLUSTER_RECIPES);
-                GTRecipeDefinition retained = RecipeBuilder.get(savedId);
+                GTRecipeDefinition retained = GTORecipeTypes.CLUSTER_RECIPES.recipes.get(savedId);
                 if (retained != entry.getValue()) {
                     throw new IllegalStateException("Finalized recipe table lost " + savedId);
                 }
