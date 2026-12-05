@@ -1,8 +1,7 @@
 package com.gtohjs.adaptivenet
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine
-import com.gregtechceu.gtceu.core.ILevel
-import com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine
 import com.gtohjs.adaptivenet.AdaptiveTeamAccess.teamOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.GlobalPos
@@ -14,6 +13,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.MinecraftServer
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.chunk.LevelChunk
 import net.minecraft.world.level.saveddata.SavedData
 import java.util.UUID
 import java.util.function.Function
@@ -25,7 +25,7 @@ class FrequencyRegistry : SavedData() {
     data class Entry(val terminal: GlobalPos, val owner: UUID?)
 
     @JvmRecord
-    data class Connection(val terminal: AdaptiveNetTerminalPartMachine, val tower: WirelessEnergySubstationMachine)
+    data class Connection(val terminal: AdaptiveNetTerminalPartMachine, val tower: MultiblockControllerMachine)
 
     private val frequencies = HashMap<Long, Entry>()
 
@@ -79,11 +79,12 @@ class FrequencyRegistry : SavedData() {
     fun active(frequency: Long, server: MinecraftServer): Connection? {
         val entry = reserved(frequency)
         if (entry == null) return null
-        val level = server.getLevel(entry.terminal.dimension())
-        if (level == null) return null
+        val level = server.getLevel(entry.terminal.dimension()) ?: return null
         // The terminal lookup runs in the server tick and must never load a chunk.
-        val blockEntity = ILevel.getCachedBlockEntity(level, entry.terminal.pos())
-        if (blockEntity == null || blockEntity.isRemoved()) return null
+        val pos = entry.terminal.pos()
+        val chunk = level.chunkSource.getChunkNow(pos.x shr 4, pos.z shr 4) ?: return null
+        val blockEntity = chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.CHECK) ?: return null
+        if (blockEntity.isRemoved()) return null
         val machine = MetaMachine.getMachine(blockEntity)
         if (machine !is AdaptiveNetTerminalPartMachine || machine.frequency() != frequency) return null
         val tower = machine.tower()

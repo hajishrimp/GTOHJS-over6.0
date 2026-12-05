@@ -2,85 +2,80 @@ package com.gtohjs.adaptivenet
 
 import com.gregtechceu.gtceu.api.GTValues
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity
-import com.gregtechceu.gtceu.api.gui.GuiTextures
+import com.gregtechceu.gtceu.api.capability.IEnergyInfoProvider
 import com.gregtechceu.gtceu.api.gui.fancy.TabsWidget
-import com.gregtechceu.gtceu.api.gui.widget.LongInputWidget
-import com.gregtechceu.gtceu.api.gui.widget.SlotWidget
-import com.suried.gtoutils.schedule.Task
+import com.gregtechceu.gtceu.api.machine.feature.IFancyUIMachine
 import com.gregtechceu.gtceu.api.machine.feature.IMachineLife
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine
-import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler
+import com.gregtechceu.gtceu.api.transfer.key.StackInventory
+import com.gregtechceu.gtceu.uipro.LayoutStyle
+import com.gregtechceu.gtceu.uipro.elements.Form
+import com.gregtechceu.gtceu.uipro.elements.ItemSlot
+import com.gregtechceu.gtceu.uipro.elements.NumberField
+import com.gregtechceu.gtceu.uipro.elements.SlotGrid
+import com.gregtechceu.gtceu.uiwidgets.display.MachineDisplay
 import com.gregtechceu.gtceu.utils.FormattingUtil
 import com.gto.datasynclib.annotations.SaveToDisk
-import com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine
 import com.gtohjs.adaptivenet.AdaptiveTeamAccess.sameTeam
 import com.gtohjs.client.renderer.AdaptiveNetFrequencyIcon
-import com.hepdd.gtmthings.api.gui.widget.AlignComponentPanelWidget
-import com.hepdd.gtmthings.api.gui.widget.AlignLabelWidget
-import com.hepdd.gtmthings.api.gui.widget.FixedDraggableScrollableWidgetGroup
-import com.hepdd.gtmthings.api.misc.WirelessEnergyContainer
-import com.hepdd.gtmthings.utils.FormatUtil
-import com.lowdragmc.lowdraglib.gui.editor.ColorPattern
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture
 import com.lowdragmc.lowdraglib.gui.texture.ResourceTexture
-import com.lowdragmc.lowdraglib.gui.widget.LabelWidget
 import com.lowdragmc.lowdraglib.gui.widget.Widget
-import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup
+import com.suried.gtoutils.schedule.Task
 import net.minecraft.ChatFormatting
 import net.minecraft.core.GlobalPos
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.BlockHitResult
-import java.util.*
-import java.util.function.Consumer
+import java.util.UUID
 import java.util.function.Supplier
 import java.util.function.UnaryOperator
 import kotlin.math.min
 
-/** Tower-only frequency and four physical template slots for the 0.5.6 ledger. */
-class AdaptiveNetTerminalPartMachine(holder: MetaMachineBlockEntity) : MultiblockPartMachine(holder), IMachineLife {
+/** Tower-only frequency and four physical templates shared by hatches on that frequency. */
+class AdaptiveNetTerminalPartMachine(holder: MetaMachineBlockEntity) :
+    MultiblockPartMachine(holder), IFancyUIMachine, IMachineLife {
     @field:SaveToDisk
     private var frequency: Long = 0
 
+    // StackInventory uses the original slot-indexed item payload and GTM's legacy decoder.
     @field:SaveToDisk
-    private val templates: CustomItemStackHandler
+    private val templates: StackInventory = object : StackInventory(FAMILIES.size) {
+        override fun isItemValid(slot: Int, stack: ItemStack): Boolean {
+            val family = FAMILIES.getOrNull(slot) ?: return false
+            return AdaptiveTemplateRegistry.of(stack, family) != null
+        }
+    }
     private var reservationSubscription: Task? = null
-    private var displayLedger: WirelessEnergyContainer? = null
-    private var displayText: List<Component?>? = null
 
     init {
-        templates = object : CustomItemStackHandler(4) {
-            override fun getSlotLimit(slot: Int): Int {
-                return 64
-            }
-
-            override fun isItemValid(slot: Int, stack: ItemStack): Boolean {
-                return slot >= 0 && slot < FAMILIES.size && AdaptiveTemplateRegistry.of(stack, FAMILIES[slot]) != null
+        templates.setOnContentsChanged {
+            if (!isRemote()) {
+                onChanged()
+                requestSync()
             }
         }
-        templates.setOnContentsChanged(Runnable { this.changedTemplates() })
     }
 
-    fun frequency(): Long {
-        return frequency
-    }
+    fun frequency(): Long = frequency
 
-    fun tower(): WirelessEnergySubstationMachine? {
+    fun tower(): MultiblockControllerMachine? {
         for (controller in getControllers()) {
-            if (controller is WirelessEnergySubstationMachine && controller.isFormed()) return controller
+            if (controller is MultiblockControllerMachine && controller.isFormed() &&
+                controller.getDefinition().getId() == TOWER_ID
+            ) return controller
         }
         return null
     }
 
-    fun towerOwner(): UUID? {
-        val tower = tower()
-        return if (tower == null) null else tower.getOwnerUUID()
-    }
+    fun towerOwner(): UUID? = tower()?.getOwnerUUID()
 
     fun globalPos(): GlobalPos? {
         val level = getLevel() as? ServerLevel ?: return null
@@ -109,34 +104,28 @@ class AdaptiveNetTerminalPartMachine(holder: MetaMachineBlockEntity) : Multibloc
     private fun refreshReservation() {
         val level = getLevel() as? ServerLevel ?: return
         if (frequency <= 0) return
-        val owner = towerOwner()
-        val position = globalPos()
-        if (owner == null || position == null) return
-        val registry: FrequencyRegistry = FrequencyRegistry.get(level.getServer())
+        val owner = towerOwner() ?: return
+        val position = globalPos() ?: return
+        val registry = FrequencyRegistry.get(level.getServer())
         val saved = registry.reserved(frequency)
-        if (saved != null && saved.terminal == position && (owner != saved.owner)) {
+        if (saved != null && saved.terminal == position && owner != saved.owner) {
             registry.rebind(frequency, frequency, FrequencyRegistry.Entry(position, owner))
         }
     }
 
     override fun onMachineRemoved() {
         reservationSubscription = Task.cancel(reservationSubscription)
-        val level = getLevel()
-        if (level is ServerLevel) {
-            val position = globalPos()
-            if (position != null) FrequencyRegistry.get(level.getServer()).release(frequency, position)
-            for (i in 0..<templates.getSlots()) {
-                val stack = templates.getStackInSlot(i)
-                if (!stack.isEmpty()) {
-                    Containers.dropItemStack(
-                        level,
-                        getPos().getX().toDouble(),
-                        getPos().getY().toDouble(),
-                        getPos().getZ().toDouble(),
-                        stack.copy()
-                    )
-                    templates.setStackInSlot(i, ItemStack.EMPTY)
-                }
+        val level = getLevel() as? ServerLevel ?: return
+        val position = globalPos()
+        if (position != null) FrequencyRegistry.get(level.getServer()).release(frequency, position)
+        val pos = getPos()
+        for (i in 0..<templates.getSlots()) {
+            val stack = templates.getStackInSlot(i)
+            if (!stack.isEmpty()) {
+                Containers.dropItemStack(
+                    level, pos.getX().toDouble(), pos.getY().toDouble(), pos.getZ().toDouble(), stack.copy()
+                )
+                templates.setStackInSlot(i, ItemStack.EMPTY)
             }
         }
     }
@@ -144,48 +133,31 @@ class AdaptiveNetTerminalPartMachine(holder: MetaMachineBlockEntity) : Multibloc
     fun setFrequency(player: Player, next: Long): Boolean {
         val level = getLevel() as? ServerLevel ?: return false
         if (next < 0 || !canConfigure(player)) return false
-        return changeFrequency(level, next, player)
-    }
-
-    private fun setFrequencyFromUI(next: Long) {
-        val level = getLevel() as? ServerLevel ?: return
-        changeFrequency(level, next, null)
-    }
-
-    private fun changeFrequency(level: ServerLevel, next: Long, player: Player?): Boolean {
-        val position = globalPos()
-        if (position == null || next < 0) return false
+        val position = globalPos() ?: return false
         if (!FrequencyRegistry.get(level.getServer()).rebind(
                 frequency, next, FrequencyRegistry.Entry(position, towerOwner())
             )
         ) {
-            if (player != null) player.displayClientMessage(
-                Component.translatable("gtocore.adaptive_net.frequency_taken"), true
-            )
+            player.displayClientMessage(Component.translatable("gtocore.adaptive_net.frequency_taken"), true)
             return false
         }
         frequency = next
-        displayText = null
         onChanged()
         requestSync()
         return true
     }
 
     fun canConfigure(player: Player): Boolean {
+        if (isRemoved()) return false
         var owner = towerOwner()
         val level = getLevel()
         if (owner == null && level is ServerLevel) {
-            val saved: FrequencyRegistry.Entry? =
-                FrequencyRegistry.get(level.getServer()).reserved(frequency)
-            if (saved != null) owner = saved.owner
+            owner = FrequencyRegistry.get(level.getServer()).reserved(frequency)?.owner
         }
         return owner == null || sameTeam(owner, player.getUUID())
     }
 
-    override fun shouldOpenUI(
-        player: Player, hand: InteractionHand?,
-        hit: BlockHitResult?
-    ): Boolean {
+    override fun shouldOpenUI(player: Player, hand: InteractionHand?, hit: BlockHitResult?): Boolean {
         return canConfigure(player)
     }
 
@@ -200,13 +172,14 @@ class AdaptiveNetTerminalPartMachine(holder: MetaMachineBlockEntity) : Multibloc
             return Component.translatable(
                 "gtocore.adaptive_net.voltage_tier",
                 GTValues.VN[tier], FormattingUtil.formatNumbers(voltage)
-            )
-                .withStyle(UnaryOperator { style: Style? -> style!!.withColor(GTValues.VCM[tier]) })
+            ).withStyle(UnaryOperator { style: Style? -> style!!.withColor(GTValues.VCM[tier]) })
         }
     }
 
     fun power(family: AdaptiveTemplateRegistry.Family?): Power {
-        val stack = templates.getStackInSlot(slot(family))
+        val slot = FAMILIES.indexOf(family)
+        require(slot >= 0) { "Unsupported adaptive template family: " + family }
+        val stack = templates.getStackInSlot(slot)
         val spec = AdaptiveTemplateRegistry.of(stack, family)
         if (spec == null || spec.voltage <= 0) return Power(0, 0, 0, 0)
         val voltage = spec.voltage
@@ -214,141 +187,89 @@ class AdaptiveNetTerminalPartMachine(holder: MetaMachineBlockEntity) : Multibloc
         return Power(spec.tier, voltage, amps, voltage * amps)
     }
 
-    private fun changedTemplates() {
-        if (!isRemote()) {
-            displayText = null
-            onChanged()
-            requestSync()
-        }
-    }
+    override fun createUIWidget(): Widget = MachineDisplay.page(this, this::addDisplayText)
 
-    override fun createUIWidget(): Widget? {
-        val page = WidgetGroup(0, 0, DISPLAY_WIDTH + 16, 125)
-        page.addWidget(
-            FixedDraggableScrollableWidgetGroup(4, 4, DISPLAY_WIDTH + 8, 117)
-                .setBackground(GuiTextures.DISPLAY)
-                .setYScrollBarWidth(2)
-                .setYBarStyle(null, ColorPattern.T_WHITE.rectTexture().setRadius(1f))
-                .addWidget(
-                    AlignLabelWidget(
-                        DISPLAY_WIDTH / 2 + 4, 5,
-                        holder.getBlockState().getBlock().getDescriptionId()
-                    ).setTextAlign(AlignLabelWidget.ALIGN_CENTER)
-                )
-                .addWidget(
-                    AlignComponentPanelWidget(
-                        4,
-                        17,
-                        Consumer { lines: MutableList<Component?>? -> this.addDisplayText(lines!!) })
-                        .setMaxWidthLimit(DISPLAY_WIDTH)
-                )
-        )
-        return page.setBackground(GuiTextures.BACKGROUND_INVERSE)
-    }
-
-    private fun addDisplayText(lines: MutableList<Component?>) {
+    private fun addDisplayText(lines: MutableList<Component>) {
         if (isRemote()) return
-        val tower = tower()
-        val ledger = if (tower == null || tower.getOwnerUUID() == null) null else tower.getWirelessEnergyContainer()
-        if (displayText == null || ledger !== displayLedger || holder.getOffsetTimer() % 10 == 0) {
-            displayLedger = ledger
-            val text = ArrayList<Component?>()
-            text.add(Component.translatable("gtocore.adaptive_net.frequency", frequency))
-            text.add(
-                Component.translatable(if (ledger == null) "gtocore.adaptive_net.no_tower" else "gtocore.adaptive_net.connected")
-                    .withStyle(if (ledger == null) ChatFormatting.RED else ChatFormatting.GREEN)
-            )
-            val stat = if (ledger == null) null else ledger.getEnergyStat()
-            text.add(
+        val connectedTower = tower()?.takeIf { it.getOwnerUUID() != null }
+        val grid = connectedTower as? IEnergyInfoProvider
+        val input = grid?.getInputPerSec()?.div(TICKS_PER_SECOND)
+        val output = grid?.getOutputPerSec()?.div(TICKS_PER_SECOND)
+        val net = if (input != null && output != null) input - output else null
+        lines.add(Component.translatable("gtocore.adaptive_net.frequency", frequency))
+        lines.add(
+            Component.translatable(
+                if (connectedTower == null) "gtocore.adaptive_net.no_tower" else "gtocore.adaptive_net.connected"
+            ).withStyle(if (connectedTower == null) ChatFormatting.RED else ChatFormatting.GREEN)
+        )
+        lines.add(Component.translatable("gtocore.adaptive_net.grid_input", formatRate(input)))
+        lines.add(Component.translatable("gtocore.adaptive_net.grid_output", formatRate(output)))
+        lines.add(Component.translatable("gtocore.adaptive_net.grid_net", formatRate(net)))
+        for (family in FAMILIES) {
+            val configured = power(family)
+            lines.add(
                 Component.translatable(
-                    "gtocore.adaptive_net.grid_input",
-                    if (stat == null) "--" else FormatUtil.formatBigDecimalNumberOrSic(stat.getAvgInput())
+                    "gtocore.adaptive_net.template_configuration",
+                    Component.translatable("gtocore.adaptive_net.family." + family.name.lowercase()),
+                    configured.voltageText(), configured.amperage,
+                    FormattingUtil.formatNumbers(configured.euPerTick),
+                    FormattingUtil.formatNumbers(configured.bufferCapacity())
                 )
             )
-            text.add(
-                Component.translatable(
-                    "gtocore.adaptive_net.grid_output",
-                    if (stat == null) "--" else FormatUtil.formatBigDecimalNumberOrSic(stat.getAvgOutput())
-                )
-            )
-            text.add(
-                Component.translatable(
-                    "gtocore.adaptive_net.grid_net",
-                    if (stat == null) "--" else FormatUtil.formatBigDecimalNumberOrSic(stat.getAvgEnergy())
-                )
-            )
-            for (family in FAMILIES) {
-                val configured = power(family)
-                text.add(
-                    Component.translatable(
-                        "gtocore.adaptive_net.template_configuration",
-                        Component.translatable(
-                            "gtocore.adaptive_net.family." +
-                                    family!!.name.lowercase()
-                        ),
-                        configured.voltageText(), configured.amperage,
-                        FormattingUtil.formatNumbers(configured.euPerTick),
-                        FormattingUtil.formatNumbers(configured.bufferCapacity())
-                    )
-                )
-            }
-            displayText = java.util.List.copyOf<Component?>(text)
         }
-        lines.addAll(displayText!!)
     }
+
+    private fun formatRate(value: Double?): String = value?.let { FormattingUtil.formatNumbers(it) } ?: "--"
 
     override fun attachSideTabs(tabs: TabsWidget) {
-        super.attachSideTabs(tabs)
+        super<IFancyUIMachine>.attachSideTabs(tabs)
         tabs.attachSubTab(
             AdaptiveNetTab(
                 Component.translatable("gtocore.adaptive_net.frequency_page"),
-                AdaptiveNetFrequencyIcon, Supplier { this.frequencyPage() })
+                AdaptiveNetFrequencyIcon, Supplier { frequencyPage() }
+            )
         )
         tabs.attachSubTab(
             AdaptiveNetTab(
                 Component.translatable("gtocore.adaptive_net.adaptive_page"),
-                ADAPTIVE_ICON, Supplier { this.templatePage() })
+                ADAPTIVE_ICON, Supplier { templatePage() }
+            )
         )
     }
 
     private fun frequencyPage(): Widget {
-        val page = WidgetGroup(0, 0, 158, 50)
-        page.addWidget(LabelWidget(5, 5, "gtocore.adaptive_net.frequency_page"))
-        page.addWidget(
-            LongInputWidget(
-                5, 23, 148, 14,
-                Supplier { this.frequency() }, Consumer { next: Long? -> this.setFrequencyFromUI(next!!) }).setMin(0L)
-                .setMax(Long.MAX_VALUE)
+        val page = Form.page()
+        val field = NumberField.ofLong(
+            LayoutStyle.AUTO, { frequency() },
+            { next -> page.gui?.entityPlayer?.let { setFrequency(it, next) } },
+            0L, Long.MAX_VALUE
         )
-        return page
+        return page.addChild(Form.numberRow(Component.translatable("gtocore.adaptive_net.frequency_page"), field))
     }
 
     private fun templatePage(): Widget {
-        val page = WidgetGroup(0, 0, 158, 69)
-        for (i in FAMILIES.indices) {
-            val x = 10 + i * 39
-            page.addWidget(SlotWidget(templates, i, x, 22, true, true))
+        val page = Form.page()
+        val slots = SlotGrid.of(FAMILIES.size, FAMILIES.size) { index ->
+            ItemSlot.of(templates, index).disabled(
+                { page.gui?.entityPlayer?.let { !canConfigure(it) } ?: true }, null
+            )
         }
-        page.addWidget(LabelWidget(5, 5, "gtocore.adaptive_net.adaptive_page"))
-        page.addWidget(LabelWidget(5, 49, "gtocore.adaptive_net.template_hint"))
-        return page
+        return page.addChildren(
+            slots, Form.label(Component.translatable("gtocore.adaptive_net.template_hint"))
+        )
     }
 
     companion object {
-        private const val DISPLAY_WIDTH = 220
-        private val ADAPTIVE_ICON: IGuiTexture? = ResourceTexture("gtohjs:textures/gui/dev15_widget_icons.png")
+        private const val TICKS_PER_SECOND = 20.0
+        private val TOWER_ID = ResourceLocation.parse("gtocore:wireless_energy_substation")
+        private val ADAPTIVE_ICON: IGuiTexture = ResourceTexture("gtohjs:textures/gui/dev15_widget_icons.png")
             .getSubTexture(0.25, 16.0 / 45, 0.25, 1.0 / 45)
-        private val FAMILIES = arrayOf<AdaptiveTemplateRegistry.Family?>(
+        private val FAMILIES = arrayOf(
             AdaptiveTemplateRegistry.Family.POWER_OUTPUT,
             AdaptiveTemplateRegistry.Family.ENERGY_INPUT,
             AdaptiveTemplateRegistry.Family.LASER_SOURCE,
             AdaptiveTemplateRegistry.Family.LASER_TARGET
         )
-
-        private fun slot(family: AdaptiveTemplateRegistry.Family?): Int {
-            for (i in FAMILIES.indices) if (FAMILIES[i] == family) return i
-            throw IllegalArgumentException("Unsupported adaptive template family: " + family)
-        }
 
         private fun saturatedProduct(first: Long, second: Long): Long {
             try {

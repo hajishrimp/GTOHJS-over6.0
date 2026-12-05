@@ -2,12 +2,13 @@ package com.gtohjs.adaptivenet
 
 import com.gregtechceu.gtceu.GTCEu
 import com.gregtechceu.gtceu.api.machine.MetaMachine
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine
 import com.gregtechceu.gtceu.utils.FormattingUtil
-import com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine
 import com.gtohjs.GTOHJS
 import net.minecraft.Util
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceLocation
 import snownee.jade.api.BlockAccessor
 import snownee.jade.api.IBlockComponentProvider
 import snownee.jade.api.IServerDataProvider
@@ -18,21 +19,24 @@ import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.MathContext
 
-/** Native-style EU bar with exact ledger balance and animated infinite capacity text. */
+/** Shows the native provider's tower charge and animated infinite capacity text. */
 object InfiniteEnergyJadeProvider : IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
     private val uid = GTOHJS.id("infinite_energy_jade")
     private val original = GTCEu.id("electric_container_provider")
+    private val towerId = ResourceLocation.parse("gtocore:wireless_energy_substation")
 
     override fun getUid() = uid
     override fun getDefaultPriority() = 100
 
     override fun appendServerData(data: CompoundTag, accessor: BlockAccessor) {
-        val tower = MetaMachine.getMachine(accessor.blockEntity) as? WirelessEnergySubstationMachine ?: return
-        val ledger = tower.wirelessEnergyContainer ?: return
-        if (!tower.isFormed || !AdaptiveTowerStructure.hasInfiniteUnit(tower)) return
+        val tower = MetaMachine.getMachine(accessor.blockEntity) as? MultiblockControllerMachine ?: return
+        if (!tower.isFormed || tower.definition.id != towerId || !AdaptiveTowerStructure.hasInfiniteUnit(tower)) return
+        val capacity = InfiniteWirelessEnergyLifecycle.towerCapacity(tower)
+        if (capacity < InfiniteWirelessEnergyUnitBlock.CAPACITY) return
+        val stored = InfiniteWirelessEnergyLifecycle.towerCharge(tower) ?: return
         val status = CompoundTag()
-        status.putByteArray("stored", ledger.storage.toByteArray())
-        status.putByteArray("capacity", ledger.capacity.toByteArray())
+        status.putByteArray("stored", stored.toByteArray())
+        status.putByteArray("capacity", capacity.toByteArray())
         data.put(uid.toString(), status)
     }
 

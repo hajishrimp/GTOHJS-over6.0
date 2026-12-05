@@ -85,10 +85,15 @@ The dev33 port keeps the JSON packaging used by Forge and resource packs.
 
 ## Build status
 
-The December 5 Java 21 IDEA clean checkpoint reached `compileKotlin`.
-All 92 diagnostics were in the adaptive wireless network sources. The
-full build stopped before Java compilation. An addon JAR, verification
-against the original client ABI, and in-game results remain pending.
+The earlier Java 21 IDEA clean checkpoint stopped at `compileKotlin`.
+The cloud Java 21 online clean build passed with the original dev33 pack
+dependencies and the compile reference from GitLab commit `cc87c63`.
+It ran the existing mana conversion, steam budget, optimization, recipe
+discovery, and registration checks. The Forge SRG addon was then remapped
+from the compile reference's readable declarations to the original Core's
+production symbols. Static linkage checked all 360 addon classes, 88 Core
+types, 394 Core member references, and 73 abstract implementations with
+zero unresolved links.
 
 ## Wireless restart, 2026-11-30
 
@@ -96,7 +101,32 @@ The storage unit keeps its registry ID and displays `无限无线能源塔存储
 in Simplified Chinese and `Infinite Wireless Energy Tower Storage Unit` in
 English. Both locale files parse successfully.
 
-Native wireless integration stopped after one attempt to confirm the custom
-host type in the dev33 `EnergyPort` constructor. The Community and v10 maps
-retain its obfuscated inner name, `EnergyPort$ㅤࣩࣸࣻ`. The Java 21 clean build
-and original-client linkage audit remain pending.
+The adaptive hatches use the original dev33 `EnergyPort` with a fixed host
+for the selected tower's owner and level. The hatches keep their local buffers,
+voltage templates and saved frequencies. Native grid banks enforce transfer
+availability and loss. Each hatch releases its old port on rebinding or unload.
+The terminal uses the dev33 inventory and interface controls, and reads the
+grid rates through GTM's energy information interface.
+
+The native sized tower accepts an adaptive terminal in the frame and records
+HJS storage unit positions in the assembled structure. A tower containing
+an infinite unit registers one fixed-capacity contribution at MAX voltage
+and uses the native maximum throughput. The custom unit works at any glass
+tier. The original provider manages the transition between a formed tower
+and energy stored in its units. The addon keeps the positions through the
+native release delay and leaves energy in a unit until the grid accepts it.
+The unit keeps its saved energy payload on placement, block save, and drops.
+The tower's station panel and Jade display read native capacity and charge
+and preserve the animated wording.
+
+The advanced generator array resolves both port kinds in the native constructor.
+Its Kotlin hook selects the zero-extra-loss hatch kind for the advanced array
+and preserves the configured kind for the normal array. The configured
+transmission losses of the native grid still apply.
+
+All 25 CoreMod transforms and 54 injected addon call sites passed ASM and
+signature verification with the original dev33 pack classes.
+The adaptive parts and infinite storage Kotlin sources passed focused JVM 21
+compilation against the dev33 mod dependencies and Forge 47.4.29, with
+stand-ins for adjacent addon registry entries. In-world energy transfer,
+saved-world compatibility, and client execution remain pending.

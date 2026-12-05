@@ -18,6 +18,7 @@ def dev33Mods = file(providers.gradleProperty('dev33ModsDir')
         .orElse(providers.environmentVariable('GTOHJS_DEV33_MODS'))
         .getOrElse('libs/dev33'))
 def dev33ReferenceDir = providers.gradleProperty('dev33ReferenceDir')
+def dev33CoreJar = new File(dev33Mods, 'gtocore-forge-1.20.1-26.11.10.jar')
 def dev33RecipeSearch = files({
     zipTree(new File(dev33Mods, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')).matching {
         include 'META-INF/jarjar/RecipeSearch-26.8.4.jar'
@@ -28,6 +29,15 @@ def dev33FastCollection = files({
         include 'META-INF/jarjar/FastCollection-26.11.1.jar'
     }.singleFile
 })
+
+// The readable reference retains the original host class path but renames its
+// methods. Compile the addon host against its exact production declarations.
+def dev33WirelessHost = tasks.register('extractDev33WirelessHost', Sync) {
+    from({ zipTree(dev33CoreJar) }) {
+        include 'com/gtolib/\u3164\u08f7\u08fc\u08e4$\u3164\u08f8\u08e9\u08fb.class'
+    }
+    into layout.buildDirectory.dir('dev33-wireless-host')
+}
 
 legacyForge {
     version = "${minecraft_version}-${forge_version}"
@@ -93,10 +103,12 @@ dependencies {
     modImplementation 'gtohjs.dev33:ldlib-forge-1.20.1:1.0.52.a'
     modImplementation 'gtohjs.dev33:gtceu-1.20.1-forge-1.20.1:26.11.26'
     if (dev33ReferenceDir.isPresent()) {
+        compileOnly files(dev33WirelessHost)
         modCompileOnly 'gtohjs.dev33.reference:gtocore-dev33-compile-reference:26.11.10'
-    } else {
-        modCompileOnly 'gtohjs.dev33:gtocore-forge-1.20.1:26.11.10'
     }
+    // The reference exposes readable declarations. Wireless adapters also
+    // link directly to the original Core's production classes.
+    modCompileOnly 'gtohjs.dev33:gtocore-forge-1.20.1:26.11.10'
     // Match GTOCore's Kotlin ABI; the runtime is supplied by the GTO client/Kotlin-for-Forge setup.
     compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.3.20'
     testImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.3.20'

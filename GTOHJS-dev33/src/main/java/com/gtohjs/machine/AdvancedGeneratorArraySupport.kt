@@ -2,7 +2,6 @@ package com.gtohjs.machine
 
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity
 import com.gregtechceu.gtceu.api.machine.MetaMachine
-import com.gtolib.api.wireless.energy.PortKind
 import net.minecraft.resources.ResourceLocation
 
 /** Runtime hooks that keep the advanced generator array isolated from GTO's configurable base array. */
@@ -34,10 +33,10 @@ object AdvancedGeneratorArraySupport {
         return if (isAdvancedArray(machine)) GENERATION_MULTIPLIER else configured
     }
 
-    /** The native port reads its extra loss from the selected kind. */
+    /** Selects between the native port kinds supplied by the constructor hook. */
     @JvmStatic
-    fun resolvePortKind(machine: MetaMachine?, configured: PortKind): PortKind {
-        return if (isAdvancedArray(machine)) PortKind.HATCH else configured
+    fun <E : Enum<E>> resolvePortKind(machine: MetaMachine?, configured: E, withoutExtraLoss: E): E {
+        return if (isAdvancedArray(machine)) withoutExtraLoss else configured
     }
 
     private fun isAdvancedArray(machine: MetaMachine?): Boolean {

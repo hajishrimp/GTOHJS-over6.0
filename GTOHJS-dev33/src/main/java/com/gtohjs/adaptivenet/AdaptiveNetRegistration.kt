@@ -13,10 +13,10 @@ import java.util.function.Function
 import java.util.function.Supplier
 import kotlin.concurrent.Volatile
 
-/** Five native-window definitions; all four ports use the same 0.5.6 ledger class. */
+/** Registers the adaptive terminal and four dev33 grid hatch definitions. */
 object AdaptiveNetRegistration {
     @JvmField
-    val TERMINAL: PartAbility = PartAbility("adaptive_net_terminal")
+    val TERMINAL = PartAbility("adaptive_net_terminal", "block.gtocore.adaptive_net_energy_terminal")
     private val IDS = arrayOf(
         "adaptive_net_energy_input_hatch", "adaptive_net_energy_output_hatch",
         "adaptive_net_laser_target_hatch", "adaptive_net_laser_source_hatch",

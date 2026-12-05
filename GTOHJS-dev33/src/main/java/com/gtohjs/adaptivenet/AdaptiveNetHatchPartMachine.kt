@@ -2,26 +2,19 @@ package com.gtohjs.adaptivenet
 
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity
 import com.gregtechceu.gtceu.api.capability.GTCapability
-import com.gregtechceu.gtceu.api.gui.GuiTextures
-import com.gregtechceu.gtceu.api.gui.widget.IntInputWidget
-import com.gregtechceu.gtceu.api.gui.widget.LongInputWidget
 import com.gregtechceu.gtceu.api.machine.feature.IMachineLife
 import com.gregtechceu.gtceu.api.machine.multiblock.part.WorkableTieredIOPartMachine
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableLaserContainer
 import com.gregtechceu.gtceu.api.recipe.handler.IO
+import com.gregtechceu.gtceu.uiwidgets.display.MachineDisplay
+import com.gregtechceu.gtceu.uiwidgets.multiblock.ControlPanel
 import com.gregtechceu.gtceu.utils.FormattingUtil
 import com.gto.datasynclib.annotations.SaveToDisk
 import com.gto.datasynclib.annotations.SyncToClient
 import com.gtohjs.adaptivenet.AdaptiveNetTerminalPartMachine.Power
 import com.gtohjs.adaptivenet.NetDataStickBehavior.tryBindOnPlacement
-import com.gtolib.api.wireless.ExtendWirelessEnergyContainer
-import com.hepdd.gtmthings.api.gui.widget.AlignComponentPanelWidget
-import com.hepdd.gtmthings.api.gui.widget.FixedDraggableScrollableWidgetGroup
-import com.lowdragmc.lowdraglib.gui.editor.ColorPattern
-import com.lowdragmc.lowdraglib.gui.widget.LabelWidget
 import com.lowdragmc.lowdraglib.gui.widget.Widget
-import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
@@ -30,15 +23,13 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.BlockHitResult
-import java.math.BigInteger
-import java.util.*
+import java.util.UUID
 import java.util.function.Consumer
 import java.util.function.Predicate
-import java.util.function.Supplier
 import kotlin.math.max
 import kotlin.math.min
 
-/** Four adaptive energy ports share one 0.5.6 team-ledger implementation. */
+/** Four adaptive energy hatches transfer through the dev33 grid of the bound tower. */
 class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val family: AdaptiveTemplateRegistry.Family) :
     WorkableTieredIOPartMachine(
         holder, 1, if (isOutput(
@@ -69,6 +60,7 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
     @field:SaveToDisk
     private var priority = 2
     private var applied: Power = ZERO
+    private var wirelessPort: AdaptiveWirelessPort? = null
 
     init {
         container = if (isLaser(family))
@@ -120,6 +112,7 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
         val bounded = max(0, min(4, next))
         if (priority == bounded) return
         priority = bounded
+        wirelessPort?.setPriority(bounded)
         if (!isRemote()) AdaptiveLedgerScheduler.priorityChanged()
         onChanged()
         requestSync()
@@ -145,7 +138,10 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
     }
 
     override fun onUnload() {
-        if (!isRemote()) AdaptiveLedgerScheduler.unregister(this)
+        if (!isRemote()) {
+            AdaptiveLedgerScheduler.unregister(this)
+            releasePort()
+        }
         super.onUnload()
     }
 
@@ -191,29 +187,39 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
         val level = getLevel() as? ServerLevel ?: return
         val connection: FrequencyRegistry.Connection? =
             FrequencyRegistry.get(level.getServer()).active(frequency, level.getServer())
-        if (connection == null || !sameTeam(connection.tower.getOwnerUUID())) {
+        val towerOwner = connection?.tower?.getOwnerUUID()
+        val towerLevel = connection?.tower?.getLevel() as? ServerLevel
+        if (connection == null || towerOwner == null || towerLevel == null || !sameTeam(towerOwner)) {
             disconnect()
             return
         }
-        val terminal = connection.terminal
-        val tower = connection.tower
-        val ledger = tower.getWirelessEnergyContainer()
-        if (ledger == null) {
-            disconnect()
-            return
-        }
-        val spec = terminal.power(family)
+        val spec = connection.terminal.power(family)
         if (!connected || spec != applied) {
             connected = true
             applySpec(spec)
             requestSync()
         }
-        val nextRate = max(0, min(applied.euPerTick, ledger.getRate()))
+        val port = if (spec.euPerTick > 0) {
+            val current = wirelessPort
+            if (current != null && current.matches(towerOwner, towerLevel, spec.tier)) {
+                current
+            } else {
+                releasePort()
+                AdaptiveWirelessPort(towerOwner, towerLevel, spec.tier).also {
+                    it.setPriority(priority)
+                    wirelessPort = it
+                }
+            }
+        } else {
+            releasePort()
+            null
+        }
+        val nextRate = min(applied.euPerTick, port?.transferLimit(io === IO.IN) ?: 0L)
         if (effectiveRate != nextRate) {
             effectiveRate = nextRate
             requestSync()
         }
-        if (isWorkingEnabled()) transfer(ledger, effectiveRate)
+        if (port != null && isWorkingEnabled()) transfer(port, effectiveRate)
         if (container.getEnergyCapacity() > applied.bufferCapacity()
             && container.getEnergyStored() <= applied.bufferCapacity()
         ) {
@@ -222,12 +228,18 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
     }
 
     private fun disconnect() {
+        releasePort()
         effectiveRate = 0
         if (connected) {
             connected = false
             // The hatch is a real local buffer. A tower unloading must not void its EU.
             requestSync()
         }
+    }
+
+    private fun releasePort() {
+        wirelessPort?.release()
+        wirelessPort = null
     }
 
     private fun applySpec(spec: Power) {
@@ -245,58 +257,37 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
         onChanged()
     }
 
-    private fun transfer(ledger: ExtendWirelessEnergyContainer, limit: Long) {
+    private fun transfer(port: AdaptiveWirelessPort, limit: Long) {
         if (limit <= 0) return
         val stored = container.getEnergyStored()
         if (io === IO.IN) {
             val room = container.getEnergyCapacity() - stored
-            var requested = min(limit, room)
+            val requested = min(limit, room)
             if (requested <= 0) return
-            requested = min(requested, clampLong(ledger.getStorage()))
-            if (requested <= 0) return
-            val taken = ledger.unrestrictedRemoveEnergy(requested)
-            if (taken > 0) container.setEnergyStored(stored + min(room, taken))
+            val taken = port.withdraw(requested)
+            if (taken > 0) container.setEnergyStored(stored + taken)
         } else {
             val requested = min(stored, limit)
             if (requested <= 0) return
-            val room = ledger.getCapacity().subtract(ledger.getStorage())
-            val sent = ledger.unrestrictedAddEnergy(min(requested, clampLong(room)))
+            val sent = port.deposit(requested)
             if (sent > 0) container.setEnergyStored(stored - sent)
         }
     }
 
-    override fun createUIWidget(): Widget? {
-        val page = WidgetGroup(0, 0, 236, 148)
-        page.addWidget(
-            FixedDraggableScrollableWidgetGroup(4, 4, 228, 94)
-                .setBackground(GuiTextures.DISPLAY).setYScrollBarWidth(2)
-                .setYBarStyle(null, ColorPattern.T_WHITE.rectTexture().setRadius(1f))
-                .addWidget(
-                    AlignComponentPanelWidget(
-                        4,
-                        4,
-                        Consumer { lines: MutableList<Component?>? -> this.addDisplayText(lines!!) }).setMaxWidthLimit(
-                        220
-                    )
-                )
-        )
-        page.addWidget(LabelWidget(6, 105, "gtocore.adaptive_net.frequency_page"))
-        page.addWidget(
-            LongInputWidget(
-                88, 103, 144, 14,
-                Supplier { this.frequency() }, Consumer { next: Long? -> this.changeFrequency(next!!) }).setMin(0L)
-                .setMax(Long.MAX_VALUE)
-        )
-        page.addWidget(LabelWidget(6, 129, "gtocore.adaptive_net.priority_setting"))
-        page.addWidget(
-            IntInputWidget(
-                88, 127, 144, 14,
-                Supplier { this.priority() }, Consumer { next: Int? -> this.setPriority(next!!) }).setMin(0).setMax(4)
-        )
-        return page.setBackground(GuiTextures.BACKGROUND_INVERSE)
+    override fun createUIWidget(): Widget {
+        return MachineDisplay.page(this, ::addDisplayText, Consumer<ControlPanel> { controls ->
+            controls.addNumber(
+                Component.translatable("gtocore.adaptive_net.frequency_page"),
+                { frequency() }, ::changeFrequency, 0L, Long.MAX_VALUE
+            )
+            controls.addInt(
+                Component.translatable("gtocore.adaptive_net.priority_setting"),
+                { priority() }, ::setPriority, 0, 4
+            )
+        })
     }
 
-    private fun addDisplayText(lines: MutableList<Component?>) {
+    private fun addDisplayText(lines: MutableList<Component>) {
         if (isRemote()) return
         lines.add(Component.translatable(if (connected) "gtocore.adaptive_net.connected" else "gtocore.adaptive_net.no_tower"))
         lines.add(
@@ -335,11 +326,6 @@ class AdaptiveNetHatchPartMachine(holder: MetaMachineBlockEntity, private val fa
         private fun isLaser(family: AdaptiveTemplateRegistry.Family?): Boolean {
             return family == AdaptiveTemplateRegistry.Family.LASER_SOURCE ||
                     family == AdaptiveTemplateRegistry.Family.LASER_TARGET
-        }
-
-        private fun clampLong(value: BigInteger): Long {
-            if (value.signum() <= 0) return 0
-            return if (value.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) >= 0) Long.MAX_VALUE else value.toLong()
         }
     }
 }

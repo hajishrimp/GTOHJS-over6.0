@@ -1,97 +1,82 @@
 package com.gtohjs.adaptivenet
 
-import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition
-import com.gregtechceu.gtceu.api.pattern.*
-import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection
-import com.gregtechceu.gtceu.common.data.GTBlocks
-import com.gto.datasynclib.datasream.DataComponentKey
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine
+import com.gregtechceu.gtceu.api.pattern.Predicates
+import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate
+import com.gregtechceu.gtceu.api.registry.GTRegistries
+import com.gto.datasynclib.datastream.DataComponentKey
 import com.gtocore.api.pattern.GTOPredicates
-import com.gtocore.common.block.WirelessEnergyUnitBlock.BlockData
+import com.gtocore.common.data.GTOBlocks
 import com.gtocore.common.data.machines.MultiBlockG
-import com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine
 import com.gtohjs.block.GTOHJSBlocks
 import net.minecraft.core.BlockPos
-import java.util.List
-import java.util.Set
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.level.block.Block
 import java.util.function.BiFunction
-import java.util.function.Function
 import java.util.function.Supplier
 import kotlin.concurrent.Volatile
 
-/** The exact 0.5.6 tower geometry with one A-position terminal and D-position addon units. */
+/** Extends the native sized tower with an adaptive terminal and addon storage units. */
 object AdaptiveTowerStructure {
-    private val INFINITE_POSITIONS: DataComponentKey<MutableSet<BlockPos?>> =
-        DataComponentKey.createNoCodec<MutableSet<BlockPos?>>("gtohjsInfiniteTowerUnits")
+    private val TERMINAL_ID = ResourceLocation.parse("gtocore:adaptive_net_energy_terminal")
+    private val INFINITE_POSITIONS = DataComponentKey.create<MutableSet<BlockPos>>(
+        "gtohjsInfiniteTowerUnits",
+        DataComponentKey.collectionBuilder { positions -> HashSet(positions) }
+    )
 
     @Volatile
-    private var installed = false
+    private var framesExtended = false
 
-    /** Called at the end of MultiBlockG's native machine registration window. */
-    @Synchronized
+    @Volatile
+    private var unitsExtended = false
+
     @JvmStatic
-    fun install() {
-        if (installed) return
-        val tower = MultiBlockG.WIRELESS_ENERGY_SUBSTATION
-        check(!(tower == null || tower.getPatternFactory() == null || tower.getPatternFactory().size != 1)) { "0.5.6 wireless tower pattern is unavailable" }
-        tower.setPatternFactory(listOf(Function { definition -> pattern(definition) }))
-        installed = true
-    }
-
-    private fun pattern(definition: MultiblockMachineDefinition): BlockPattern? {
-        return FactoryBlockPattern.start(
-            definition,
-            RelativeDirection.RIGHT, RelativeDirection.FRONT, RelativeDirection.UP
-        )
-            .aisle("AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA", "AAABAAA")
-            .aisle("ACCCCCA", "CDDDDDC", "CDDDDDC", "CDDDDDC", "CDDDDDC", "CDDDDDC", "ACCCCCA")
-            .setRepeatable(2, 30)
-            .aisle("AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA", "AAAAAAA")
-            .where('A', Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get()).or(terminal()))
-            .where('B', Predicates.controller(definition))
-            .where('C', GTOPredicates.glass())
-            .where('D', Predicates.air().or(GTOPredicates.wirelessEnergyUnit()).or(infiniteUnit()))
-            .build()
-    }
-
-    private fun terminal(): TraceabilityPredicate? {
-        return Predicates.abilities(AdaptiveNetRegistration.TERMINAL)
+    fun withTerminal(frame: TraceabilityPredicate): TraceabilityPredicate {
+        val terminal = Predicates.abilities(AdaptiveNetRegistration.TERMINAL)
             .setMaxGlobalLimited(1).setPreviewCount(1)
+        return frame.or(terminal).also { framesExtended = true }
     }
 
-    private fun infiniteUnit(): TraceabilityPredicate? {
-        return GTOPredicates.dataBlock<java.util.ArrayList<BlockData?>?>(
-            GTOPredicates.DataKeys.WIRELESS_ENERGY_UNIT, Supplier { ArrayList() },
-            BiFunction { data: java.util.ArrayList<BlockData?>?, state: MultiblockState? ->
-                val pos = state!!.getPos().immutable()
-                data!!.add(
-                    BlockData(
-                        GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT.get(), pos
-                    )
-                )
-                // OR composition retains SimplePredicate callbacks, not an outer test override.
-                state.getMatchContext()
-                    .getOrCreate<MutableSet<BlockPos?>>(INFINITE_POSITIONS, Supplier { HashSet() }).add(pos)
-                data
-            }, GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT.get()
+    @JvmStatic
+    fun withInfiniteUnit(units: TraceabilityPredicate): TraceabilityPredicate {
+        val infinite = GTOPredicates.dataBlock(
+            INFINITE_POSITIONS,
+            Supplier { HashSet() },
+            BiFunction { positions, state ->
+                positions.add(state.getPos().immutable())
+                positions
+            },
+            GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT.get()
         ).setPreviewCount(1)
+        return units.or(infinite).also { unitsExtended = true }
+    }
+
+    /** Used by both side and back measurements so a terminal counts as frame there too. */
+    @JvmStatic
+    fun isTowerFrame(block: Block): Boolean {
+        return block === GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.get() ||
+            block === GTRegistries.MACHINES.get(TERMINAL_ID)?.get()
     }
 
     @JvmStatic
-    fun hasInfiniteUnit(tower: WirelessEnergySubstationMachine): Boolean {
-        return !infinitePositions(tower).isEmpty()
+    fun hasInfiniteUnit(tower: MultiblockControllerMachine): Boolean {
+        return matchedInfinitePositions(tower).isNotEmpty()
     }
 
+    internal fun infiniteUnitCount(tower: MultiblockControllerMachine): Int =
+        matchedInfinitePositions(tower).size
+
     @JvmStatic
-    fun infinitePositions(
-        tower: WirelessEnergySubstationMachine
-    ): MutableSet<BlockPos?> {
-        val state: MultiblockState? = tower.getMultiblockState()
-        val positions: MutableSet<BlockPos?>? = state?.getMatchContext()?.get(INFINITE_POSITIONS)
-        return if (positions == null) mutableSetOf<BlockPos?>() else Set.copyOf<BlockPos?>(positions)
+    fun infinitePositions(tower: MultiblockControllerMachine): Set<BlockPos> {
+        return matchedInfinitePositions(tower).toSet()
     }
+
+    private fun matchedInfinitePositions(tower: MultiblockControllerMachine): Set<BlockPos> =
+        tower.getMultiblockState().getAssembly()?.get(INFINITE_POSITIONS) ?: emptySet()
 
     @JvmStatic
     fun validateLoaded() {
-        check(!(!installed || MultiBlockG.WIRELESS_ENERGY_SUBSTATION.getPatternFactory()[0].get() == null)) { "Adaptive 0.5.6 wireless tower pattern was not installed" }
+        check(MultiBlockG.WIRELESS_ENERGY_SUBSTATION.getStructure() != null &&
+            framesExtended && unitsExtended) { "Adaptive dev33 wireless tower predicates were not installed" }
     }
 }

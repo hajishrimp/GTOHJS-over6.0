@@ -1,103 +1,100 @@
 package com.gtohjs.adaptivenet
 
+import com.google.common.collect.Multimap
 import com.gregtechceu.gtceu.api.GTValues
 import com.gregtechceu.gtceu.api.machine.MetaMachine
-import com.gtocore.common.block.WirelessEnergyUnitBlock
-import com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine
-import com.gtohjs.util.ModLog.info
-import com.gtolib.api.wireless.ExtendWirelessEnergyContainer
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine
+import com.gtolib.`ㅤࣱ࣯࣪` as ProviderRegistry
+import com.gtolib.`ㅤࣹࣺ࣪`.`ㅤࣩࣶࣤ` as ProviderUnit
+import com.gtolib.`ㅤ࣬ࣥࣧ` as WirelessGrid
 import net.minecraft.core.BlockPos
-import net.minecraft.core.GlobalPos
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.chunk.LevelChunk
 import java.math.BigInteger
+import java.util.WeakHashMap
 
-/** Moves charge between HJS unit items and the 0.5.6 team ledger on tower changes. */
+/** Extends the dev33 tower provider and stores its released charge in the addon units. */
 object InfiniteWirelessEnergyLifecycle {
-    /** The first native tier read gates capacity by glass; the second keeps the real MAX group. */
+    // The tower clears its structure before the native delayed release runs.
+    private val registeredUnits = WeakHashMap<MetaMachine, List<BlockPos>>()
+    private val infiniteUnit = ProviderUnit(
+        ProviderUnit.`ㅤࣦࣵࣥ`, 1, InfiniteWirelessEnergyUnitBlock.CAPACITY, 0
+    )
+
     @JvmStatic
-    fun capacityGlassTier(block: WirelessEnergyUnitBlock): Int {
-        return if (block is InfiniteWirelessEnergyUnitBlock) 0 else block.getTier()
+    fun resolveTier(nativeTier: Int, tower: MultiblockControllerMachine): Int =
+        if (AdaptiveTowerStructure.hasInfiniteUnit(tower)) GTValues.MAX else nativeTier
+
+    @JvmStatic
+    fun resolveThroughput(nativeThroughput: Long, tower: MultiblockControllerMachine): Long =
+        if (AdaptiveTowerStructure.hasInfiniteUnit(tower)) Long.MAX_VALUE else nativeThroughput
+
+    @JvmStatic
+    fun register(tower: MetaMachine, nativeUnits: List<ProviderUnit>, tier: Int, throughput: Long) {
+        val controller = tower as MultiblockControllerMachine
+        val positions = AdaptiveTowerStructure.infinitePositions(controller)
+        if (positions.isEmpty()) {
+            registeredUnits.remove(tower)
+            ProviderRegistry.`ㅤࣦࣵࣥ`(tower, nativeUnits, tier, throughput)
+            return
+        }
+        val orderedPositions = positions.sortedBy(BlockPos::asLong)
+        registeredUnits[tower] = orderedPositions
+        ProviderRegistry.`ㅤࣦࣵࣥ`(tower, nativeUnits + infiniteUnit, tier, throughput)
+        absorb(tower, orderedPositions)
     }
 
-    /** Called after the native tower has consumed its BlockData and initialized the ledger. */
     @JvmStatic
-    fun apply(tower: WirelessEnergySubstationMachine) {
+    fun containsStorageUnit(nativeUnits: Multimap<*, *>, pos: BlockPos, tower: MetaMachine): Boolean =
+        nativeUnits.containsValue(pos) || registeredUnits[tower]?.contains(pos) == true
+
+    /** Runs after the native first-block attempt. Its caller removes the charge from the grid. */
+    @JvmStatic
+    fun storeCharge(tower: MetaMachine, first: BlockPos?, available: BigInteger): BigInteger {
+        val positions = (if (first == null) registeredUnits.remove(tower) else registeredUnits[tower])
+            ?: return available
+        val level = tower.getLevel() as? ServerLevel ?: return available
+        var remaining = available
+        if (first != null && first in positions) remaining = store(level, first, remaining)
+        for (pos in positions) {
+            if (remaining.signum() <= 0) break
+            if (pos != first) remaining = store(level, pos, remaining)
+        }
+        return remaining
+    }
+
+    internal fun towerCharge(tower: MetaMachine): BigInteger? =
+        ProviderRegistry.`ㅤࣺ࣬ࣾ`(tower)?.`ㅤࣦࣵࣥ`()
+
+    internal fun towerCapacity(tower: MetaMachine): BigInteger = ProviderRegistry.`ㅤࣦࣵࣥ`(tower)
+
+    private fun absorb(tower: MetaMachine, positions: List<BlockPos>) {
         val level = tower.getLevel() as? ServerLevel ?: return
-        if (!AdaptiveTowerStructure.hasInfiniteUnit(tower)) return
-        val ledger = tower.getWirelessEnergyContainer()
-        if (ledger == null) return
-        ledger.setCapacity(InfiniteWirelessEnergyUnitBlock.CAPACITY)
-        ledger.setLoss(0)
-        ledger.setRate(Long.MAX_VALUE)
-        ledger.setBindPos(GlobalPos.of(level.dimension(), tower.getPos()))
-        ledger.getDimension().put(level.dimension().location(), GTValues.MAX)
-        absorb(tower)
-        info(
-            "Infinite unit tower at {}: units={}, capacity={}, rate={}, loss={}, voltageTier={}",
-            tower.getPos(), AdaptiveTowerStructure.infinitePositions(tower).size,
-            ledger.getCapacity(), ledger.getRate(), ledger.getLoss(),
-            ledger.getDimension().getInt(level.dimension().location())
-        )
-    }
-
-    /** Native periodic refresh must not narrow the huge capacity calculation to a wrapped long. */
-    @JvmStatic
-    fun hasInfiniteTower(level: BlockGetter?, pos: BlockPos): Boolean {
-        if (level == null) return false
-        val tower = MetaMachine.getMachine(level, pos) as? WirelessEnergySubstationMachine ?: return false
-        return tower.isFormed() && AdaptiveTowerStructure.hasInfiniteUnit(tower)
-    }
-
-    @JvmStatic
-    fun absorb(tower: WirelessEnergySubstationMachine) {
-        val level = tower.getLevel() as? ServerLevel ?: return
-        val ledger = tower.getWirelessEnergyContainer()
-        if (ledger == null) return
-        for (pos in AdaptiveTowerStructure.infinitePositions(tower).filterNotNull().sortedBy { it.asLong() }) {
-            val unit = level.getBlockEntity(pos) as? InfiniteWirelessEnergyUnitBlockEntity ?: continue
-            unit.setTowerPos(tower.getPos())
-            val room = ledger.getCapacity().subtract(ledger.getStorage()).max(BigInteger.ZERO)
-            val offered: BigInteger = unit.stored().min(room)
-            if (offered.signum() <= 0) continue
-            // Clear the block first; both the block entity and ledger are marked dirty.
-            unit.setStored(unit.stored().subtract(offered))
-            val accepted = ledger.unrestrictedAddEnergy(offered)
-            if (accepted.compareTo(offered) < 0) unit.setStored(unit.stored().add(offered.subtract(accepted)))
+        val node = WirelessGrid.`ㅤ࣮࣭ࣺ`(tower.getOwnerUUID()).`ㅤࣦࣵࣥ`(level.dimension())
+        // Native chargeTower credits the full amount when it returns true. Bound
+        // it by the representable node room before clearing any stored charge.
+        var room = InfiniteWirelessEnergyUnitBlock.CAPACITY.subtract(node.`ㅤࣦࣨࣻ`())
+        for (pos in positions) {
+            if (room.signum() <= 0) break
+            val unit = loadedUnit(level, pos) ?: continue
+            val offered = unit.stored().min(room)
+            if (offered.signum() > 0 && ProviderRegistry.`ㅤࣺ࣬ࣾ`(tower, offered)) {
+                unit.setStored(unit.stored().subtract(offered))
+                room = room.subtract(offered)
+            }
         }
     }
 
-    @JvmStatic
-    fun release(tower: WirelessEnergySubstationMachine) {
-        val level = tower.getLevel() as? ServerLevel ?: return
-        val ledger = tower.getWirelessEnergyContainer()
-        if (ledger == null) return
-        for (pos in AdaptiveTowerStructure.infinitePositions(tower).filterNotNull().sortedBy { it.asLong() }) {
-            val unit = level.getBlockEntity(pos) as? InfiniteWirelessEnergyUnitBlockEntity ?: continue
-            charge(ledger, unit)
-        }
+    private fun store(level: ServerLevel, pos: BlockPos, available: BigInteger): BigInteger {
+        val unit = loadedUnit(level, pos) ?: return available
+        val stored = unit.stored()
+        val accepted = available.min(InfiniteWirelessEnergyUnitBlock.CAPACITY.subtract(stored))
+        if (accepted.signum() > 0) unit.setStored(stored.add(accepted))
+        return available.subtract(accepted)
     }
 
-    @JvmStatic
-    fun chargeOnBreak(level: ServerLevel, unit: InfiniteWirelessEnergyUnitBlockEntity) {
-        val towerPos = unit.towerPos()
-        if (towerPos == null || !level.isLoaded(towerPos)) return
-        val machine = MetaMachine.getMachine(level, towerPos)
-        if (machine is WirelessEnergySubstationMachine && machine.isFormed() &&
-            AdaptiveTowerStructure.infinitePositions(machine).contains(unit.getBlockPos())
-        ) {
-            val ledger = machine.getWirelessEnergyContainer()
-            if (ledger != null) charge(ledger, unit)
-        }
-    }
-
-    private fun charge(
-        ledger: ExtendWirelessEnergyContainer,
-        unit: InfiniteWirelessEnergyUnitBlockEntity
-    ) {
-        val room = InfiniteWirelessEnergyUnitBlock.CAPACITY.subtract(unit.stored())
-        if (room.signum() <= 0) return
-        val taken = ledger.unrestrictedRemoveEnergy(room.min(ledger.getStorage()))
-        if (taken.signum() > 0) unit.setStored(unit.stored().add(taken))
+    private fun loadedUnit(level: ServerLevel, pos: BlockPos): InfiniteWirelessEnergyUnitBlockEntity? {
+        val chunk = level.chunkSource.getChunkNow(pos.x shr 4, pos.z shr 4) ?: return null
+        return chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.CHECK) as? InfiniteWirelessEnergyUnitBlockEntity
     }
 }

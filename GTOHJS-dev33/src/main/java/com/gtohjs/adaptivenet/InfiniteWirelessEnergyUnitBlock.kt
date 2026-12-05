@@ -1,13 +1,12 @@
 package com.gtohjs.adaptivenet
 
 import com.gregtechceu.gtceu.api.GTValues
+import com.gtocore.`ㅤࣲࣹࣩ` as WirelessTower
 import com.gtocore.common.block.WirelessEnergyUnitBlock
 import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.BlockGetter
@@ -43,14 +42,13 @@ class InfiniteWirelessEnergyUnitBlock(properties: Properties) :
         }
     }
 
-    override fun playerWillDestroy(level: Level, pos: BlockPos, state: BlockState, player: Player) {
-        val unit = level.getBlockEntity(pos) as? InfiniteWirelessEnergyUnitBlockEntity
-        if (level is ServerLevel && unit != null) InfiniteWirelessEnergyLifecycle.chargeOnBreak(level, unit)
-        super.playerWillDestroy(level, pos, state, player)
-    }
-
     @Deprecated("Native block-drop callback in Minecraft 1.20.1")
     override fun getDrops(state: BlockState, builder: LootParams.Builder): List<ItemStack> {
+        builder.getOptionalParameter(LootContextParams.ORIGIN)?.let { origin ->
+            val pos = BlockPos.containing(origin)
+            val level = builder.level
+            if (level.getBlockState(pos).`is`(this)) WirelessTower.`ㅤࣰ࣭ࣵ`(level, pos)
+        }
         val item = ItemStack(this)
         val unit = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) as? InfiniteWirelessEnergyUnitBlockEntity
         if (unit != null && unit.stored().signum() > 0) {

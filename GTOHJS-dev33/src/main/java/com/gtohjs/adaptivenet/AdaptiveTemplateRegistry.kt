@@ -9,7 +9,7 @@ import net.minecraftforge.registries.ForgeRegistries
 import java.util.*
 import java.util.Map
 
-/** Runtime whitelist derived from the registered 0.5.6 energy and laser hatches. */
+/** Runtime whitelist derived from the registered GTOCore energy and laser hatches. */
 object AdaptiveTemplateRegistry {
     private val LOOKUP = EnumMap<Family, kotlin.collections.Map<Item, Spec>>(Family::class.java)
 
@@ -30,7 +30,7 @@ object AdaptiveTemplateRegistry {
             }
             LOOKUP.put(family, Map.copyOf(entries))
             if (entries.isEmpty()) {
-                warn("Adaptive template family {} is unavailable; no matching GTOCore 0.5.6-beta hatches", family)
+                warn("Adaptive template family {} is unavailable; no matching GTOCore hatches", family)
             }
         }
     }

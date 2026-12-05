@@ -224,28 +224,64 @@ function buildCustomRecipes(recipeIndexLocal) {
     return instructions;
 }
 
-// Use the established Forge CoreMod path; the 0.5.6 native Mixin extension
-// filters external mixins targeting GTO/GTCEu/GTMThings classes.
-function appendInfiniteTowerHook(method, owner, name, withText, expectedReturns) {
+var WIRELESS_TOWER = 'com.gtocore.\u3164\u08f2\u08f9\u08e9';
+var TOWER_STRUCTURE_METHOD = '\u3164\u08f5\u08f0\u08ed';
+var TOWER_PREDICATE = 'Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;';
+var TOWER_STRUCTURE_SUPPORT = 'com/gtohjs/adaptivenet/AdaptiveTowerStructure';
+var TOWER_BLOCKS = 'com/gtocore/common/data/GTOBlocks';
+var TOWER_ENERGY_SUPPORT = 'com/gtohjs/adaptivenet/InfiniteWirelessEnergyLifecycle';
+var TOWER_REGISTRATION = 'Lcom/gtocore/\u3164\u08f2\u08f9\u08e9$\u3164\u08f7\u08ea\u08e9;';
+var PROVIDER_REGISTRY = 'com/gtolib/\u3164\u08f1\u08ea\u08ef';
+var NATIVE_STORAGE_UNIT = 'com.gtocore.\u3164\u08e9\u08f5\u08ee';
+var STORAGE_SNAPSHOT = 'Lcom/gtocore/\u3164\u08e9\u08f5\u08ee$\u3164\u08eb\u08ea\u08eb;';
+var REGISTER_PROVIDER = '\u3164\u08f5\u08e5\u08e6';
+var TOWER_LIFECYCLE = '\u3164\u08f5\u08f0\u08ed';
+var MACHINE = 'Lcom/gregtechceu/gtceu/api/machine/MetaMachine;';
+var MULTIBLOCK_CONTROLLER = 'Lcom/gregtechceu/gtceu/api/machine/multiblock/MultiblockControllerMachine;';
+var BLOCK_POS = 'Lnet/minecraft/core/BlockPos;';
+var BIG_INTEGER = 'Ljava/math/BigInteger;';
+
+function isTowerFrameField(node) {
+    return node !== null && node.getOpcode() === Opcodes.GETSTATIC &&
+        node.owner === TOWER_BLOCKS && node.name === 'WIRELESS_ENERGY_TOWER_FRAME' &&
+        node.desc === 'Lcom/gto/registrate/util/entry/BlockEntry;';
+}
+
+function adjacentTowerInstruction(node, direction, distance) {
+    for (var i = 0; i < distance && node !== null; i++) {
+        do {
+            node = direction > 0 ? node.getNext() : node.getPrevious();
+        } while (node !== null && node.getOpcode() < 0);
+    }
+    return node;
+}
+
+function extendTowerFrameChecks(method, expectedChecks) {
     var nodes = method.instructions.toArray();
-    var returns = 0;
+    var checks = 0;
     for (var i = 0; i < nodes.length; i++) {
-        if (nodes[i].getOpcode() !== Opcodes.RETURN) continue;
-        var hook = new InsnList();
-        hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
-        if (withText) hook.add(new VarInsnNode(Opcodes.ALOAD, 1));
-        hook.add(ASMAPI.buildMethodCall(owner, name,
-            '(Lcom/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine;' +
-                (withText ? 'Ljava/util/List;' : '') + ')V', ASMAPI.MethodType.STATIC));
-        method.instructions.insertBefore(nodes[i], hook);
-        returns++;
+        var field = nodes[i];
+        if (!isTowerFrameField(field)) continue;
+        var getter = adjacentTowerInstruction(field, 1, 1);
+        var compare = adjacentTowerInstruction(getter, 1, 1);
+        if (getter === null || getter.getOpcode() !== Opcodes.INVOKEVIRTUAL ||
+            getter.owner !== 'com/gto/registrate/util/entry/BlockEntry' ||
+            getter.name !== 'get' || getter.desc !== '()Ljava/lang/Object;' ||
+            compare === null ||
+            (compare.getOpcode() !== Opcodes.IF_ACMPEQ && compare.getOpcode() !== Opcodes.IF_ACMPNE)) {
+            throw new Error('Unexpected dev33 wireless tower frame comparison');
+        }
+        var opcode = compare.getOpcode() === Opcodes.IF_ACMPEQ ? Opcodes.IFNE : Opcodes.IFEQ;
+        method.instructions.remove(field);
+        method.instructions.set(getter, ASMAPI.buildMethodCall(
+            TOWER_STRUCTURE_SUPPORT, 'isTowerFrame', '(Lnet/minecraft/world/level/block/Block;)Z',
+            ASMAPI.MethodType.STATIC));
+        compare.setOpcode(opcode);
+        checks++;
     }
-    if (returns !== expectedReturns) {
-        throw new Error('GTOHJS infinite tower ' + method.name + ' expected ' + expectedReturns +
-            ' returns, found ' + returns);
+    if (checks !== expectedChecks) {
+        throw new Error('GTOHJS expected ' + expectedChecks + ' dev33 tower frame comparisons, found ' + checks);
     }
-    method.maxStack = Math.max(method.maxStack, 2);
-    ASMAPI.log('INFO', 'GTOHJS infinite tower hook: ' + method.name + ' -> ' + name + ', returns=' + returns);
     return method;
 }
 
@@ -348,144 +384,232 @@ function initializeCoreMod() {
                 return method;
             }
         },
-        'gtohjs_infinite_tower_load': {
+        'gtohjs_infinite_tower_limits': {
             'target': {
                 'type': 'METHOD',
-                'class': 'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine',
-                'methodName': 'loadContainer',
+                'class': WIRELESS_TOWER,
+                'methodName': '\u3164\u08f7\u08fc\u08fb',
                 'methodDesc': '()V'
             },
             'transformer': function(method) {
                 var nodes = method.instructions.toArray();
-                var tierReads = 0;
+                var towerOwner = WIRELESS_TOWER.replace(/\./g, '/');
+                var tiers = 0;
+                var rates = 0;
                 for (var i = 0; i < nodes.length; i++) {
                     var node = nodes[i];
-                    if (node.getOpcode() === Opcodes.INVOKEVIRTUAL &&
-                        node.owner === 'com/gtocore/common/block/WirelessEnergyUnitBlock' &&
-                        node.name === 'getTier' && node.desc === '()I') {
-                        if (tierReads === 0) {
-                            method.instructions.set(node, ASMAPI.buildMethodCall(
-                                'com/gtohjs/adaptivenet/InfiniteWirelessEnergyLifecycle', 'capacityGlassTier',
-                                '(Lcom/gtocore/common/block/WirelessEnergyUnitBlock;)I', ASMAPI.MethodType.STATIC));
-                        }
-                        tierReads++;
+                    if (node.getOpcode() !== Opcodes.PUTFIELD || node.owner !== towerOwner) continue;
+                    var hookName = null;
+                    if (node.name === '\u3164\u08ef\u08e8\u08f0' && node.desc === 'I') {
+                        hookName = 'resolveTier';
+                        tiers++;
+                    } else if (node.name === '\u3164\u08e9\u08f9\u08fa' && node.desc === 'J') {
+                        hookName = 'resolveThroughput';
+                        rates++;
+                    }
+                    if (hookName === null) continue;
+                    method.instructions.insertBefore(node, new VarInsnNode(Opcodes.ALOAD, 0));
+                    method.instructions.insertBefore(node, ASMAPI.buildMethodCall(TOWER_ENERGY_SUPPORT, hookName,
+                        '(' + node.desc + MULTIBLOCK_CONTROLLER + ')' + node.desc, ASMAPI.MethodType.STATIC));
+                }
+                if (tiers !== 1 || rates !== 1) {
+                    throw new Error('GTOHJS expected one tower tier and throughput write, found ' + tiers + ' and ' + rates);
+                }
+                method.maxStack += 1;
+                return method;
+            }
+        },
+        'gtohjs_infinite_tower_provider': {
+            'target': {
+                'type': 'METHOD',
+                'class': WIRELESS_TOWER,
+                'methodName': TOWER_LIFECYCLE,
+                'methodDesc': '(' + TOWER_REGISTRATION + ')V'
+            },
+            'transformer': function(method) {
+                var descriptor = '(' + MACHINE + 'Ljava/util/List;IJ)V';
+                var nodes = method.instructions.toArray();
+                var found = 0;
+                for (var i = 0; i < nodes.length; i++) {
+                    var node = nodes[i];
+                    if (node.getOpcode() === Opcodes.INVOKESTATIC && node.owner === PROVIDER_REGISTRY &&
+                            node.name === REGISTER_PROVIDER && node.desc === descriptor) {
+                        method.instructions.set(node, ASMAPI.buildMethodCall(TOWER_ENERGY_SUPPORT,
+                            'register', descriptor, ASMAPI.MethodType.STATIC));
+                        found++;
                     }
                 }
-                if (tierReads !== 2) throw new Error('GTOHJS infinite tower expected two tier reads, found ' + tierReads);
-                return appendInfiniteTowerHook(method, 'com/gtohjs/adaptivenet/InfiniteWirelessEnergyLifecycle',
-                    'apply', false, 4);
-            }
-        },
-        'gtohjs_infinite_tower_invalidation': {
-            'target': {
-                'type': 'METHOD',
-                'class': 'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine',
-                'methodName': 'onStructureInvalid',
-                'methodDesc': '()V'
-            },
-            'transformer': function(method) {
-                var hook = new InsnList();
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                hook.add(ASMAPI.buildMethodCall('com/gtohjs/adaptivenet/InfiniteWirelessEnergyLifecycle', 'release',
-                    '(Lcom/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine;)V',
-                    ASMAPI.MethodType.STATIC));
-                method.instructions.insert(hook);
-                ASMAPI.log('INFO', 'GTOHJS infinite tower hook: onStructureInvalid -> release');
+                if (found !== 1) throw new Error('GTOHJS expected one native tower provider registration, found ' + found);
                 return method;
             }
         },
-        'gtohjs_infinite_tower_text': {
+        'gtohjs_infinite_tower_removal': {
             'target': {
                 'type': 'METHOD',
-                'class': 'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine',
-                'methodName': 'customText',
-                'methodDesc': '(Ljava/util/List;)V'
-            },
-            'transformer': function(method) {
-                return appendInfiniteTowerHook(method, 'com/gtohjs/adaptivenet/InfiniteEnergyPresentation',
-                    'updateTowerText', true, 3);
-            }
-        },
-        'gtohjs_infinite_tower_unit_count': {
-            'target': {
-                'type': 'METHOD',
-                'class': 'com.gtocore.common.machine.multiblock.storage.WirelessEnergySubstationMachine',
-                'methodName': 'lambda$customText$0',
-                'methodDesc': '(Ljava/util/List;ILjava/lang/Integer;)V'
-            },
-            'transformer': function(method) {
-                var nativeGroup = new LabelNode();
-                var hook = new InsnList();
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                hook.add(new FieldInsnNode(Opcodes.GETFIELD,
-                    'com/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine',
-                    'wirelessEnergyUnitPositions', 'Lcom/google/common/collect/Multimap;'));
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                hook.add(new VarInsnNode(Opcodes.ILOAD, 2));
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 3));
-                hook.add(ASMAPI.buildMethodCall('com/gtohjs/adaptivenet/InfiniteEnergyPresentation', 'splitUnitCount',
-                    '(Lcom/gtocore/common/machine/multiblock/storage/WirelessEnergySubstationMachine;' +
-                    'Lcom/google/common/collect/Multimap;Ljava/util/List;ILjava/lang/Integer;)Z',
-                    ASMAPI.MethodType.STATIC));
-                hook.add(new JumpInsnNode(Opcodes.IFEQ, nativeGroup));
-                hook.add(new InsnNode(Opcodes.RETURN));
-                hook.add(nativeGroup);
-                method.instructions.insert(hook);
-                method.maxStack = Math.max(method.maxStack, 5);
-                ASMAPI.log('INFO', 'GTOHJS infinite tower hook: native MAX group -> splitUnitCount');
-                return method;
-            }
-        },
-        'gtohjs_infinite_tower_rate': {
-            'target': {
-                'type': 'METHOD',
-                'class': 'com.hepdd.gtmthings.common.item.WirelessEnergyBindingToolBehavior',
-                'methodName': 'getRate',
-                'methodDesc': '(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)J'
-            },
-            'transformer': function(method) {
-                var nativeRate = new LabelNode();
-                var hook = new InsnList();
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                hook.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                hook.add(ASMAPI.buildMethodCall('com/gtohjs/adaptivenet/InfiniteWirelessEnergyLifecycle', 'hasInfiniteTower',
-                    '(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z', ASMAPI.MethodType.STATIC));
-                hook.add(new JumpInsnNode(Opcodes.IFEQ, nativeRate));
-                hook.add(new FieldInsnNode(Opcodes.GETSTATIC, 'java/lang/Long', 'MAX_VALUE', 'J'));
-                hook.add(new InsnNode(Opcodes.LRETURN));
-                hook.add(nativeRate);
-                method.instructions.insert(hook);
-                method.maxStack = Math.max(method.maxStack, 2);
-                ASMAPI.log('INFO', 'GTOHJS infinite tower hook: binding-tool rate -> Long.MAX_VALUE');
-                return method;
-            }
-        },
-        'gtohjs_after_wireless_tower_registration': {
-            'target': {
-                'type': 'METHOD',
-                'class': 'com.gtocore.common.data.machines.MultiBlockG',
-                'methodName': '<clinit>',
-                'methodDesc': '()V'
+                'class': WIRELESS_TOWER,
+                'methodName': TOWER_LIFECYCLE,
+                'methodDesc': '(Lnet/minecraft/server/level/ServerLevel;' + BLOCK_POS + ')V'
             },
             'transformer': function(method) {
                 var nodes = method.instructions.toArray();
-                var injected = 0;
+                var found = 0;
                 for (var i = 0; i < nodes.length; i++) {
-                    if (nodes[i].getOpcode() === Opcodes.RETURN) {
-                        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
-                            'com/gtohjs/adaptivenet/AdaptiveTowerStructure',
-                            'install',
-                            '()V',
-                            ASMAPI.MethodType.STATIC
-                        ));
-                        injected++;
+                    var node = nodes[i];
+                    if (node.getOpcode() === Opcodes.INVOKEINTERFACE && node.owner === 'com/google/common/collect/Multimap' &&
+                            node.name === 'containsValue' && node.desc === '(Ljava/lang/Object;)Z') {
+                        method.instructions.insertBefore(node, new VarInsnNode(Opcodes.ALOAD, 0));
+                        method.instructions.set(node, ASMAPI.buildMethodCall(TOWER_ENERGY_SUPPORT,
+                            'containsStorageUnit', '(Lcom/google/common/collect/Multimap;' + BLOCK_POS + MACHINE + ')Z',
+                            ASMAPI.MethodType.STATIC));
+                        found++;
                     }
                 }
-                if (injected === 0) {
-                    throw new Error('GTOHJS could not find MultiBlockG registration return');
+                if (found !== 1) throw new Error('GTOHJS expected one native tower position check, found ' + found);
+                method.maxStack += 1;
+                return method;
+            }
+        },
+        'gtohjs_infinite_tower_release': {
+            'target': {
+                'type': 'METHOD',
+                'class': NATIVE_STORAGE_UNIT,
+                'methodName': TOWER_LIFECYCLE,
+                'methodDesc': '(' + MACHINE + STORAGE_SNAPSHOT + BLOCK_POS + ')V'
+            },
+            'transformer': function(method) {
+                var nodes = method.instructions.toArray();
+                var found = 0;
+                for (var i = 0; i < nodes.length; i++) {
+                    var node = nodes[i];
+                    // The preferred native unit has already been handled here.
+                    if (node.getOpcode() === Opcodes.INVOKESTATIC && node.owner === 'java/lang/Math' &&
+                            node.name === 'min' && node.desc === '(II)I') {
+                        var hook = new InsnList();
+                        hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                        hook.add(new VarInsnNode(Opcodes.ALOAD, 2));
+                        hook.add(new VarInsnNode(Opcodes.ALOAD, 5));
+                        hook.add(ASMAPI.buildMethodCall(TOWER_ENERGY_SUPPORT, 'storeCharge',
+                            '(' + MACHINE + BLOCK_POS + BIG_INTEGER + ')' + BIG_INTEGER, ASMAPI.MethodType.STATIC));
+                        hook.add(new VarInsnNode(Opcodes.ASTORE, 5));
+                        method.instructions.insertBefore(node, hook);
+                        found++;
+                    }
+                }
+                if (found !== 1) throw new Error('GTOHJS expected one start of native tower unit release, found ' + found);
+                method.maxStack += 3;
+                return method;
+            }
+        },
+        'gtohjs_infinite_tower_display': {
+            'target': {
+                'type': 'METHOD',
+                'class': WIRELESS_TOWER,
+                'methodName': '\u3164\u08e8\u08fd\u08fd',
+                'methodDesc': '()Lcom/gregtechceu/gtceu/uipro/UIElement;'
+            },
+            'transformer': function(method) {
+                var supplier = 'Ljava/util/function/Supplier;';
+                var panelOwner = 'com/gregtechceu/gtceu/uiwidgets/multiblock/MultiblockPage';
+                var towerOwner = WIRELESS_TOWER.replace(/\./g, '/');
+                var nodes = method.instructions.toArray();
+                var found = 0;
+                for (var i = 0; i < nodes.length; i++) {
+                    var node = nodes[i];
+                    var distance = 0;
+                    var label = null;
+                    var hookName = null;
+                    if (node.getOpcode() === Opcodes.INVOKESTATIC && node.owner === panelOwner &&
+                            node.name === 'cachedRef' &&
+                            node.desc === '(' + supplier + 'Ljava/util/function/Function;)' + supplier) {
+                        distance = 4;
+                        label = '\u3164\u08e3\u08f0\u08f4';
+                        hookName = 'decorateCapacity';
+                    } else if (node.getOpcode() === Opcodes.INVOKESTATIC && node.owner === panelOwner &&
+                            node.name === 'cached' &&
+                            node.desc === '(Ljava/util/function/LongSupplier;Ljava/util/function/LongFunction;)' + supplier) {
+                        distance = 5;
+                        label = '\u3164\u08f3\u08ea\u08fc';
+                        hookName = 'decorateThroughput';
+                    } else if (node.getOpcode() === Opcodes.INVOKEDYNAMIC && node.name === 'get' &&
+                            node.desc === '(L' + towerOwner + ';)' + supplier) {
+                        distance = 2;
+                        label = '\u3164\u08ed\u08fb\u08ef';
+                        hookName = 'decorateStorageUnits';
+                    }
+                    if (hookName === null) continue;
+                    var field = adjacentTowerInstruction(node, -1, distance);
+                    if (field === null || field.getOpcode() !== Opcodes.GETSTATIC || field.owner !== towerOwner ||
+                            field.name !== label || field.desc !== 'Lnet/minecraft/network/chat/Component;') continue;
+                    var hook = new InsnList();
+                    hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                    hook.add(ASMAPI.buildMethodCall('com/gtohjs/adaptivenet/InfiniteEnergyPresentation', hookName,
+                        '(' + supplier + MULTIBLOCK_CONTROLLER + ')' + supplier, ASMAPI.MethodType.STATIC));
+                    method.instructions.insert(node, hook);
+                    found++;
+                }
+                if (found !== 3) throw new Error('GTOHJS expected three native tower status lines, found ' + found);
+                method.maxStack += 1;
+                return method;
+            }
+        },
+        'gtohjs_wireless_tower_structure': {
+            'target': {
+                'type': 'METHOD',
+                'class': WIRELESS_TOWER,
+                'methodName': TOWER_STRUCTURE_METHOD,
+                'methodDesc': '(Lcom/gregtechceu/gtceu/api/machine/MultiblockMachineDefinition;)' +
+                    'Lcom/gregtechceu/gtceu/api/machine/multiblockpro/Structure;'
+            },
+            'transformer': function(method) {
+                var nodes = method.instructions.toArray();
+                var frames = 0;
+                var units = 0;
+                for (var i = 0; i < nodes.length; i++) {
+                    var node = nodes[i];
+                    if (node.getOpcode() !== Opcodes.INVOKESTATIC) continue;
+                    if (node.owner === 'com/gregtechceu/gtceu/api/pattern/Predicates' &&
+                        node.name === 'blocks' && node.desc === '([Lnet/minecraft/world/level/block/Block;)' + TOWER_PREDICATE &&
+                        isTowerFrameField(adjacentTowerInstruction(node, -1, 4))) {
+                        method.instructions.insert(node, ASMAPI.buildMethodCall(
+                            TOWER_STRUCTURE_SUPPORT, 'withTerminal',
+                            '(' + TOWER_PREDICATE + ')' + TOWER_PREDICATE, ASMAPI.MethodType.STATIC));
+                        frames++;
+                    }
+                    if (node.owner === 'com/gtocore/api/pattern/GTOPredicates' &&
+                        node.name === 'wirelessEnergyUnit' && node.desc === '()' + TOWER_PREDICATE) {
+                        method.instructions.insert(node, ASMAPI.buildMethodCall(
+                            TOWER_STRUCTURE_SUPPORT, 'withInfiniteUnit',
+                            '(' + TOWER_PREDICATE + ')' + TOWER_PREDICATE, ASMAPI.MethodType.STATIC));
+                        units++;
+                    }
+                }
+                if (frames !== 1 || units !== 1) {
+                    throw new Error('GTOHJS expected one dev33 tower frame and one storage predicate, found ' +
+                        frames + ' and ' + units);
                 }
                 return method;
+            }
+        },
+        'gtohjs_wireless_tower_shell_measurement': {
+            'target': {
+                'type': 'METHOD',
+                'class': WIRELESS_TOWER,
+                'methodName': TOWER_STRUCTURE_METHOD,
+                'methodDesc': '(Lnet/minecraft/world/level/block/state/BlockState;)Z'
+            },
+            'transformer': function(method) {
+                return extendTowerFrameChecks(method, 1);
+            }
+        },
+        'gtohjs_wireless_tower_side_measurement': {
+            'target': {
+                'type': 'METHOD',
+                'class': WIRELESS_TOWER,
+                'methodName': TOWER_STRUCTURE_METHOD,
+                'methodDesc': '(Lcom/gregtechceu/gtceu/api/pattern/MultiblockState;)Z'
+            },
+            'transformer': function(method) {
+                return extendTowerFrameChecks(method, 2);
             }
         },
         'gtohjs_universal_steam_factory_display_modes': {
@@ -644,13 +768,17 @@ function initializeCoreMod() {
                         node.owner === GENERATOR_ARRAY_PORT_KIND &&
                         node.name === 'GENERATOR_ARRAY' && node.desc === 'L' + GENERATOR_ARRAY_PORT_KIND + ';') {
                         method.instructions.insertBefore(node, new VarInsnNode(Opcodes.ALOAD, 0));
-                        method.instructions.insert(node, ASMAPI.buildMethodCall(
+                        // Dev33 keeps this enum obfuscated. Pass both native constants to the Kotlin hook.
+                        var port = new InsnList();
+                        port.add(new FieldInsnNode(Opcodes.GETSTATIC, node.owner, 'HATCH', node.desc));
+                        port.add(ASMAPI.buildMethodCall(
                             'com/gtohjs/machine/AdvancedGeneratorArraySupport',
                             'resolvePortKind',
-                            '(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;L' + GENERATOR_ARRAY_PORT_KIND +
-                                ';)L' + GENERATOR_ARRAY_PORT_KIND + ';',
+                            '(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Ljava/lang/Enum;Ljava/lang/Enum;)Ljava/lang/Enum;',
                             ASMAPI.MethodType.STATIC
                         ));
+                        port.add(new TypeInsnNode(Opcodes.CHECKCAST, node.owner));
+                        method.instructions.insert(node, port);
                         ports++;
                     }
                 }
@@ -658,7 +786,7 @@ function initializeCoreMod() {
                     throw new Error('GTOHJS expected one dev33 generator array limit and port, found ' +
                         limits + ' and ' + ports);
                 }
-                method.maxStack += 1;
+                method.maxStack += 2;
                 ASMAPI.log('INFO', 'GTOHJS injected advanced generator array storage and port settings');
                 return method;
             }

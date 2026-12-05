@@ -7,7 +7,8 @@ snapshot is in [GTOCore-dev33](../GTOCore-dev33).
 
 ## Build inputs
 
-- Use JDK 21 and the Gradle wrapper in this directory.
+- Use JDK 21 and the Gradle wrapper in this directory. LegacyForge also
+  uses a Java 17 toolchain to prepare its Minecraft dependencies.
 - Set `GTOHJS_DEV33_MODS` to the original dev33 pack's mods directory.
   The build pins Forge 47.4.29, Core and GTOLib 26.11.10, GTM 26.11.26,
   and AE2 15.2611.17. Original Core build `ci-44079057929.1-1bd24fd111`
@@ -17,24 +18,40 @@ snapshot is in [GTOCore-dev33](../GTOCore-dev33).
   The bundled [compile reference](libs/dev33-reference/gtocore-dev33-compile-reference-26.11.10.jar)
   has SHA-256 `ad1ea7d711eb5403cf2c7b1fcbfe2c96dd20bb7ce78df3a05a378a386585eb89`.
   The additive Tiny source maps are in [compat](compat).
-  Provision the original pack inputs separately. Use this reference for compilation only.
+  Provision the original pack inputs separately. The build uses the reference
+  and the original Core on the compile classpath. It extracts the original
+  wireless host declaration so the Kotlin adapter implements the exact
+  production methods.
+
+## Cloud checkpoint
+
+The GitLab `hjs-workspace/gtohjs` tag
+`6.0-refactor-for-gtocore-0.5.6-beta` resolves to `291fec1`. The Core JAR
+from the official dev33 client archive matches the production hash above.
+The compile reference from GitLab commit `cc87c63` also matches its recorded
+hash. With these inputs, the Java 21 online clean build passed Kotlin and
+Java compilation and the existing test and contract checks.
+
+The adaptive hatches and terminal now use the dev33 energy port and UI APIs.
+The infinite unit integrates with native provider registration and charge
+release. The Forge SRG addon passed static linkage against the original Core
+after a separate remap to Core's production names. All 25 CoreMod transforms
+and 54 injected addon call sites passed verification.
+See [the adaptation record](docs/DEV33_ADAPTATION.md) for the verification scope.
 
 ## Resume points
 
-- A Java 21 online clean build reached `:compileKotlin` and reported 96
-  diagnostics. The adaptive wireless grid accounts for 92. Four are
-  unresolved `PortKind` references in the advanced generator array.
-  Java compilation and client linkage remain pending.
-- The adaptive wireless grid still needs the exact dev33 host identity
-  and production bindings. The infinite storage unit retains its
-  registry ID and the display name 无限无线能源塔存储单元.
+- Use a matching Core production remap for client testing. Repeat the
+  production-linkage and transform checks after changing the addon or Core.
+- The infinite storage unit retains its registry ID and the display name
+  无限无线能源塔存储单元. In-world verification of forming, removing, and
+  replacing the unit remains pending.
 - ME geometry and mode selection run through the addon Kotlin subclasses.
-  Exact original-client declaration checks found 18 matching CoreMod
-  targets; five old wireless tower and binding-tool targets remain open.
+  The five old wireless tower and binding-tool targets have been replaced
+  with dev33 provider, limit, removal, release, and status targets.
   Native fusion structure replacement and the old recipe editor's
   complete Java provider export remain pending.
-- Verify original-client linkage before packaging. The compile reference
-  applies two naming layers, while the client uses production names.
+- In-game validation and release packaging remain pending.
 
 ## JSON packaging measurement
 

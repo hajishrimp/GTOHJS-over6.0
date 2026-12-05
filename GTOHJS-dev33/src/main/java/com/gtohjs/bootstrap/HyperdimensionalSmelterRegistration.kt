@@ -15,7 +15,6 @@ import com.gtohjs.machine.HyperdimensionalCoilMachine
 import com.gtohjs.machine.HyperdimensionalPatternResources
 import com.gtohjs.machine.HyperdimensionalTooltips
 import com.gtohjs.util.ModLog
-import com.gtolib.GTOCore
 import net.minecraft.resources.ResourceLocation
 
 import java.util.Arrays
