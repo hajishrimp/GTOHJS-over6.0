@@ -13,12 +13,11 @@ snapshot is in [GTOCore-dev33](../GTOCore-dev33).
   and AE2 15.2611.17. Original Core build `ci-44079057929.1-1bd24fd111`
   has SHA-256 `cc61d446361de1f205b51f6aef66185750770b826e875db96db1ceeba7960c68`.
 - To reproduce the latest compiler checkpoint, pass
-  `-Pdev33ReferenceDir="$DEV33_REFERENCE_DIR"` to `./gradlew clean build`.
-  Point the variable at the directory containing
-  `gtocore-dev33-compile-reference-26.11.10.jar`. The last checked reference
+  `-Pdev33ReferenceDir=libs/dev33-reference` to `./gradlew clean build`.
+  The bundled [compile reference](libs/dev33-reference/gtocore-dev33-compile-reference-26.11.10.jar)
   has SHA-256 `ad1ea7d711eb5403cf2c7b1fcbfe2c96dd20bb7ce78df3a05a378a386585eb89`.
   The additive Tiny source maps are in [compat](compat).
-  Provision the pack inputs and the compile-only reference separately.
+  Provision the original pack inputs separately. Use this reference for compilation only.
 
 ## Resume points
 
