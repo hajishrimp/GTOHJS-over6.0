@@ -7,7 +7,7 @@
 
 GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.5.6-beta 的扩展，通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
 
-当前附属模组版本为 `6.0-dev1-for-gtocore-0.6.0-dev33`。移植基线 `6.0-refactor-for-gtocore-0.5.6-beta` 新增了 10 条硅岩产线快捷配方，修复简单空间站崩服和 ME 超级通配符样板总成自动选配方的问题，并移除小麦提取干细胞的配方。[0.5.6 基线更新日志](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+当前附属模组版本为 `6.0-dev2-for-gtocore-0.6.0-dev33`。移植基线 `6.0-refactor-for-gtocore-0.5.6-beta` 新增了 10 条硅岩产线快捷配方，修复简单空间站崩服和 ME 超级通配符样板总成自动选配方的问题，并移除小麦提取干细胞的配方。[0.5.6 基线更新日志](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[5.7-spe2 版本对比（英文）](docs/63_5_7_spe2_version_comparison.md)。
 
@@ -18,31 +18,30 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.5.6-beta 的扩展，�
 | 组件 | 版本或范围 |
 | --- | --- |
 | Minecraft | 1.20.1 |
-| Forge | 47.4.20；声明范围 `[47.4.20,48)`，加载器范围 `[47,)` |
-| Java | 默认 JDK 21；字节码目标 Java 17 |
-| GTCEu | 26.7.3；声明范围 `[26.7.3,26.8)` |
-| GTOCore | 0.5.6-beta；声明范围 `[0.5.6-beta,0.5.7)` |
-| AE2 | 目标整合包使用 15.267.4；声明范围 `[15.267.4,15.268)` |
-| Configuration | 3.1.0；提供游戏内配置界面 |
+| Forge | 47.4.29 |
+| Java | JDK 21，字节码目标 Java 21 |
+| GTCEu | 26.11.26 |
+| GTOCore 与 GTOLib | GTO 0.6.0-dev33 整合包中的 26.11.10 |
+| AE2 | 15.2611.17 |
+| Configuration | 3.1.1，提供游戏内配置界面 |
 
-大型花药台还依赖整合包中的 Botania、AppBot 和相关 GTO 集成。八个固定版本的构建依赖 JAR 已纳入源码管理，以便复现构建，但不包含在 GTOHJS 发布 ZIP 中；其余运行依赖由整合包提供。详见[构建依赖说明（英文）](libs/README.md)。
+大型花药台还依赖整合包中的 Botania、AppBot 和相关 GTO 集成。使用原版 dev33 整合包中的模组 JAR 和编译参考包进行构建。[构建输入（英文）](CLOUD_HANDOFF.md)
 
 `ME Placement Tool for gto` 是独立 Mod，不是 GTOHJS 的依赖，可按需单独安装。
 
 ## 安装与构建
 
-关闭客户端后，将 GTOHJS JAR 放入 Minecraft 1.20.1 Forge / GTO 0.5.6-beta 实例的 `mods` 目录，移除旧版 GTOHJS JAR。
+关闭客户端后，将生产版 GTOHJS JAR 放入 GTO 0.6.0-dev33 实例的 `mods` 目录，移除旧版 GTOHJS JAR。
 
-使用 Java 21，通过 IntelliJ IDEA MCP 执行联网清洁构建。当前采用与对应 GTOCore 相同的 Gradle 9.6.1／ModDevGradle LegacyForge 2.0.141 构建架构：
+使用 Java 21、Gradle 9.8.2 Wrapper 和原版 dev33 整合包依赖。[构建输入（英文）](CLOUD_HANDOFF.md)
 
 ```powershell
 $env:JAVA_HOME = '<JDK 21 路径>'
-./gradlew clean build
+$env:GTOHJS_DEV33_MODS = '<dev33 mods 目录>'
+./gradlew -Pdev33ReferenceDir=libs/dev33-reference clean build remapDev33Production
 ```
 
-上述命令生成 `build/libs/gtohjs-6.0-refactor-for-gtocore-0.5.6-beta.jar`。若网络下载失败，应停止构建并处理依赖问题，不要使用未知或不完整的依赖打包。
-
-发布使用 `build/libs` 中的 SRG 产物，`build/devlibs` 存放开发用 JAR。[构建配置记录（英文）](docs/65_core_aligned_gradle_build.md)
+生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev2-for-gtocore-0.6.0-dev33.jar`。
 
 本版将大部分 Mod 源码迁移至 Kotlin。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

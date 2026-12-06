@@ -73,6 +73,14 @@ legacyForge {
     }
 }
 
+// LegacyForge defaults its Minecraft preparation tools to the game's Java 17.
+// Configure them after the Forge version so they use the project's JDK 21.
+tasks.named('createMinecraftArtifacts', net.neoforged.nfrtgradle.CreateMinecraftArtifacts).configure {
+    def launcher = javaToolchains.launcherFor(java.toolchain)
+    javaExecutable.set(launcher.map { it.executablePath.asFile.absolutePath })
+    toolsJavaExecutable.set(javaExecutable)
+}
+
 repositories {
     // Keep the exact pack JARs as modules so LegacyForge handles SRG remapping.
     exclusiveContent {

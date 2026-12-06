@@ -6,7 +6,9 @@ import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility
 import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure
 import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols
 import com.gregtechceu.gtceu.api.pattern.Predicates
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType
 import com.gregtechceu.gtceu.api.registry.GTRegistries
+import com.gregtechceu.gtceu.api.registry.registrate.MachineBuilder
 import com.gtocore.api.machine.part.GTOPartAbility
 import com.gtocore.common.data.GTORecipeTypes
 import com.gtocore.common.machine.mana.multiblock.ElectricManaMultiblockMachine
@@ -64,6 +66,11 @@ object LargePetalApothecaryRegistration {
                             langValue("Large Petal Apothecary")
                             nonYAxisRotation()
                             parallelizableTooltips()
+                            // GTM allocates its array from the first type's concrete class
+                            // when the field is null. Seed a base array for these mixed types.
+                            MachineBuilder::class.java.getDeclaredField("recipeTypes").apply {
+                                isAccessible = true
+                            }.set(this, emptyArray<GTRecipeType>())
                             recipeTypes(
                                     GTORecipeTypes.MANA_GARDEN_RECIPES,
                                     GTORecipeTypes.MANA_GARDEN_FUEL,

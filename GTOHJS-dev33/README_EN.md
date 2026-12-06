@@ -19,7 +19,7 @@ for the build, deployment and pending runtime verification.
 
 GTO HJS is a compatibility extension for the Minecraft 1.20.1 Forge build of GregTech Odyssey 0.5.6-beta. It expands GTO with more machines and recipes. The project adds items, blocks, machines, multiblock parts, recipe types and recipes through GTOCore's native registration windows without modifying GTOCore or EMI files.
 
-The current addon version is `6.0-dev1-for-gtocore-0.6.0-dev33`. Its source baseline is `6.0-refactor-for-gtocore-0.5.6-beta`, which added ten naquadah processing shortcuts, fixed a Simple Space Station server crash and automatic recipe selection in the ME Super Wildcard Pattern Buffer, and removed the wheat-to-stem-cells extractor recipe. [0.5.6 baseline changes](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+The current addon version is `6.0-dev2-for-gtocore-0.6.0-dev33`. Its source baseline is `6.0-refactor-for-gtocore-0.5.6-beta`, which added ten naquadah processing shortcuts, fixed a Simple Space Station server crash and automatic recipe selection in the ME Super Wildcard Pattern Buffer, and removed the wheat-to-stem-cells extractor recipe. [0.5.6 baseline changes](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
 
 Every native/HJS ME Pattern Buffer variant, including proxies and catalyst buffers, can replace Pikyonium Machine Casings at the Circuit Assembly Line's b positions or solid-steel casings on the Assembly Line and Advanced Assembly Line. See [the assembly-line replacement record](docs/70_assembly_line_pattern_buffer_casings.md) for the exact variants and verification boundary. Previous flash fixes remain documented in [the flash interaction record](docs/68_network_flash_interactions_and_equipped_binding.md). Existing ported machines, recipes and registry IDs remain as documented in [the port and architecture record](docs/45_dev19_to_056_port_and_architecture.md) and [the spe2 comparison](docs/63_5_7_spe2_version_comparison.md). The repaired Core-aligned build is recorded in [the build migration record](docs/65_core_aligned_gradle_build.md). Feature-level client checks remain separate from build acceptance. The GTO-compatible ME Placement Tool is a separate Mod and is not a GTOHJS dependency.
 
@@ -28,35 +28,28 @@ Every native/HJS ME Pattern Buffer variant, including proxies and catalyst buffe
 | Component | Version or range |
 | --- | --- |
 | Minecraft | 1.20.1 |
-| Forge | 47.4.20; manifest range `[47.4.20,48)`, mod-loader range `[47,)` |
-| Java | JDK 21 by default; Java 17 bytecode target |
-| GTCEu | 26.7.3; manifest range `[26.7.3,26.8)` |
-| GTOCore | 0.5.6-beta; manifest range `[0.5.6-beta,0.5.7)` |
-| AE2 | The target pack uses 15.267.4; manifest range `[15.267.4,15.268)` |
-| Configuration | 3.1.0; supplies the in-game mod configuration screen |
+| Forge | 47.4.29 |
+| Java | JDK 21 and Java 21 bytecode |
+| GTCEu | 26.11.26 |
+| GTOCore and GTOLib | 26.11.10 from GTO 0.6.0-dev33 |
+| AE2 | 15.2611.17 |
+| Configuration | 3.1.1; supplies the in-game mod configuration screen |
 
-The Large Petal Apothecary also relies on Botania, AppBot and related GTO integrations supplied by the target modpack. The eight pinned build dependency JARs are tracked for reproducible builds but are not included in the GTOHJS release ZIP; other runtime mods are supplied by the target modpack. See [libs/README.md](libs/README.md) for the exact build dependency list and upstream terms.
+The Large Petal Apothecary also relies on Botania, AppBot and related GTO integrations supplied by the target modpack. Use the original dev33 mod JARs alongside the compile reference. [Build inputs](CLOUD_HANDOFF.md)
 
 ## Install and build
 
-After closing the client, place the GTOHJS JAR in the `mods` directory of a Minecraft 1.20.1 Forge GTO 0.5.6-beta instance and remove older GTOHJS JARs. `ME Placement Tool for gto` may be installed separately when wanted and does not affect GTOHJS loading.
+After closing the client, place the production GTOHJS JAR in the `mods` directory of the GTO 0.6.0-dev33 instance and remove older GTOHJS JARs. `ME Placement Tool for gto` may be installed separately.
 
-Use Java 21 and the Core-aligned Gradle 9.6.1 / ModDevGradle LegacyForge
-2.0.141 wrapper build through IntelliJ IDEA MCP:
+Use Java 21, the Gradle 9.8.2 wrapper, and the original dev33 pack dependencies. [Build inputs](CLOUD_HANDOFF.md)
 
 ```powershell
 $env:JAVA_HOME = '<JDK 21 path>'
-./gradlew clean build
+$env:GTOHJS_DEV33_MODS = '<dev33 mods directory>'
+./gradlew -Pdev33ReferenceDir=libs/dev33-reference clean build remapDev33Production
 ```
 
-The release artifact is written to:
-
-```text
-build\libs\gtohjs-6.0-refactor-for-gtocore-0.5.6-beta.jar
-```
-
-Use the SRG production JAR in `build/libs` for distribution. The
-`build/devlibs` directory contains the development JAR. [Build configuration notes](docs/65_core_aligned_gradle_build.md)
+The production JAR is written to `build/production-libs/gtohjs-6.0-dev2-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 

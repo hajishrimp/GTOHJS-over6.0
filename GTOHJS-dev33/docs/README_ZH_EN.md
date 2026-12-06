@@ -2,7 +2,9 @@
 
 - [GTOHJS dev33 adaptation](DEV33_ADAPTATION.md) records the Kotlin source
   layout, native API changes, the production build, verification, and
-  generator-array tooltip and quest guidance.
+  generator-array tooltip and quest guidance. The
+  [Dev2 startup fixes](DEV33_ADAPTATION.md#dev2-startup-fixes) cover Mixin
+  configuration and Large Petal Apothecary registration.
 - [Native fusion parallel support](native_fusion_parallel.md) describes the
   five fusion definitions and their shared parallel-hatch limit.
 

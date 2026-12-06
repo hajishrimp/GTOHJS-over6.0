@@ -1,5 +1,21 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev2-for-gtocore-0.6.0-dev33 - 2026-12-06
+
+### 中文
+
+#### fix
+
+- 修复 Forge 47.4.29 加载 HJS Mixin 配置时的兼容性问题。
+- 修复大型花药台注册魔力花园、燃料和 Botania 配方模式时的启动崩溃。
+
+### English
+
+#### fix
+
+- Fix HJS Mixin configuration compatibility with Forge 47.4.29.
+- Fix a startup crash when the Large Petal Apothecary registers its mana garden, fuel, and Botania recipe modes.
+
 ## 6.0-refactor-for-gtocore-0.5.6-beta - 2026-11-22
 
 对比版本 / Compared with `5.8-pre1-for-gtocore-0.5.6-beta`.

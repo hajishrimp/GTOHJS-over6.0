@@ -7,8 +7,8 @@ snapshot is in [GTOCore-dev33](../GTOCore-dev33).
 
 ## Build inputs
 
-- Use JDK 21 and the Gradle wrapper in this directory. LegacyForge also
-  uses a Java 17 toolchain to prepare its Minecraft dependencies.
+- Use JDK 21 and the Gradle 9.8.2 wrapper, matching the dev33 Core snapshot.
+  The Gradle daemon, LegacyForge tools, and Java and Kotlin compilers use JDK 21.
 - Set `GTOHJS_DEV33_MODS` to the original dev33 pack's mods directory.
   The build pins Forge 47.4.29, Core and GTOLib 26.11.10, GTM 26.11.26,
   and AE2 15.2611.17. Original Core build `ci-44079057929.1-1bd24fd111`

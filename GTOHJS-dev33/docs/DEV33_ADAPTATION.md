@@ -6,7 +6,8 @@ The production contract is GTOCore and embedded GTOLib `26.11.10`, build
 
 Set `GTOHJS_DEV33_MODS` or `-Pdev33ModsDir` to the original dev33 mod
 directory. The build takes exact-version dependency JARs from that directory,
-using the Forge 47.4.29 pack target and Java 21. The historical `libs` content
+using the Forge 47.4.29 pack target, Java 21, and the Gradle 9.8.2 wrapper
+from the dev33 Core snapshot. The historical `libs` content
 remains in the worktree for provenance. The dev33 dependency group uses the
 new directory exclusively. `-Pdev33ReferenceDir` may point to a reviewed
 compile-reference directory. A reference never substitutes for the
@@ -41,6 +42,20 @@ The Large Petal Apothecary uses the GTM proxy extension point on
 The existing conversion still adds the Botania reagent and retains the
 recipe namespace and path, 16 EU/t, and 100-tick duration. Validation reads
 the native content lists and checks that both recipe extension arrays are empty.
+
+### Dev2 startup fixes
+
+The HJS fallback Mixin configuration declares `JAVA_17`, matching the
+original dev33 Core configurations under Forge 47.4.29. The addon still
+builds and runs on Java 21.
+
+GTM 26.11.26 appends recipe types one at a time through
+`ArrayUtils.add(array, type)`. Starting with a null array makes the first
+mana garden type determine the array's concrete component class. The
+Botania proxy uses a different subclass and could not be added to that
+array. The Large Petal Apothecary seeds its own builder with an empty
+`GTRecipeType[]` before normal registration, preserving the mana garden,
+fuel, and Botania modes in order.
 
 The `gtohjs:recipe_editor` item opens the native editor for a recipe machine
 or a crafting table. An item-scoped GTM window accessory adds **Export Java**
