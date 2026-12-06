@@ -246,7 +246,7 @@ chemical design: user-authored final model with base, pipes, starmetal coils and
 chemical topology: 14511 positions, 922 coils, zero forbidden rotors, one component
 chemical modes: large chemical reactor + polymerization; large chemical proxies ordinary chemical recipes
 hyperdimensional_biochemical_factory: 43 x 22 x 49, independent gtceu:hyperdimensional_biochemical_processing recipe type, 190 clean-casing service positions, 432 cupronickel coils, native Chemical Complex CoilCross runtime
-advanced generator array: stock behavior and structure, isolated fixed internal limit=16, fixed 2x generation multiplier and 0% wireless-grid transmission loss; stock array configuration remains isolated
+advanced generator array: fixed capacity of 16 generators, 2x generation, zero extra port loss, and full credit when the local MAX bank has zero loss and available capacity and throughput
 advanced alchemy cauldron: 5x3x5, 14 ignored/fillable interior positions, non-consumable chanced inputs, guaranteed chanced outputs, both heat hatches excluded
 pattern topology: one six-neighbor component per machine; smelter and chemical factory each use the same 27-position controller service face
 footprint: at most 4 x 4 chunks under arbitrary chunk alignment

@@ -50,7 +50,11 @@ registered extensions can round-trip together. The native codec still
 rejects custom chance functions, recipe modifiers and unregistered recipe
 data. Crafting providers use readable shaped or shapeless helper calls with
 ingredient tags and NBT. The editor still provides native log and machine
-binary exports.
+binary exports. In the native editor, right-click edits item and fluid slot
+quantities, and middle-click clears item slots. Dev33 caches editor state by
+machine or crafting table position in the loaded world, so people who open
+the same target can see a shared draft. The 0.5.6 addon opened a fresh
+player-specific editor session on each use.
 
 ## Machine and buffer integration
 
@@ -142,7 +146,26 @@ and preserve the animated wording.
 
 The advanced generator array retains its fixed twofold output. Its Kotlin
 constructor hook selects the zero-extra-loss hatch port kind for the advanced
-array and preserves the configured kind for the normal array. The original
-dev33 `EnergyPort` and its sealed node and relay settlement apply the grid's
-base transmission losses in both cases. The 0.5.6 loss override is gone, and
-no verified per-machine equivalent exists in the pinned dev33 APIs.
+array and preserves the configured kind for the normal array. Dev33's
+`EnergyPort` applies the destination bank's base loss when it settles queued
+energy. The 0.5.6 per-machine loss override has no verified equivalent in
+the pinned dev33 APIs.
+
+For zero-loss wireless output, enable the advanced array's wireless mode and
+form a wireless energy substation in the same dimension under the same team.
+Fit an Infinite Wireless Energy Tower Storage Unit
+(`gtohjs:infinite_wireless_energy_storage_unit`) in a storage slot. It adds a
+zero-loss MAX storage contribution with maximum native throughput at any glass
+tier. The stock MAX storage unit also has zero loss with compatible glass.
+Use zero-loss storage on the MAX bank because the grid averages the loss of
+contributors to a bank. The native scheduler fills the highest local bank
+first and credits the full amount while its remaining capacity and throughput
+can accept the transfer. Overflow can route to a bank with a different loss.
+
+The signed Core marks the bank quote, bank commit, and port settlement as
+native. The reviewed source shows that `chargeTower` writes directly to a
+tower balance and skips the port's capacity and throughput accounting. A
+negative port loss can also return the wrong capacity quote near a full bank.
+The zero-loss tower uses the existing native accounting path. This was
+checked against the pinned Core declarations and source snapshot. Client
+world entry remains unverified.

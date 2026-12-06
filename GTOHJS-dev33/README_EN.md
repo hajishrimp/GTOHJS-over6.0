@@ -148,6 +148,11 @@ The data stick is `gtocore:net_data_stick`; the unit is
 `gtohjs:infinite_wireless_energy_storage_unit`. Use `/gtohjs netmap` and
 `/gtohjs dumptemplates` for network and template information.
 
+For zero-loss advanced generator array output, use a formed tower owned by
+the same team in the same dimension. A local MAX bank with zero-loss storage,
+such as the Infinite Wireless Energy Tower Storage Unit, can receive the
+full output while capacity and throughput are available. [Dev33 wireless accounting](docs/DEV33_ADAPTATION.md#remaining-056-behavior)
+
 ### Modes and multiblock behavior
 
 - The Universal Steam Factory has 17 modes: Bender, Rolling, Wiremill, Loom, Fluid Solidification, Lathe, Extractor, Packer, Unpacker, Extruder, Forming Press, Cluster Mill, Forge Hammer, Chemical Bath, Circuit Assembler, Mixer and Centrifuge. Its mode page shows at most five rows and supports scrolling.
