@@ -77,7 +77,7 @@ object SteamArrayRegistration {
                             .where('S', Predicates.controller(machine))
                             .where('F', Predicates.blocks(GTBlocks.FIREBOX_BRONZE.get()))
                             .where('G', Predicates.blocks(Blocks.GLASS))
-                            .wherePart('H', Predicates.blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                            .where('H', Predicates.blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
                                     .or(abilitiesWithoutHeatHatches(PartAbility.IMPORT_FLUIDS)
                                             .setMinGlobalLimited(1))
                                     .or(abilitiesWithoutHeatHatches(PartAbility.EXPORT_FLUIDS)

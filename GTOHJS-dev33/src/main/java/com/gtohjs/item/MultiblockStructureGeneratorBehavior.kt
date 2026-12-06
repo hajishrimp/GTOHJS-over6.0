@@ -977,7 +977,7 @@ class MultiblockStructureGeneratorBehavior private constructor() : IItemUIFactor
             )
         }
 
-        private fun buildSource(snapshot: StructureSnapshot, className: String?): String {
+        private fun buildSource(snapshot: StructureSnapshot, className: String): String {
             val config = snapshot.config
             val source = StringBuilder()
                 .append("// GTOHJS generated registration draft.\n")
@@ -985,19 +985,27 @@ class MultiblockStructureGeneratorBehavior private constructor() : IItemUIFactor
                 .append("// TODO(recipe): replace GTORecipeTypes.LAVA_FURNACE_RECIPES with the intended recipe type(s).\n")
                 .append("// TODO(renderer): replace the default bronze-brick/steam-oven renderer IDs if the casing or machine differs.\n")
                 .append("// Structure snapshot casing: ").append(snapshot.abilityCasingBlock).append("\n")
-                .append("import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;\n")
+                .append("import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;\n")
+                .append("import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;\n")
+                .append("import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;\n")
                 .append("import com.gregtechceu.gtceu.api.pattern.Predicates;\n")
                 .append("import com.gtocore.api.machine.part.GTOPartAbility;\n")
                 .append("import com.gtocore.common.data.GTOMachines;\n")
                 .append("import com.gtocore.common.data.GTORecipeTypes;\n")
                 .append("import com.gtocore.utils.register.MachineRegisterUtils;\n")
-                .append("import com.gtolib.utils.RegistriesUtils;\n")
                 .append("import com.gregtechceu.gtceu.GTCEu;\n")
+                .append("import java.util.Objects;\n")
+                .append("import net.minecraft.resources.ResourceLocation;\n")
+                .append("import net.minecraft.world.level.block.Block;\n")
+                .append("import net.minecraftforge.registries.ForgeRegistries;\n")
                 .append("import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.*;\n")
+                .append("import static com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.*;\n")
             if (config.steam) {
-                source.append("import com.gtocore.common.machine.multiblock.steam.SteamMultiblockMachine;\n")
+                source.append("import com.gregtechceu.gtceu.api.GTValues;\n")
+                    .append("import com.gtocore.ㅤ࣭ࣶࣥ; // Stock dev33 low-pressure SteamMultiblockMachine\n")
             } else {
                 source.append("import com.gtolib.api.machine.multiblock.ElectricMultiblockMachine;\n")
+                    .append("import com.gtolib.api.recipe.GTORecipeModifiers;\n")
             }
             source.append("\npublic final class ").append(className).append(" {\n")
                 .append("    private ").append(className).append("() {}\n\n")
@@ -1006,54 +1014,61 @@ class MultiblockStructureGeneratorBehavior private constructor() : IItemUIFactor
                 .append("                        \"universal_steam_factory\",\n")
                 .append("                        \"\\u901a\\u7528\\u84b8\\u6c7d\\u5382\",\n")
                 .append("                        ")
-                .append(if (config.steam) "SteamMultiblockMachine::new" else "ElectricMultiblockMachine::new")
+                .append(if (config.steam) "ㅤ࣭ࣶࣥ::new" else "ElectricMultiblockMachine::new")
                 .append(")\n")
-                .append("                .langValue(\"Universal Steam Factory\")\n")
+                .append("                .block(() -> block(\"")
+                .append(escapeJavaDraftLiteral(snapshot.abilityCasingBlock)).append("\"))\n")
+            if (config.steam) {
+                source.append("                .ㅤࣦࣨࣻ() // Stock dev33 steam rule tooltips\n")
+                    .append("                .steamOverclock(GTValues.LV)\n")
+            } else {
+                source.append("                .recipeModifier(GTORecipeModifiers.UPGRADE_OVERCLOCK)\n")
+            }
+            source.append("                .langValue(\"Universal Steam Factory\")\n")
                 .append("                .allRotation()\n")
                 .append("                .recipeTypes(GTORecipeTypes.LAVA_FURNACE_RECIPES)\n")
-            if (config.steam) {
-                source.append("                .addTooltipsFromClass(SteamMultiblockMachine.class)\n")
-                    .append("                .steamOverclock()\n")
-            } else {
-                source.append("                .overclock()\n")
-            }
-            source.append("                .block(RegistriesUtils.getSupplierBlock(\"")
-                .append(escapeJavaDraftLiteral(snapshot.abilityCasingBlock)).append("\"))\n")
-                .append("                .pattern(machine -> FactoryBlockPattern.start(machine)\n")
+                .append("                .structure(machine -> {\n")
+                .append("                    var piece = Piece.start(LEFT, UP, FRONT)\n")
 
             var index = 0
             while (index < snapshot.rows.size) {
-                source.append("                        .aisle(new String[]{")
+                source.append("                            .aisle(")
                 for (row in 0..<snapshot.height()) {
                     if (row > 0) source.append(", ")
                     source.append('"').append(escapeJavaDraftLiteral(snapshot.rows.get(index + row)))
                         .append('"')
                 }
-                source.append("})\n")
+                source.append(")\n")
                 index += snapshot.height()
             }
-            source.append("                        .where('").append(CONTROLLER)
+            source.append("                            .build();\n")
+                .append("                    var symbols = Symbols.create()\n")
+                .append("                            .where('").append(CONTROLLER)
                 .append("', Predicates.controller(machine))\n")
-            for (entry in snapshot.blockSymbols.entries) {
-                source.append("                        .where('").append(entry.value).append("', ")
-                    .append(Companion.predicateSource(snapshot, entry.key!!, mutableListOf<String?>())).append(")\n")
+            for ((blockId, symbol) in snapshot.blockSymbols) {
+                source.append("                            .where('").append(symbol).append("', ")
+                    .append(predicateSource(snapshot, blockId!!, emptyList())).append(")\n")
             }
-            for (entry in Companion.rolesByBlock(snapshot.roleBlocks).entries) {
-                source.append("                        .where('").append(roleSymbol(entry.value)).append("', ")
-                    .append(Companion.predicateSource(snapshot, entry.key!!, entry.value)).append(")\n")
+            for ((blockId, roles) in rolesByBlock(snapshot.roleBlocks)) {
+                source.append("                            .where('").append(roleSymbol(roles)).append("', ")
+                    .append(predicateSource(snapshot, blockId!!, roles)).append(")\n")
             }
-            source.append("                        .where(' ', Predicates.any())\n")
-                .append("                        .build())\n")
+            source.append("                            .where(' ', Predicates.any());\n")
+                .append("                    return Structure.root(piece).symbols(symbols).build();\n")
+                .append("                })\n")
                 .append("                .workableCasingRenderer(\n")
                 .append("                        GTCEu.id(\"block/casings/solid/machine_casing_bronze_plated_bricks\"),\n")
                 .append("                        GTCEu.id(\"block/multiblock/steam_oven\"))\n")
                 .append("                .register();\n")
+                .append("    }\n\n")
+                .append("    private static Block block(String id) {\n")
+                .append("        return Objects.requireNonNull(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse(id)), id);\n")
                 .append("    }\n}\n")
             return source.toString()
         }
 
-        private fun predicateSource(snapshot: StructureSnapshot, blockId: String, roles: MutableList<String?>): String {
-            var result: String = specialPredicate(snapshot.config, blockId)
+        private fun predicateSource(snapshot: StructureSnapshot, blockId: String, roles: List<String?>): String {
+            var result = "Predicates.blocks(block(\"" + escapeJavaDraftLiteral(blockId) + "\"))"
             if (blockId == snapshot.abilityCasingBlock) {
                 for (predicate in machineAbilityPredicates(snapshot.config)) {
                     result += ".or(" + predicate + ")"
@@ -1106,10 +1121,6 @@ class MultiblockStructureGeneratorBehavior private constructor() : IItemUIFactor
             // Unlimited abilities still need one preview candidate for EMI/XEI shape generation.
             result += ".setPreviewCount(1)"
             return result
-        }
-
-        private fun specialPredicate(config: MachineConfig, blockId: String?): String {
-            return "Predicates.blocks(RegistriesUtils.getBlock(\"" + escapeJavaDraftLiteral(blockId) + "\"))"
         }
 
         private fun roleBlocks(stack: ItemStack, config: MachineConfig): MutableMap<String?, String?> {

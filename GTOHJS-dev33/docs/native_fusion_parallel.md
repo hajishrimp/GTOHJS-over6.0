@@ -2,7 +2,7 @@
 
 ## Scope and ownership
 
-`machine/FusionParallelSupport.java` decorates exactly these definitions:
+`machine/FusionParallelSupport.kt` decorates exactly these definitions:
 
 - `gtceu:luv_fusion_reactor`
 - `gtceu:zpm_fusion_reactor`
@@ -48,13 +48,15 @@ is working in the same project. No client action is part of this delivery.
 
 ## GTO 6.0dev33
 
-The same five definitions use the dev33 `Structure` API. Their structure
-factories bind a new structure to its definition before preview and matching.
-Dev33 filters external Mixins targeting the native machine packages and
-exposes the compiled predicate collection through the public structure API.
-Adding a shared, globally limited optional hatch before compilation still
-requires a native structure replacement path.
+Two CoreMod hooks extend the original structure factories for LuV–UV and
+UHV–UEV. Each factory passes its native casing predicate to
+`FusionParallelSupport.withParallelHatch` before assembling the structure.
+The pre-existing casing alternatives for `G`, `E`, `C`, `O` and `I` share
+one optional Parallel Hatch predicate with a global maximum of one. The
+native factories retain their geometry, controller, required energy and
+fluid inputs, and utility hatch positions. The native startup heat and
+running parallel recipe contract above apply to the same five definitions.
 
-The existing recipe modifier can run only on a definition whose compiled
-structure accepts the one-hatch predicate. The complete dev33 build and
-in-game structure formation are pending.
+Java 21 compilation and ASM stack and method descriptor checks passed for
+both hooks against the original dev33 GTM and GTOCore JARs. In-game structure
+formation and recipe execution still need verification.

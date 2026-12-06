@@ -111,7 +111,7 @@ These 22 pre-port definitions retain their `gtocore` IDs. The 5.6 additions are 
 | Hyperdimensional Steam Furnace | `gtocore:hyperdimensional_steam_furnace` | Steam-powered furnace recipes with fixed 524,288 parallelism and 1t duration; no steam vent hatch is required. |
 | Hyperdimensional Smelter | `gtocore:hyperdimensional_smelter` | Runs electric blast-furnace or alloy-smelter recipes after meeting recipe temperature; parallelism and threads are independently configurable and recipes are forced to 1t. |
 | Hyperdimensional Chemical Factory | `gtocore:hyperdimensional_chemical_factory` | Runs large chemical-reactor or polymerization recipes, needs no external heat source, uses vacuum tier 4, exposes custom parallelism/threads and forces 1t. |
-| Advanced Generator Array | `gtocore:advanced_generator_array` | Holds up to 16 supported generators, including steam turbine, combustion/gas/semi-fluid, rocket-engine and naquadah-reactor families; its generation multiplier is fixed at 2x and wireless-grid transmission loss is 0. |
+| Advanced Generator Array | `gtocore:advanced_generator_array` | Holds up to 16 supported generators, including steam turbine, combustion/gas/semi-fluid, rocket-engine and naquadah-reactor families. Generation is fixed at 2×. Its extra wireless charge is zero and the native grid still applies its standard losses. |
 | Steam Array | `gtocore:steam_array` | Holds up to 16 LP solid or liquid boilers, has no warmup and produces 1.5x nominal steam. |
 | Advanced Steam Array | `gtocore:advanced_steam_array` | Holds up to 64 LP/HP solid, liquid or solar boilers; solar mode requires valid sunlight and steam output remains 1.5x. |
 | Advanced Alchemy Cauldron | `gtocore:advanced_alchemy_cauldron` | Chanced inputs are present but not consumed, and chanced outputs always succeed; maintenance is required, thermal hatches are forbidden, and it cannot be used for bathing. |
@@ -139,10 +139,11 @@ plasma tool supports native loom recipes, and the quantum array supports
 native laminator recipes. The unsupported Lightning Processor mode was removed.
 
 The four adaptive input/output and laser hatches and one terminal use their
-established `gtocore:adaptive_net_*` IDs. The 0.5.6 tower accepts one terminal
-on a steel casing position and the addon Infinite Energy Unit at a native
-unit position. Adaptive transfers use the old team wireless ledger with
-frequency, ownership, template, voltage, amperage, buffer, rate and balance checks.
+established `gtocore:adaptive_net_*` IDs. The tower accepts an adaptive terminal
+on a steel casing position and the Infinite Wireless Energy Tower Storage Unit
+at a native unit position. Adaptive transfers use the dev33 energy grid for
+the selected tower's owner and level. Frequency, template, voltage, amperage,
+buffer and transfer rate still govern each hatch.
 The data stick is `gtocore:net_data_stick`; the unit is
 `gtohjs:infinite_wireless_energy_storage_unit`. Use `/gtohjs netmap` and
 `/gtohjs dumptemplates` for network and template information.
@@ -195,14 +196,14 @@ Expansion preserves all patterns and per-slot settings in linear slot order. Shr
 ### GTOHJS Recipe Editor
 
 - Right-click a GT recipe machine or a vanilla crafting table to open the native dev33 editor.
-- The editor writes source snippets to the game log and offers binary export for machine recipes.
+- Select **Export Java** to save a machine or vanilla crafting recipe provider under `<game directory>/gtohjs/recipe`. The native log and machine-recipe binary export remain available.
 
 ### Custom Multiblock Structure Exporter
 
 - Supports steam/electric machine types, two-point selection and controller, input, output, maintenance, parallel and acceleration substitute blocks.
 - Electric mode allows an energy-hatch limit of `1..64`, input/output limits of `-1..64`, and maintenance/parallel/acceleration switches. Steam mode forcibly disables maintenance, parallel and acceleration.
 - Each axis is limited to 32 blocks and total volume to 32,768. Air exports as spaces with ignored predicates, allowing arbitrary blocks in unused structure coordinates.
-- Structures export back-aisle first and top-to-bottom per layer into `<game directory>\gtohjs\structures`.
+- The Java draft uses dev33's `Piece`, `Symbols`, and `Structure` APIs. Structures export back-aisle first and top-to-bottom per layer into `<game directory>\gtohjs\structures`.
 - Preview support is completely removed in the current version; this tool only scans and generates Java drafts.
 
 ## New recipe types

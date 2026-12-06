@@ -79,7 +79,7 @@ object AdvancedSteamArrayRegistration {
                             .where('S', Predicates.controller(machine))
                             .where('F', Predicates.blocks(GTBlocks.FIREBOX_STEEL.get()))
                             .where('G', Predicates.blocks(Blocks.TINTED_GLASS))
-                            .wherePart('H', Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                            .where('H', Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get())
                                     .or(abilitiesWithoutHeatHatches(PartAbility.IMPORT_FLUIDS)
                                             .setMinGlobalLimited(1))
                                     .or(abilitiesWithoutHeatHatches(PartAbility.EXPORT_FLUIDS)

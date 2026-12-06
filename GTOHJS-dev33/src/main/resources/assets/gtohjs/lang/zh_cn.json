@@ -151,6 +151,7 @@
     "gtohjs.recipe_editor.field.temperature":  "高炉温度 (K)",
     "gtohjs.recipe_editor.field.mana":  "魔力消耗 (MANA/t)",
     "gtohjs.recipe_editor.save":  "生成并保存配方源码初稿",
+    "gtohjs.recipe_editor.export_java":  "导出 Java",
     "gtohjs.recipe_editor.save_crafting":  "生成并保存工作台有序配方源码初稿",
     "gtohjs.recipe_editor.title_crafting":  "工作台有序配方编辑器",
     "gtohjs.recipe_editor.saved":  "配方源码初稿已保存到：%s",

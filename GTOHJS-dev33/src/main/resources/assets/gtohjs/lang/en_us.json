@@ -151,6 +151,7 @@
   "gtohjs.recipe_editor.field.temperature": "Blast furnace temperature (K)",
   "gtohjs.recipe_editor.field.mana": "Mana usage (MANA/t)",
   "gtohjs.recipe_editor.save": "Generate and save recipe source draft",
+  "gtohjs.recipe_editor.export_java": "Export Java",
   "gtohjs.recipe_editor.save_crafting": "Generate and save shaped crafting recipe source draft",
   "gtohjs.recipe_editor.title_crafting": "Shaped Crafting Recipe Editor",
   "gtohjs.recipe_editor.saved": "Recipe source draft saved to: %s",

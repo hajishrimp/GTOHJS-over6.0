@@ -1,7 +1,10 @@
 # GTOHJS Documentation Index
 
 - [GTOHJS dev33 adaptation](DEV33_ADAPTATION.md) records the Kotlin source
-  layout, native API changes, asset format measurements, and verification.
+  layout, native API changes, the production build, verification, and
+  remaining generator-array behavior.
+- [Native fusion parallel support](native_fusion_parallel.md) describes the
+  five fusion definitions and their shared parallel-hatch limit.
 
 - [Third-round Kotlin migration](review_2026-11-21_round3_kotlin.md):
   handwritten recipe providers, mixed-language discovery, field-compatible

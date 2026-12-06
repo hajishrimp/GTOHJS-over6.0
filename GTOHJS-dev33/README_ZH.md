@@ -88,7 +88,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 | 超维度蒸汽炉 | `gtocore:hyperdimensional_steam_furnace` | 蒸汽熔炉配方，固定 524,288 并行、1t，无需蒸汽排气仓。 |
 | 超维度冶炼炉 | `gtocore:hyperdimensional_smelter` | 满足温度后运行电力高炉或合金炉配方；独立设置并行与线程，耗时 1t。 |
 | 超维度化工厂 | `gtocore:hyperdimensional_chemical_factory` | 大型化学反应釜与聚合模式，无需外部热源，四级真空，自定义并行与线程，耗时 1t。 |
-| 进阶发电阵列 | `gtocore:advanced_generator_array` | 最多 16 台受支持的蒸汽、燃烧、燃气、半流质、火箭及硅岩发电机；固定 2 倍发电，无线传输损耗为 0。 |
+| 进阶发电阵列 | `gtocore:advanced_generator_array` | 最多 16 台受支持的蒸汽、燃烧、燃气、半流质、火箭及硅岩发电机。固定 2 倍发电，阵列附加无线损耗为 0，原生电网仍结算基础损耗。 |
 | 蒸汽阵列 | `gtocore:steam_array` | 最多 16 台低压固体或液体锅炉，无预热，蒸汽产量 1.5 倍。 |
 | 进阶蒸汽阵列 | `gtocore:advanced_steam_array` | 最多 64 台低压/高压固体、液体或太阳能锅炉；太阳能需日照，产量 1.5 倍。 |
 | 进阶炼金釜 | `gtocore:advanced_alchemy_cauldron` | 概率输入需存在但不消耗，概率输出必定成功；必须维护，禁止热力仓，不能泡澡。 |
@@ -107,7 +107,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 
 七台新增多方块机器为 `gtocore:neutron_control_factory`、`gtocore:platinum_refining_matrix`、`gtocore:dragon_field_proliferation_core`、`gtocore:plasma_machine_tool`、`gtocore:hadron_catalytic_refinery`、`gtocore:quantum_mass_spectrum_array` 和 `gtocore:superconducting_fusion_assembler`。专属配方类型为 `gtceu:platinum_refining` 和 `gtceu:exotic_proliferation`。聚变装配机还支持原生激光焊接与拆包，等离子机床支持织布机配方，量子阵列支持覆膜机配方；不受支持的雷电加工模式已移除。
 
-四个自适配输入/输出及激光仓与一个终端沿用 `gtocore:adaptive_net_*` ID。0.5.6 无线塔允许在钢机壳位置安装一个终端，在原生能源单元位置安装附属无限能源单元。传输使用旧版团队无线账本，并检查频率、归属、模板、电压、电流、缓存、速率和余额。数据棒为 `gtocore:net_data_stick`，单元为 `gtohjs:infinite_wireless_energy_storage_unit`；使用 `/gtohjs netmap` 和 `/gtohjs dumptemplates` 查询网络和模板。
+四个自适配输入/输出及激光仓与一个终端沿用 `gtocore:adaptive_net_*` ID。无线塔可在钢机壳位置安装自适配终端，在原生能源单元位置安装无限无线能源塔存储单元。传输接入所选无线塔归属和维度对应的 dev33 电网，并遵循各仓的频率、模板、电压、电流、缓存和速率限制。数据棒为 `gtocore:net_data_stick`，单元为 `gtohjs:infinite_wireless_energy_storage_unit`。使用 `/gtohjs netmap` 和 `/gtohjs dumptemplates` 查询网络和模板。
 
 ### 模式与多方块机制
 
@@ -152,13 +152,13 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 
 ### GTOHJS 配方编辑器
 
-右键 GT 配方机器或原版工作台可打开 dev33 原生编辑器。编辑器把源码片段输出到游戏日志，机器配方还可导出为二进制。
+右键 GT 配方机器或原版工作台可打开 dev33 原生编辑器。点击 **导出 Java** 可把机器或原版工作台配方保存为 `<游戏目录>/gtohjs/recipe` 中的 Java 注册类。原生游戏日志输出和机器配方二进制导出也可使用。
 
 ### 自定义多方块结构导出器
 
 支持蒸汽/电力机器、两点选区，以及控制器、输入、输出、维护、并行、加速替代方块。电力模式允许能源仓上限 `1..64`、输入输出上限 `-1..64` 和维护/并行/加速开关；蒸汽模式强制禁用后三项。
 
-各轴最多 32 格，总体积最多 32,768 格。空气导出为空格和忽略谓词，可在空位放置任意方块。按后侧优先、每层从上到下导出至 `<游戏目录>/gtohjs/structures`。当前版本已移除预览，只扫描并生成 Java 初稿。
+各轴最多 32 格，总体积最多 32,768 格。空气导出为空格和忽略谓词，可在空位放置任意方块。Java 初稿使用 dev33 的 `Piece`、`Symbols` 和 `Structure` API，按后侧优先、每层从上到下导出至 `<游戏目录>/gtohjs/structures`。工具支持扫描和生成 Java 初稿。
 
 ## 原有新增配方类型
 

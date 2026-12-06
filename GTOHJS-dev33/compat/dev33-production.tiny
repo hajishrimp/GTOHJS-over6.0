@@ -1,0 +1,219 @@
+tiny	2	0	production	addon
+c	com/gtolib/ㅤࣦࣶࣥ	com/gtolib/api/recipe/RecipeBuilder
+	m	()Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣨࣻ	ofRaw
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;	ㅤࣦࣵࣥ	get
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;	ㅤࣺ࣬ࣾ	remove
+	m	()Ljava/util/Collection;	ㅤࣦࣵࣥ	values
+	m	(Lnet/minecraft/resources/ResourceLocation;Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;)Lnet/minecraft/resources/ResourceLocation;	ㅤࣦࣵࣥ	getTypeID
+c	com/gtolib/ㅤࣾ࣫ࣨ	com/gtolib/api/recipe/RecipeType
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣵࣥ	recipeBuilder
+	m	(Lnet/minecraft/resources/ResourceLocation;[Ljava/lang/Object;)Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣵࣥ	recipeBuilder
+	m	(Ljava/lang/String;)Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣵࣥ	recipeBuilder
+	m	(Ljava/lang/String;[Ljava/lang/Object;)Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣵࣥ	recipeBuilder
+	m	(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeBuilder;)Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣵࣥ	recipeBuilder
+	m	(IIII)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	setMaxIOSize
+	m	(Lcom/gregtechceu/gtceu/api/recipe/handler/IO;)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	setEUIO
+	m	(Lcom/lowdragmc/lowdraglib/gui/texture/ResourceTexture;Lcom/lowdragmc/lowdraglib/gui/texture/ProgressTexture$FillDirection;)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	setProgressBar
+	m	(I)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	setMaxTooltips
+	m	(Ljava/util/function/BiConsumer;)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣺ࣬ࣾ	addDataInfo
+	m	(Lcom/gregtechceu/gtceu/api/sound/SoundEntry;)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	setSound
+	m	(Ljava/util/function/BiConsumer;)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	setUiBuilder
+	f	Lit/unimi/dsi/fastutil/ints/IntSet;	ㅤࣺ࣬ࣾ	itemsCanBeProduced
+	f	Lit/unimi/dsi/fastutil/ints/IntSet;	ㅤ࣮࣭ࣺ	fluidsCanBeProduced
+c	com/gtocore/ㅤ࣭ࣼࣻ	com/gtocore/common/item/DimensionDataItem
+	m	(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/ItemStack;	ㅤࣰ࣭ࣵ	getDimensionData
+c	com/gtolib/ㅤ࣭ࣹࣽ	com/gtolib/utils/register/RecipeTypeRegisterUtils
+	f	Ljava/lang/String;	ㅤࣦࣵࣥ	MAGIC
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/gtolib/ㅤࣾ࣫ࣨ;	ㅤࣦࣵࣥ	register
+	f	Ljava/util/function/BiConsumer;	ㅤ࣮࣭ࣺ	TEMPERATURE
+	f	Ljava/util/function/BiConsumer;	ㅤࣦࣨࣻ	COIL
+	f	Ljava/util/function/BiConsumer;	ㅤ࣯ࣴ࣪	COIL_UI
+c	com/gtocore/ㅤࣶࣩࣤ	com/gtocore/api/machine/part/GTOPartAbility
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣰࣧࣧ	NEUTRON_ACCELERATOR
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣷࣼࣻ	THREAD_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣹࣨࣷ	OVERCLOCK_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣩࣤࣼ	ACCELERATE_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣨࣽࣽ	DRONE_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣩࣳࣸ	PASSTHROUGH_HATCH_MANA
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣲࣻ࣪	INPUT_MANA
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣲࣸࣽ	OUTPUT_MANA
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣶࣴࣼ	EXTRACT_MANA
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤ࣯ࣴ࣬	COMPUTING_COMPONENT
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣻࣷࣼ	CATALYST_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣱ࣬ࣸ	MANA_AMPLIFIER_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣦࣻࣤ	ITEMS_INPUT_BUS
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤ࣮ࣨࣸ	ITEMS_OUTPUT_BUS
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣱࣹࣤ	STEAM_IMPORT_FLUIDS
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣩࣾࣽ	STEAM_EXPORT_FLUIDS
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣶࣹࣼ	HEAT_CONDUCTION
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣲ࣭࣫	RADIATION_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤ࣭࣮ࣽ	EXTRA_ENERGY_HATCH
+	f	Lcom/gregtechceu/gtceu/api/machine/multiblock/PartAbility;	ㅤࣱࣷ࣬	ME_STORAGE_ACCESS
+c	com/gtocore/ㅤࣲࣧࣽ	com/gtocore/common/machine/mana/multiblock/ElectricManaMultiblockMachine
+c	com/gtocore/ㅤࣱࣨࣸ	com/gtocore/client/renderer/machine/ArrayMachineRenderer
+c	com/gtocore/ㅤࣦࣥ࣬	com/gtocore/common/machine/multiblock/part/RadiationHatchPartMachine
+c	com/gtolib/ㅤࣲࣲ࣫	com/gtolib/api/recipe/GTORecipeModifiers
+	f	Lcom/gregtechceu/gtceu/api/recipe/modifier/RecipeModifier;	ㅤ࣮࣭ࣺ	PARALLEL
+	f	Lcom/gregtechceu/gtceu/api/recipe/modifier/RecipeModifier;	ㅤࣹࣳࣷ	UPGRADE_OVERCLOCK
+c	com/gtolib/ㅤࣶࣼࣾ	com/gtolib/api/registries/MultiblockBuilder
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤ࣫ࣼࣴ	specialParallelizableTooltips
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣩ࣭ࣨ	parallelizableOverclock
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣩࣴࣻ	coilParallelTooltips
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣹࣦ࣪	laserTooltips
+	m	(I[Lnet/minecraft/network/chat/Component;)Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣦࣵࣥ	attribute
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣺ࣬ࣾ	generator
+	m	(I)Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣺ࣬ࣾ	steamOverclock
+	m	(I)Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤ࣮࣭ࣺ	maxTier
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤ࣯ࣴ࣪	largeSteamRuleTooltips
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣲࣶࣥ	multipleRecipesTooltips
+	m	()Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣹ࣪ࣵ	parallelizableTooltips
+	m	(Ljava/util/function/Supplier;)Lcom/gtolib/ㅤࣶࣼࣾ;	ㅤࣦࣵࣥ	block
+c	com/gtolib/ㅤࣹ࣭ࣵ	com/gtolib/utils/MachineUtils
+	m	(Lcom/gregtechceu/gtceu/api/machine/MetaMachine;)J	ㅤࣦࣵࣥ	getHatchParallel
+	m	(IIILnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;	ㅤࣦࣵࣥ	getOffsetPos
+c	com/gtolib/ㅤࣲࣺࣴ	com/gtolib/api/machine/multiblock/CoilMultiblockMachine
+c	com/gtolib/ㅤࣣࣶࣼ	com/gtolib/api/machine/multiblock/NoEnergyCustomParallelMultiblockMachine
+	m	(Ljava/util/function/ToLongFunction;)Ljava/util/function/Function;	ㅤࣦࣵࣥ	createParallel
+c	com/gtolib/ㅤࣱࣩࣼ	com/gtolib/api/machine/multiblock/CustomParallelMultiblockMachine
+	m	(Ljava/util/function/ToLongFunction;)Ljava/util/function/Function;	ㅤࣦࣵࣥ	createParallel
+c	com/gtocore/ㅤࣹࣺࣨ	com/gtocore/client/renderer/machine/IHeaterRenderer
+	m	(Ljava/util/List;Lcom/gregtechceu/gtceu/api/machine/MachineDefinition;Lcom/gregtechceu/gtceu/api/machine/MetaMachine;Lnet/minecraft/core/Direction;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/Direction;Lnet/minecraft/client/resources/model/ModelState;)V	ㅤࣰ࣭ࣵ	renderHeater
+c	com/gtolib/ㅤࣱ࣮ࣹ	com/gtolib/utils/register/ItemRegisterUtils
+	m	()Lcom/gregtechceu/gtceu/api/item/component/IItemComponent;	ㅤࣦࣵࣥ	getRecipeEditor
+c	com/gtolib/ㅤࣰࣽࣾ	com/gtolib/api/machine/multiblock/CrossRecipeMultiblockMachine
+	m	(Lcom/gregtechceu/gtceu/api/blockentity/MetaMachineBlockEntity;)Lcom/gtolib/ㅤࣰࣽࣾ;	ㅤ࣮࣭ࣺ	createHatchParallel
+c	com/gtolib/ㅤ࣬ࣻ࣬	com/gtolib/api/machine/multiblock/CoilCrossRecipeMultiblockMachine
+	m	(Lcom/gregtechceu/gtceu/api/blockentity/MetaMachineBlockEntity;)Lcom/gtolib/ㅤࣰࣽࣾ;	ㅤࣦࣵࣥ	createCoilParallel
+c	com/gtolib/api/ae2/storage/CellDataStorage	com/gtolib/api/ae2/storage/CellDataStorage
+	f	Lcom/gtolib/api/ae2/storage/CellDataStorage;	ㅤࣺ࣬ࣾ	EMPTY
+	f	Lappeng/api/storage/MEStorage$AvailableStacksCache;	ㅤ࣮࣭ࣺ	cache
+	m	(Ljava/util/UUID;)Lcom/gtolib/api/ae2/storage/CellDataStorage;	ㅤࣦࣵࣥ	get
+	m	()Lappeng/api/stacks/AEKeyLongMap;	ㅤࣱࣳࣥ	getStoredMap
+	m	()D	ㅤ࣯ࣴ࣪	getBytes
+	m	(D)V	ㅤࣦࣵࣥ	setBytes
+	m	(Lappeng/api/stacks/AEKeyLongMap;)V	ㅤࣦࣵࣥ	setStoredMap
+	m	()Z	ㅤࣦࣨࣻ	isDirty
+	m	()V	ㅤࣺ࣬ࣾ	markDirty
+c	com/gtolib/ㅤࣱࣹ࣪	com/gtolib/api/machine/part/AmountConfigurationPartMachine
+	m	()J	ㅤ࣯ࣴ࣪	getCurrent
+	m	(J)V	ㅤࣦࣵࣥ	onAmountChange
+c	com/gtolib/ㅤࣺࣵࣷ	com/gtolib/api/machine/part/WorkableAmountConfigurationPartMachine
+c	com/gtolib/ㅤࣩࣻ࣬	com/gtolib/api/machine/heat/HeatHandler
+	f	J	ㅤࣥࣼࣷ	maxHeat
+	m	()V	ㅤࣦࣵࣥ	onLoad
+	m	()V	ㅤࣺ࣬ࣾ	onUnLoad
+	m	(Ljava/lang/Runnable;)Lcom/lowdragmc/lowdraglib/syncdata/ISubscription;	ㅤࣦࣵࣥ	addChangedListener
+	m	(Ljava/util/function/Predicate;)V	ㅤࣦࣵࣥ	setSideIOCondition
+c	com/gtocore/ㅤࣶࣸࣤ	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferProxyPartMachine
+	m	()Lcom/gtocore/ㅤࣺ࣯ࣦ;	ㅤࣰࣧࣧ	getBuffer
+c	com/gtocore/ㅤࣺ࣪࣬	com/gtocore/common/machine/multiblock/part/ae/PatternBufferType
+	m	(Lcom/gtolib/ㅤࣱࣼ࣪;Ljava/lang/String;)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰ࣭ࣵ	builder
+	m	(Lcom/gregtechceu/gtceu/api/machine/MachineDefinition;)Lcom/gtocore/ㅤࣺ࣪࣬;	ㅤࣰ࣭ࣵ	of
+c	com/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫	com/gtocore/common/machine/multiblock/part/ae/PatternBufferType$Builder
+	m	(Ljava/lang/String;Ljava/lang/String;)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰ࣭ࣵ	name
+	m	(Ljava/util/function/IntSupplier;)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰ࣭ࣵ	slots
+	m	(I)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰࣧࣧ	tier
+	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰ࣭ࣵ	texture
+	m	(Lcom/gregtechceu/gtceu/api/tooltip/TipSpec;)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰ࣭ࣵ	tips
+	m	(Ljava/util/function/BiFunction;)Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣰ࣭ࣵ	machine
+	m	()Lcom/gtocore/ㅤࣺ࣪࣬$ㅤ࣫࣪࣫;	ㅤࣷࣼࣻ	noRecipeCacheButtons
+	m	()Lcom/gregtechceu/gtceu/api/machine/MachineDefinition;	ㅤࣹࣨࣷ	register
+c	com/gtocore/ㅤࣲࣶ࣬	com/gtocore/common/data/translation/GTOMachineTooltips
+	f	Lcom/gregtechceu/gtceu/api/tooltip/TipSpec;	ㅤ࣮ࣻࣥ	MeWildcardPatternBufferTooltips
+	f	Lcom/gregtechceu/gtceu/api/tooltip/TipSpec;	ㅤࣵ࣬࣪	AutoConnectMETooltips
+c	com/gtolib/ㅤࣱࣼ࣪	com/gtolib/api/registries/GTORegistration
+	f	Lcom/gtolib/ㅤࣱࣼ࣪;	ㅤࣦࣵࣥ	GTO
+c	com/gtocore/ㅤࣧ࣬ࣾ	com/gtocore/api/gui/configurators/CustomModeFancyConfigurator
+	m	(I)V	ㅤࣰ࣭ࣵ	setMode
+	m	()I	ㅤࣰ࣭ࣵ	getCurrentMode
+	m	(I)Ljava/lang/String;	ㅤࣰࣧࣧ	getLanguageKey
+c	com/gtocore/ㅤࣶࣧࣽ	com/gtocore/api/gui/configurators/MultiMachineModeFancyConfigurator
+	m	(I)V	ㅤࣰ࣭ࣵ	setMode
+	m	()I	ㅤࣰ࣭ࣵ	getCurrentMode
+	m	(I)Ljava/lang/String;	ㅤࣰࣧࣧ	getLanguageKey
+c	com/gtocore/ㅤ࣭ࣺࣾ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEItemList
+	m	()[Lcom/gtocore/ㅤࣷࣵࣥ;	ㅤࣹࣨࣷ	getInventory
+	m	()Z	ㅤࣰࣧࣧ	isAutoPull
+	m	(I)Lappeng/api/stacks/AEItemKey;	ㅤࣰ࣭ࣵ	keyAt
+	m	(ILappeng/api/stacks/AEItemKey;JZ)J	ㅤࣰ࣭ࣵ	insert
+	m	(ILappeng/api/stacks/AEItemKey;JZ)J	ㅤࣰࣧࣧ	extract
+	m	()Z	ㅤࣰ࣭ࣵ	isStocking
+c	com/gtocore/ㅤࣶࣸ࣪	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEFluidList
+	m	()[Lcom/gtocore/ㅤࣤ࣬ࣥ;	ㅤࣹࣨࣷ	getInventory
+	m	()Z	ㅤࣰࣧࣧ	isAutoPull
+	m	(I)Lappeng/api/stacks/AEFluidKey;	ㅤࣰ࣭ࣵ	keyAt
+	m	(ILappeng/api/stacks/AEFluidKey;JZ)J	ㅤࣰ࣭ࣵ	insert
+	m	(ILappeng/api/stacks/AEFluidKey;JZ)J	ㅤࣰࣧࣧ	extract
+	m	()Z	ㅤࣰ࣭ࣵ	isStocking
+c	com/gtocore/ㅤࣷࣵࣥ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEItemSlot
+	m	(Lappeng/api/stacks/GenericStack;)V	ㅤࣰ࣭ࣵ	addStack
+	m	(JZZ)J	ㅤࣰ࣭ࣵ	extract
+c	com/gtocore/ㅤࣤ࣬ࣥ	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAEFluidSlot
+	m	(Lappeng/api/stacks/GenericStack;)V	ㅤࣰ࣭ࣵ	addStack
+	m	(JZZ)J	ㅤࣰ࣭ࣵ	extract
+c	com/gtocore/ㅤ࣮ࣾ࣫	com/gtocore/common/machine/multiblock/part/ae/slots/ExportOnlyAESlot
+	m	()Lappeng/api/stacks/GenericStack;	ㅤࣷࣼࣻ	requestStack
+	m	()Lappeng/api/stacks/GenericStack;	ㅤࣹࣨࣷ	exceedStack
+c	com/gtocore/ㅤࣩ࣯ࣼ	com/gtocore/common/machine/multiblock/part/ae/widget/AEItemConfigWidget
+c	com/gtocore/ㅤࣰࣦࣦ	com/gtocore/common/machine/multiblock/part/ae/widget/AEFluidConfigWidget
+c	com/gtocore/ㅤ࣬ࣤࣥ	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine
+	m	(Lnet/minecraft/world/item/ItemStack;)Z	ㅤࣰ࣭ࣵ	patternFilter
+	m	(Lcom/gtocore/ㅤ࣬ࣤࣥ;Lnet/minecraft/world/item/ItemStack;)Z	ㅤࣰ࣭ࣵ	checkDuplicatedPattern
+	m	()V	ㅤࣷࣼࣻ	onDetailsPostInit
+	m	(I)V	ㅤࣷࣼࣻ	onPatternChange
+	m	(Lnet/minecraft/world/item/ItemStack;I)Lappeng/api/crafting/IPatternDetails;	ㅤࣰ࣭ࣵ	decodePattern
+	m	(Lappeng/api/crafting/IPatternDetails;I)Lappeng/api/crafting/IPatternDetails;	ㅤࣰ࣭ࣵ	convertPattern
+	m	()[Lcom/gtocore/ㅤ࣬ࣤࣥ$ㅤ࣫࣪࣫;	ㅤࣩࣾࣽ	getInternalInventory
+	m	()Lcom/google/common/collect/BiMap;	ㅤ࣪࣫࣫	getDetailsSlotMap
+	m	()Lcom/gregtechceu/gtceu/api/transfer/key/StackInventory;	ㅤ࣯࣮ࣺ	getPatternInventory
+	m	(I)Lcom/gtocore/ㅤ࣫ࣴࣨ;	ㅤ࣯ࣴ࣬	createPatternSlot
+	m	()V	ㅤ࣯ࣴ࣬	clearMachineRecipeCache
+	m	()V	ㅤࣻࣷࣼ	clearPatternRecipeCache
+	m	()Z	ㅤࣩࣳࣸ	hasRecipeCacheButtons
+	m	()[Lcom/gtocore/ㅤ࣬ࣤࣥ$ㅤ࣫࣪࣫;	ㅤࣰࣧࣧ	createInternalSlotArray
+	m	(I)Lcom/gtocore/ㅤ࣬ࣤࣥ$ㅤ࣫࣪࣫;	ㅤࣰࣧࣧ	createInternalSlot
+	f	Lnet/minecraft/network/chat/Component;	ㅤࣱࣨࣻ	CLEAR_MACHINE_RECIPE_CACHE
+	f	Lnet/minecraft/network/chat/Component;	ㅤࣱࣣࣴ	CLEAR_MACHINE_RECIPE_CACHE_TOOLTIP
+	f	Lnet/minecraft/network/chat/Component;	ㅤࣱࣲ࣫	CLEAR_PATTERN_RECIPE_CACHE
+	f	Lnet/minecraft/network/chat/Component;	ㅤࣲࣺࣵ	CLEAR_PATTERN_RECIPE_CACHE_TOOLTIP
+c	com/gtocore/ㅤࣺ࣯ࣦ	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine
+	m	()Ljava/util/ArrayList;	ㅤࣱ࣬ࣸ	getRecipeTypes
+	m	(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;)V	ㅤࣰࣧࣧ	setRecipeType
+	m	()V	ㅤ࣯ࣴ࣬	clearMachineRecipeCache
+	m	()V	ㅤࣻࣷࣼ	clearPatternRecipeCache
+	m	()Z	ㅤࣩࣳࣸ	hasRecipeCacheButtons
+	m	()[Lcom/gtocore/ㅤࣺ࣯ࣦ$ㅤࣩࣷ࣪;	ㅤࣲࣻ࣪	createInternalSlotArray
+	m	(I)Lcom/gtocore/ㅤࣺ࣯ࣦ$ㅤࣩࣷ࣪;	ㅤࣰ࣭ࣵ	createInternalSlot
+	m	()[Lcom/gtocore/ㅤ࣬ࣤࣥ$ㅤ࣫࣪࣫;	ㅤࣰࣧࣧ	createInternalSlotArray
+	m	(I)Lcom/gtocore/ㅤ࣬ࣤࣥ$ㅤ࣫࣪࣫;	ㅤࣰࣧࣧ	createInternalSlot
+	m	(Lnet/minecraft/world/item/ItemStack;)Z	ㅤࣰ࣭ࣵ	patternFilter
+c	com/gtolib/ㅤࣻࣤࣸ	com/gtolib/api/ae2/pattern/IParallelPatternDetails
+	m	(Lappeng/api/crafting/IPatternDetails;Lnet/minecraft/world/level/Level;J)Lcom/gtolib/ㅤࣻࣤࣸ;	ㅤࣦࣵࣥ	of
+c	com/gtocore/ㅤ࣬ࣤࣥ$ㅤ࣫࣪࣫	com/gtocore/common/machine/multiblock/part/ae/MEPatternPartMachine$AbstractInternalSlot
+	m	(Lappeng/api/crafting/IPatternDetails;[Lappeng/api/stacks/KeyCounter;)Z	ㅤࣰ࣭ࣵ	pushPattern
+c	com/gtocore/ㅤࣺ࣯ࣦ$ㅤࣩࣷ࣪	com/gtocore/common/machine/multiblock/part/ae/MEPatternBufferPartMachine$InternalSlot
+	m	(Lappeng/api/crafting/IPatternDetails;[Lappeng/api/stacks/KeyCounter;)Z	ㅤࣰ࣭ࣵ	pushPattern
+	m	(Z)V	ㅤࣰࣧࣧ	setShouldLockRecipe
+	f	I	ㅤࣹࣨࣷ	index
+c	com/gtolib/ㅤࣱ࣮࣪	com/gtolib/api/machine/MultiblockDefinition
+	f	I	ㅤࣦࣵࣥ	maxTier
+c	com/gtocore/ㅤࣨࣾࣳ	com/gtocore/common/machine/multiblock/steam/LargeSteamMultiblockMachine
+c	com/gtolib/ㅤࣰࣣ࣪	com/gtolib/api/lang/GTOAttributes
+	f	I	ㅤ࣭ࣤࣳ	ORDER_RECIPE_TYPES
+c	com/gtocore/ㅤ࣫ࣴࣨ	com/gtocore/common/machine/multiblock/part/ae/widget/slot/MEPatternViewSlotWidget
+c	com/gtolib/ㅤࣩࣺࣻ	com/gtolib/api/machine/multiblock/ElectricMultiblockMachine
+c	com/gtocore/ㅤࣱ࣮ࣴ	com/gtocore/common/machine/multiblock/steam/BaseSteamMultiblockMachine
+c	com/gtocore/ㅤࣱࣦࣸ	com/gtocore/common/machine/multiblock/generator/GeneratorArrayMachine
+c	com/gtolib/ㅤ࣭࣬࣫	com/gtolib/api/machine/mana/trait/NotifiableManaContainer
+c	com/gtolib/ㅤ࣯࣬ࣽ	com/gtolib/api/machine/multiblock/StorageMultiblockMachine
+c	com/gtocore/ㅤࣾࣷ࣫	com/gtocore/api/machine/part/IHeatContainerPart
+c	com/gtolib/ㅤࣣࣥ࣬	com/gtolib/api/ae2/stacks/TagPrefixKey
+	m	(Lcom/gregtechceu/gtceu/api/data/chemical/material/Material;)Lappeng/api/stacks/AEKey;	ㅤࣦࣵࣥ	getFromMaterial
+c	com/gtolib/ㅤࣰࣶࣼ	com/gtolib/api/ae2/MyPatternDetailsHelper
+	m	(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/block/entity/BlockEntity;Lappeng/api/networking/IGrid;)Lappeng/api/crafting/IPatternDetails;	ㅤࣦࣵࣥ	decodePattern
+	m	(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;II)Lappeng/crafting/pattern/AEProcessingPattern;	ㅤࣦࣵࣥ	convertFromGTRecipe
+c	com/gtolib/ㅤࣵࣸࣥ	com/gtolib/api/registries/GTOMachineBuilder
+c	com/gtolib/ㅤࣺ࣭࣮	com/gtolib/api/machine/trait/NotifiableNotConsumableItemHandler
+c	com/gtolib/ㅤࣲ࣮ࣴ	com/gtolib/api/machine/trait/NotifiableNotConsumableFluidHandler
+c	com/gtolib/ㅤࣣࣽࣻ	com/gtolib/api/wireless/energy/EnergyAccount
+c	com/gtolib/ㅤࣣࣩࣼ	com/gtolib/api/wireless/energy/GridNode

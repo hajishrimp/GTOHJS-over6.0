@@ -42,13 +42,23 @@ The existing conversion still adds the Botania reagent and retains the
 recipe namespace and path, 16 EU/t, and 100-tick duration. Validation reads
 the native content lists and checks that both recipe extension arrays are empty.
 
-The `gtohjs:recipe_editor` item attaches the native dev33 editor component.
-It supports opening on a recipe machine or a crafting table. Dev33 writes
-source snippets to the game log and can export machine recipes as binary.
-The old complete Java provider export to `gtohjs/recipe` has no equivalent
-callback in the native component and is pending a separate integration.
+The `gtohjs:recipe_editor` item opens the native editor for a recipe machine
+or a crafting table. An item-scoped GTM window accessory adds **Export Java**
+and saves complete providers to `gtohjs/recipe`. Machine providers wrap the
+native dev33 recipe codec so ingredients, chances, recipe conditions and
+registered extensions can round-trip together. The native codec still
+rejects custom chance functions, recipe modifiers and unregistered recipe
+data. Crafting providers use readable shaped or shapeless helper calls with
+ingredient tags and NBT. The editor still provides native log and machine
+binary exports.
 
 ## Machine and buffer integration
+
+The structure exporter turns existing steam and electric snapshots into
+Java drafts using `Piece`, `Symbols`, and `Structure`. It preserves the
+snapshot's axis orientation, controller marker, ignored positions, merged
+hatch roles, and hatch limits. The default steam draft uses the original
+dev33 low-pressure machine and keeps the vent requirement.
 
 The addon ME buffers override their UI and mode tab using dev33 UIPro
 pages, grids, native slot construction, and cache actions. The final
@@ -58,16 +68,21 @@ that dev33 does not provide in its resources.
 
 Automatic radiation hatches use the native part ability and share the
 original structure limits. The infinite intake variants use dev33 gas
-selection controls. Steam and generator structures use the native builder
-and part-aware symbols. The advanced generator array bypasses its
-additional array-specific wireless charge. Native network losses still apply.
+selection controls. Steam and generator structures use the native builder.
+Both steam arrays and the advanced alchemy cauldron use an explicit list of
+accepted parts at the restricted casing positions. This preserves the 0.5.6
+rules, including the exclusion of the two heat hatches. The ME stocking
+input assembly matches network catalysts without extracting them.
 
 The original dev33 client overrides GTM addon discovery with its own
 singleton. GTOHJS continues to enter the existing registration windows
 through its established calls. The native large-steam and generator array
 classes are final. The existing scoped calls retain the addon choices for
-those machines. Native fusion lacks a verified public structure replacement
-that preserves its existing binding, geometry, and hatch limits.
+those machines. Dev33's native GTM tab registration substitutes the five-row
+scrolling mode page for the universal steam factory. The five native fusion
+definitions accept one optional parallel hatch at the existing outer casing
+positions, with their original controllers and heat logic. See the
+[fusion integration record](native_fusion_parallel.md).
 
 ## JSON resources
 
@@ -83,17 +98,21 @@ Forge discovers these JSON resources by their paths and formats. GTO's
 resource reload layer already handles its own binary cache where available.
 The dev33 port keeps the JSON packaging used by Forge and resource packs.
 
-## Build status
+## Build and verification
 
-The earlier Java 21 IDEA clean checkpoint stopped at `compileKotlin`.
-The cloud Java 21 online clean build passed with the original dev33 pack
-dependencies and the compile reference from GitLab commit `cc87c63`.
-It ran the existing mana conversion, steam budget, optimization, recipe
-discovery, and registration checks. The Forge SRG addon was then remapped
-from the compile reference's readable declarations to the original Core's
-production symbols. Static linkage checked all 360 addon classes, 88 Core
-types, 394 Core member references, and 73 abstract implementations with
-zero unresolved links.
+With the original pack mods and the compile reference from GitLab commit
+`cc87c63`, run Java 21 `./gradlew -Pdev33ReferenceDir=libs/dev33-reference clean build remapDev33Production`.
+The explicit remap task applies [the production map](../compat/dev33-production.tiny)
+to the Forge SRG addon and writes it under `build/production-libs`.
+The clean build runs the mana conversion, steam budget, optimization,
+recipe discovery and registration checks. The static audit resolved all 397
+Core member references and 73 abstract implementations across 362 addon
+classes. All 28 CoreMod transforms and 57 injected calls passed against the
+original dev33 JARs. Steam and electric drafts were generated from fixture
+snapshots and compiled with the dev33 dependencies. Machine, shaped crafting
+and shapeless crafting provider samples compiled and were discovered by the
+production recipe source scanner.
+Client world entry remains unverified for this checkpoint.
 
 ## Wireless restart, 2026-11-30
 
@@ -119,14 +138,11 @@ The unit keeps its saved energy payload on placement, block save, and drops.
 The tower's station panel and Jade display read native capacity and charge
 and preserve the animated wording.
 
-The advanced generator array resolves both port kinds in the native constructor.
-Its Kotlin hook selects the zero-extra-loss hatch kind for the advanced array
-and preserves the configured kind for the normal array. The configured
-transmission losses of the native grid still apply.
+## Remaining 0.5.6 behavior
 
-All 25 CoreMod transforms and 54 injected addon call sites passed ASM and
-signature verification with the original dev33 pack classes.
-The adaptive parts and infinite storage Kotlin sources passed focused JVM 21
-compilation against the dev33 mod dependencies and Forge 47.4.29, with
-stand-ins for adjacent addon registry entries. In-world energy transfer,
-saved-world compatibility, and client execution remain pending.
+The advanced generator array retains its fixed twofold output. Its Kotlin
+constructor hook selects the zero-extra-loss hatch port kind for the advanced
+array and preserves the configured kind for the normal array. The original
+dev33 `EnergyPort` and its sealed node and relay settlement apply the grid's
+base transmission losses in both cases. The 0.5.6 loss override is gone, and
+no verified per-machine equivalent exists in the pinned dev33 APIs.

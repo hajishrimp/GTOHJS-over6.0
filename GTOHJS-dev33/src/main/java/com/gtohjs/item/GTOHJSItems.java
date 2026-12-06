@@ -16,6 +16,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -136,6 +137,7 @@ public final class GTOHJSItems {
         ITEMS.register(modBus);
         CORE_ITEMS.register(modBus);
         modBus.addListener(GTOHJSItems::addCreativeTabContents);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(RecipeEditorJavaExport::install));
         if (GTCEu.Mods.isCuriosLoaded()) {
             CuriosIntegration.register();
         }

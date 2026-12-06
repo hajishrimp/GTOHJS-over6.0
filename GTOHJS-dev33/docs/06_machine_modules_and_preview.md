@@ -32,7 +32,7 @@ The two arguments to `.multiblockPreviewRenderer(true, true)` enable the world p
 
 ## Current universal steam factory mode UI
 
-The universal steam factory uses the native `LargeSteamMultiblockMachine`, and its texture overlay has been restored to `gtceu:block/multiblock/steam_oven`; it does not place a new class in `com.gtocore`. Fix47's `UniversalSteamFactoryModeSupport` lives in `com.gtohjs.machine`. The coremod returns the Fancy UI adapter from `SteamParallelMultiblockMachine.createUI` only when the machine ID matches. The mode page retains GTCEu's `MachineModeFancyConfigurator` synchronization protocol and uses a five-row scrolling viewport, a vertical scrollbar, and one-row mouse-wheel movement. Mode switching invokes `setActiveRecipeType` on the server side. Other steam machines continue to use the native legacy UI, so their behavior is unaffected and no Java 21 split package is introduced.
+The universal steam factory uses the native `LargeSteamMultiblockMachine` and the `gtceu:block/multiblock/steam_oven` texture overlay. On dev33 the CoreMod hooks GTM's `IFancyUIMachine.attachSideTabs` where it attaches the recipe mode tab. `UniversalSteamFactoryModeSupport` substitutes the scrolling mode tab only for `gtocore:universal_steam_factory`. The mode page retains the native mode synchronization and uses a five-row viewport, a vertical scrollbar, and one-row mouse-wheel movement. Mode switching invokes `setActiveRecipeType` on the server side.
 
 ## Verification logs
 

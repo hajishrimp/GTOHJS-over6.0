@@ -443,7 +443,7 @@ class MEStockingInputAssemblyPartMachine(holder: MetaMachineBlockEntity) : MEInp
         override fun reserveInput(
             plan: PlanScratch, member: Int, type: AEKeyType<*>, entry: Int,
             ingredient: KeyIngredient, need: Long, consume: Boolean
-        ): Long = if (consume && refresh()) super.reserveInput(plan, member, type, entry, ingredient, need, true) else 0L
+        ): Long = if (refresh()) super.reserveInput(plan, member, type, entry, ingredient, need, consume) else 0L
 
         override fun commitInput(plan: PlanScratch, member: Int, type: AEKeyType<*>): Boolean {
             val success = extraction.commit(plan, member, false, getInventory())
@@ -491,7 +491,7 @@ class MEStockingInputAssemblyPartMachine(holder: MetaMachineBlockEntity) : MEInp
         override fun reserveInput(
             plan: PlanScratch, member: Int, type: AEKeyType<*>, entry: Int,
             ingredient: KeyIngredient, need: Long, consume: Boolean
-        ): Long = if (consume && refresh()) super.reserveInput(plan, member, type, entry, ingredient, need, true) else 0L
+        ): Long = if (refresh()) super.reserveInput(plan, member, type, entry, ingredient, need, consume) else 0L
 
         override fun commitInput(plan: PlanScratch, member: Int, type: AEKeyType<*>): Boolean {
             val success = extraction.commit(plan, member, true, getInventory())

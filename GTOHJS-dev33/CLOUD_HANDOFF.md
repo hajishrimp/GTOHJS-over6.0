@@ -14,10 +14,11 @@ snapshot is in [GTOCore-dev33](../GTOCore-dev33).
   and AE2 15.2611.17. Original Core build `ci-44079057929.1-1bd24fd111`
   has SHA-256 `cc61d446361de1f205b51f6aef66185750770b826e875db96db1ceeba7960c68`.
 - To reproduce the latest compiler checkpoint, pass
-  `-Pdev33ReferenceDir=libs/dev33-reference` to `./gradlew clean build`.
+  `-Pdev33ReferenceDir=libs/dev33-reference` to `./gradlew clean build remapDev33Production`.
   The bundled [compile reference](libs/dev33-reference/gtocore-dev33-compile-reference-26.11.10.jar)
   has SHA-256 `ad1ea7d711eb5403cf2c7b1fcbfe2c96dd20bb7ce78df3a05a378a386585eb89`.
-  The additive Tiny source maps are in [compat](compat).
+  The source and production maps are in [compat](compat). The remap task
+  writes the mapped addon to `build/production-libs`.
   Provision the original pack inputs separately. The build uses the reference
   and the original Core on the compile classpath. It extracts the original
   wireless host declaration so the Kotlin adapter implements the exact
@@ -32,26 +33,23 @@ The compile reference from GitLab commit `cc87c63` also matches its recorded
 hash. With these inputs, the Java 21 online clean build passed Kotlin and
 Java compilation and the existing test and contract checks.
 
-The adaptive hatches and terminal now use the dev33 energy port and UI APIs.
+The adaptive hatches and terminal use the dev33 energy port and UI APIs.
 The infinite unit integrates with native provider registration and charge
-release. The Forge SRG addon passed static linkage against the original Core
-after a separate remap to Core's production names. All 25 CoreMod transforms
-and 54 injected addon call sites passed verification.
+release. Native fusion parallel hatches, the five-row steam factory mode
+page, network catalyst matching and both Java export tools have dev33
+integrations. The production addon passes static linkage against the original
+Core, and all 28 CoreMod transforms and 57 injected addon call sites pass
+bytecode verification.
 See [the adaptation record](docs/DEV33_ADAPTATION.md) for the verification scope.
 
 ## Resume points
 
 - Use a matching Core production remap for client testing. Repeat the
   production-linkage and transform checks after changing the addon or Core.
-- The infinite storage unit retains its registry ID and the display name
-  无限无线能源塔存储单元. In-world verification of forming, removing, and
-  replacing the unit remains pending.
-- ME geometry and mode selection run through the addon Kotlin subclasses.
-  The five old wireless tower and binding-tool targets have been replaced
-  with dev33 provider, limit, removal, release, and status targets.
-  Native fusion structure replacement and the old recipe editor's
-  complete Java provider export remain pending.
-- In-game validation and release packaging remain pending.
+- The advanced generator array has zero array-specific wireless loss. The
+  sealed native grid still applies its base transmission losses. See the
+  [remaining behavior](docs/DEV33_ADAPTATION.md#remaining-056-behavior).
+- Client world entry and release packaging remain pending.
 
 ## JSON packaging measurement
 

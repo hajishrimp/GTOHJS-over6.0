@@ -1,3 +1,5 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -19,6 +21,10 @@ def dev33Mods = file(providers.gradleProperty('dev33ModsDir')
         .getOrElse('libs/dev33'))
 def dev33ReferenceDir = providers.gradleProperty('dev33ReferenceDir')
 def dev33CoreJar = new File(dev33Mods, 'gtocore-forge-1.20.1-26.11.10.jar')
+def dev33ProductionRemapper = configurations.create('dev33ProductionRemapper') {
+    canBeConsumed = false
+    canBeResolved = true
+}
 def dev33RecipeSearch = files({
     zipTree(new File(dev33Mods, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')).matching {
         include 'META-INF/jarjar/RecipeSearch-26.8.4.jar'
@@ -87,9 +93,14 @@ repositories {
     maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url = 'https://maven.parchmentmc.org' }
     maven { url = 'https://maven.theillusivec4.top/' }
+    maven {
+        url = 'https://maven.fabricmc.net/'
+        content { includeModule 'net.fabricmc', 'tiny-remapper' }
+    }
 }
 
 dependencies {
+    add(dev33ProductionRemapper.name, 'net.fabricmc:tiny-remapper:0.11.1:fat') { transitive = false }
     modCompileOnly 'gtohjs.dev33:appliedenergistics2-forge-1.20.1:15.2611.17'
     compileOnly dev33RecipeSearch
     compileOnly dev33FastCollection
@@ -239,6 +250,50 @@ tasks.named('jar', Jar).configure {
             'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
             'MixinConfigs': 'gtohjs.mixins.json',
         ])
+    }
+}
+
+def dev33SrgJar = tasks.named('reobfJar', Jar).flatMap { it.archiveFile }
+def dev33ProductionJar = layout.buildDirectory.file("production-libs/${mod_id}-${mod_version}.jar")
+def dev33ProductionMappings = layout.projectDirectory.file('compat/dev33-production.tiny')
+def dev33CompileReference = dev33ReferenceDir.map { directory ->
+    file("${directory}/gtocore-dev33-compile-reference-26.11.10.jar")
+}
+def dev33RemapDependencies = fileTree(dev33Mods) {
+    include '*.jar'
+    exclude dev33CoreJar.name, "${mod_id}-*.jar"
+}
+
+tasks.register('remapDev33Production', JavaExec) {
+    group = 'build'
+    description = 'Remaps the Forge SRG addon from the readable Core API to stock dev33 Core symbols.'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    classpath = dev33ProductionRemapper
+    mainClass = 'net.fabricmc.tinyremapper.Main'
+    inputs.file(dev33SrgJar)
+    inputs.file(dev33ProductionMappings)
+    inputs.files(dev33CompileReference, dev33RemapDependencies)
+    outputs.file(dev33ProductionJar)
+
+    File remappedJar = new File(temporaryDir, 'remapped-addon.jar')
+    doFirst {
+        if (!dev33CompileReference.isPresent() || !dev33CompileReference.get().isFile()) {
+            throw new GradleException('Set -Pdev33ReferenceDir to the directory containing the dev33 compile reference.')
+        }
+        Files.deleteIfExists(remappedJar.toPath())
+        setArgs([
+            dev33SrgJar.get().asFile.absolutePath,
+            remappedJar.absolutePath,
+            dev33ProductionMappings.asFile.absolutePath,
+            'addon',
+            'production',
+            dev33CompileReference.get().absolutePath,
+        ] + dev33RemapDependencies.files.sort { it.name }*.absolutePath)
+    }
+    doLast {
+        def output = dev33ProductionJar.get().asFile.toPath()
+        Files.createDirectories(output.parent)
+        Files.move(remappedJar.toPath(), output, StandardCopyOption.REPLACE_EXISTING)
     }
 }
 

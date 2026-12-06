@@ -285,8 +285,53 @@ function extendTowerFrameChecks(method, expectedChecks) {
     return method;
 }
 
+function extendNativeFusionStructure(owner, factory, casingOwner) {
+    var predicate = 'Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;';
+    var block = 'Lnet/minecraft/world/level/block/Block;';
+    return {
+        'target': {
+            'type': 'METHOD',
+            'class': owner,
+            'methodName': factory,
+            'methodDesc': '(Ljava/lang/Integer;Lcom/gregtechceu/gtceu/api/machine/MultiblockMachineDefinition;)' +
+                'Lcom/gregtechceu/gtceu/api/machine/multiblockpro/Structure;'
+        },
+        'transformer': function(method) {
+            var nodes = method.instructions.toArray();
+            var casingPredicate = null;
+            for (var i = 0; i < nodes.length; i++) {
+                var node = nodes[i];
+                if (node.getOpcode() !== Opcodes.INVOKESTATIC || node.owner !== casingOwner ||
+                    node.name !== 'getCasingState' || node.desc !== '(I)' + block) continue;
+                var store = node.getNext();
+                var blocks = store.getNext();
+                if (casingPredicate !== null || store.getOpcode() !== Opcodes.AASTORE ||
+                    blocks.getOpcode() !== Opcodes.INVOKESTATIC ||
+                    blocks.owner !== 'com/gregtechceu/gtceu/api/pattern/Predicates' ||
+                    blocks.name !== 'blocks' || blocks.desc !== '([' + block + ')' + predicate) {
+                    throw new Error('GTOHJS found an unexpected native fusion casing predicate in ' + owner);
+                }
+                casingPredicate = blocks;
+            }
+            if (casingPredicate === null) throw new Error('GTOHJS could not locate the native fusion casing in ' + owner);
+
+            // G, E, C, O and I all reuse this casing predicate and its single shared hatch limit.
+            method.instructions.insert(casingPredicate, ASMAPI.buildMethodCall(
+                'com/gtohjs/machine/FusionParallelSupport', 'withParallelHatch',
+                '(' + predicate + ')' + predicate, ASMAPI.MethodType.STATIC));
+            return method;
+        }
+    };
+}
+
 function initializeCoreMod() {
     return {
+        'gtohjs_native_gtm_fusion_parallel': extendNativeFusionStructure(
+            'com.gregtechceu.gtceu.common.data.machines.GTMultiMachines', 'lambda$static$32',
+            'com/gregtechceu/gtceu/common/machine/multiblock/electric/FusionReactorMachine'),
+        'gtohjs_native_core_fusion_parallel': extendNativeFusionStructure(
+            'com.gtocore.common.data.machines.MultiBlockD', 'lambda$static$35',
+            'com/gtocore/common/block/FusionCasings'),
         'gtohjs_auto_radiation_value': {
             'target': {
                 'type': 'METHOD',
@@ -610,6 +655,49 @@ function initializeCoreMod() {
             },
             'transformer': function(method) {
                 return extendTowerFrameChecks(method, 2);
+            }
+        },
+        'gtohjs_universal_steam_factory_mode_tab': {
+            'target': {
+                'type': 'METHOD',
+                'class': 'com.gregtechceu.gtceu.api.machine.feature.IFancyUIMachine',
+                'methodName': 'attachSideTabs',
+                'methodDesc': '(Lcom/gregtechceu/gtceu/api/gui/fancy/TabsWidget;)V'
+            },
+            'transformer': function(method) {
+                var provider = 'Lcom/gregtechceu/gtceu/api/gui/fancy/IFancyUIProvider;';
+                var recipeLogic = 'Lcom/gregtechceu/gtceu/api/machine/feature/IRecipeLogicMachine;';
+                var nodes = method.instructions.toArray();
+                var injected = 0;
+                for (var i = 0; i < nodes.length; i++) {
+                    var call = nodes[i];
+                    if (call.getOpcode() !== Opcodes.INVOKEVIRTUAL ||
+                        call.owner !== 'com/gregtechceu/gtceu/api/gui/fancy/TabsWidget' ||
+                        call.name !== 'attachSubTab' || call.desc !== '(' + provider + ')V') {
+                        continue;
+                    }
+                    var constructor = call.getPrevious();
+                    while (constructor !== null && constructor.getOpcode() < 0) {
+                        constructor = constructor.getPrevious();
+                    }
+                    if (constructor === null || constructor.getOpcode() !== Opcodes.INVOKESPECIAL ||
+                        constructor.owner !== 'com/gregtechceu/gtceu/api/machine/fancyconfigurator/MachineModeFancyConfigurator' ||
+                        constructor.name !== '<init>' || constructor.desc !== '(' + recipeLogic + ')V') {
+                        continue;
+                    }
+                    var hook = new InsnList();
+                    hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                    hook.add(ASMAPI.buildMethodCall(
+                        'com/gtohjs/machine/UniversalSteamFactoryModeSupport', 'adaptModeTab',
+                        '(' + provider + 'Lcom/gregtechceu/gtceu/api/machine/feature/IFancyUIMachine;)' + provider,
+                        ASMAPI.MethodType.STATIC));
+                    method.instructions.insertBefore(call, hook);
+                    injected++;
+                }
+                if (injected !== 1) {
+                    throw new Error('GTOHJS expected one dev33 GTM mode tab, found ' + injected);
+                }
+                return method;
             }
         },
         'gtohjs_universal_steam_factory_display_modes': {

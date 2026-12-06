@@ -84,7 +84,7 @@ object AdvancedAlchemyCauldronRegistration {
                         .structure { machine ->
                             val symbols = Symbols.create()
                                 .where('A', Predicates.blocks(GTBlocks.FIREBOX_STEEL.get()))
-                                .wherePart('B', Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                                .where('B', Predicates.blocks(GTBlocks.CASING_STEEL_SOLID.get())
                                         .or(Predicates.abilities(PartAbility.PARALLEL_HATCH)
                                                 .setMaxGlobalLimited(1).setPreviewCount(1))
                                         .or(abilitiesWithoutHeatHatches(PartAbility.IMPORT_FLUIDS)

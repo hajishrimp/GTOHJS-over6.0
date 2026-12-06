@@ -3,6 +3,8 @@ package com.gtohjs.machine
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IWorkableMultiController
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility
+import com.gregtechceu.gtceu.api.pattern.Predicates
+import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate
 import com.gregtechceu.gtceu.api.recipe.GTRecipe
 import com.gregtechceu.gtceu.api.recipe.handler.IRecipeHandlerHolder
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit
@@ -30,6 +32,15 @@ object FusionParallelSupport {
     private val MAX_PARALLEL: BigInteger = BigInteger.valueOf(ParallelLogic.MAX_PARALLEL)
     @Volatile
     private var installedTargets: Set<ResourceLocation> = emptySet()
+
+    @JvmStatic
+    fun withParallelHatch(casing: TraceabilityPredicate): TraceabilityPredicate {
+        val ability = PartAbility.PARALLEL_HATCH
+        // Dev33's abilities() returns an unrestricted predicate for an empty ability.
+        if (ability.getAllBlocks().isEmpty()) return casing
+        val hatch = Predicates.abilities(ability).setMaxGlobalLimited(1).setPreviewCount(1)
+        return casing.or(hatch)
+    }
 
     @JvmStatic
     fun supports(id: ResourceLocation?): Boolean {
