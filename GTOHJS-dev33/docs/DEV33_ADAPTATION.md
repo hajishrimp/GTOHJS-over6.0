@@ -151,6 +151,14 @@ array and preserves the configured kind for the normal array. Dev33's
 energy. The 0.5.6 per-machine loss override has no verified equivalent in
 the pinned dev33 APIs.
 
+The English and Chinese array tooltips describe the bank requirement. The
+FTB Quests templates in `chapters/` retain all 43 files from GTOHJS 0.5.6.
+The advanced array and infinite storage entries in `gto_hjs.snbt` explain the
+dev33 setup while preserving quest IDs, dependencies, coordinates, and
+rewards. FTB Library 2001.2.13 parsed all 43 files. Comparing the 76 HJS entries
+with 0.5.6 found exactly those two description changes. These SNBT templates
+are separate from Core's native quest book.
+
 For zero-loss wireless output, enable the advanced array's wireless mode and
 form a wireless energy substation in the same dimension under the same team.
 Fit an Infinite Wireless Energy Tower Storage Unit

@@ -2,7 +2,7 @@
 
 - [GTOHJS dev33 adaptation](DEV33_ADAPTATION.md) records the Kotlin source
   layout, native API changes, the production build, verification, and
-  remaining generator-array behavior.
+  generator-array tooltip and quest guidance.
 - [Native fusion parallel support](native_fusion_parallel.md) describes the
   five fusion definitions and their shared parallel-hatch limit.
 

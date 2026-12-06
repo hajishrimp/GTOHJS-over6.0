@@ -77,6 +77,8 @@ object AdvancedGeneratorArrayRegistration {
                         tips(Component.translatable(
                                 "gtohjs.machine.advanced_generator_array.wireless_loss"))
                         tips(Component.translatable(
+                                "gtohjs.machine.advanced_generator_array.lossless_bank"))
+                        tips(Component.translatable(
                                 "gtohjs.machine.advanced_generator_array.limit",
                                 AdvancedGeneratorArraySupport.INTERNAL_GENERATOR_LIMIT))
                         attribute(GTOAttributes.ORDER_RECIPE_TYPES, Tips.stat(StatKind.RECIPE_TYPE,

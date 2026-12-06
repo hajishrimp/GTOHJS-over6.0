@@ -7,7 +7,7 @@
 
 GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.5.6-beta 的扩展，通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
 
-当前源码版本为 `6.0-refactor-for-gtocore-0.5.6-beta`。相较 `5.8-pre1`，本版新增 10 条硅岩产线快捷配方，修复简单空间站崩服和 ME 超级通配符样板总成自动选配方的问题，并移除小麦提取干细胞的配方。[本版更新日志](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+当前附属模组版本为 `dev1-for-gtocore-0.6.0-dev33`。移植基线 `6.0-refactor-for-gtocore-0.5.6-beta` 新增了 10 条硅岩产线快捷配方，修复简单空间站崩服和 ME 超级通配符样板总成自动选配方的问题，并移除小麦提取干细胞的配方。[0.5.6 基线更新日志](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[5.7-spe2 版本对比（英文）](docs/63_5_7_spe2_version_comparison.md)。
 
