@@ -17,22 +17,17 @@ public final class LargePetalApothecaryClientSync {
     private LargePetalApothecaryClientSync() {
     }
 
-    // GTOCore 0.5.6-beta fills EMI_RECIPES in Data.clientInit, before recipe sync.
+    // GTOCore fills EMI_RECIPES in Data.clientInit, before recipe sync.
     // Replace our entries before EMI handles this event and reads the prebuilt cache.
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRecipesUpdated(RecipesUpdatedEvent event) {
-        var type = LargePetalApothecaryRecipeTypeRegistration.definition();
-        if (type == null) {
-            ModLog.warn("Large petal apothecary client recipe synchronization skipped; recipe type is unavailable");
-            return;
-        }
         try {
-            var recipes = type.synchronizeClientRecipes(event.getRecipeManager());
+            var recipes = LargePetalApothecaryRecipeTypeRegistration.synchronizeClientRecipes(event.getRecipeManager());
             int injected = GtoClientRecipeCache.replacePetalRecipes(recipes);
             ModLog.info("Synchronized large petal apothecary client recipes; " +
                     "categoryRecipes={}, cachedDisplays={}", recipes.size(), injected);
         } catch (Exception | LinkageError error) {
-            ModLog.error("Large petal apothecary client recipe synchronization failed for the GTOCore 0.5.6-beta cache", error);
+            ModLog.error("Large petal apothecary client recipe synchronization failed for the GTOCore cache", error);
         }
     }
 

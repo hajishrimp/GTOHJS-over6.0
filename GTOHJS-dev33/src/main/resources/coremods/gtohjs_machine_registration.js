@@ -796,6 +796,35 @@ function initializeCoreMod() {
                 return method;
             }
         },
+        'gtohjs_large_petal_proxy_conversion': {
+            'target': {
+                'type': 'METHOD',
+                'class': 'com.gregtechceu.gtceu.api.recipe.GTRecipeType',
+                'methodName': 'toGTrecipe',
+                'methodDesc': '(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/item/crafting/Recipe;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;'
+            },
+            'transformer': function(method) {
+                var useOriginal = new LabelNode();
+                var hook = new InsnList();
+                hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                hook.add(new VarInsnNode(Opcodes.ALOAD, 1));
+                hook.add(new VarInsnNode(Opcodes.ALOAD, 2));
+                hook.add(ASMAPI.buildMethodCall(
+                    'com/gtohjs/bootstrap/LargePetalApothecaryRecipeTypeRegistration',
+                    'convertProxy',
+                    '(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/item/crafting/Recipe;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;',
+                    ASMAPI.MethodType.STATIC
+                ));
+                hook.add(new InsnNode(Opcodes.DUP));
+                hook.add(new JumpInsnNode(Opcodes.IFNULL, useOriginal));
+                hook.add(new InsnNode(Opcodes.ARETURN));
+                hook.add(useOriginal);
+                hook.add(new InsnNode(Opcodes.POP));
+                method.instructions.insert(hook);
+                method.maxStack = Math.max(method.maxStack, 3);
+                return method;
+            }
+        },
         'gtohjs_after_gto_recipe_types_clinit': {
             'target': {
                 'type': 'METHOD',

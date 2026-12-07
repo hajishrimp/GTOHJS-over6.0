@@ -19,7 +19,7 @@ for the build, deployment and pending runtime verification.
 
 GTO HJS is a compatibility extension for the Minecraft 1.20.1 Forge build of GregTech Odyssey 0.5.6-beta. It expands GTO with more machines and recipes. The project adds items, blocks, machines, multiblock parts, recipe types and recipes through GTOCore's native registration windows without modifying GTOCore or EMI files.
 
-The current addon version is `6.0-dev2-for-gtocore-0.6.0-dev33`. Its source baseline is `6.0-refactor-for-gtocore-0.5.6-beta`, which added ten naquadah processing shortcuts, fixed a Simple Space Station server crash and automatic recipe selection in the ME Super Wildcard Pattern Buffer, and removed the wheat-to-stem-cells extractor recipe. [0.5.6 baseline changes](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+The current addon version is `6.0-dev3-for-gtocore-0.6.0-dev33`. Its source baseline is `6.0-refactor-for-gtocore-0.5.6-beta`, which added ten naquadah processing shortcuts, fixed a Simple Space Station server crash and automatic recipe selection in the ME Super Wildcard Pattern Buffer, and removed the wheat-to-stem-cells extractor recipe. [0.5.6 baseline changes](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
 
 Every native/HJS ME Pattern Buffer variant, including proxies and catalyst buffers, can replace Pikyonium Machine Casings at the Circuit Assembly Line's b positions or solid-steel casings on the Assembly Line and Advanced Assembly Line. See [the assembly-line replacement record](docs/70_assembly_line_pattern_buffer_casings.md) for the exact variants and verification boundary. Previous flash fixes remain documented in [the flash interaction record](docs/68_network_flash_interactions_and_equipped_binding.md). Existing ported machines, recipes and registry IDs remain as documented in [the port and architecture record](docs/45_dev19_to_056_port_and_architecture.md) and [the spe2 comparison](docs/63_5_7_spe2_version_comparison.md). The repaired Core-aligned build is recorded in [the build migration record](docs/65_core_aligned_gradle_build.md). Feature-level client checks remain separate from build acceptance. The GTO-compatible ME Placement Tool is a separate Mod and is not a GTOHJS dependency.
 
@@ -49,7 +49,7 @@ $env:GTOHJS_DEV33_MODS = '<dev33 mods directory>'
 ./gradlew -Pdev33ReferenceDir=libs/dev33-reference clean build remapDev33Production
 ```
 
-The production JAR is written to `build/production-libs/gtohjs-6.0-dev2-for-gtocore-0.6.0-dev33.jar`.
+The production JAR is written to `build/production-libs/gtohjs-6.0-dev3-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 

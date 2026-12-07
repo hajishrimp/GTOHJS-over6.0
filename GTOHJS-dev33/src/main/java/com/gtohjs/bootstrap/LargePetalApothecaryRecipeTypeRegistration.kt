@@ -2,18 +2,23 @@ package com.gtohjs.bootstrap
 
 import com.gregtechceu.gtceu.GTCEu
 import com.gregtechceu.gtceu.api.gui.GuiTextures
+import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType
 import com.gregtechceu.gtceu.api.recipe.handler.IO
 import com.gregtechceu.gtceu.api.recipe.info.EURecipeInfo
 import com.gregtechceu.gtceu.api.recipe.info.FluidRecipeInfo
 import com.gregtechceu.gtceu.api.recipe.info.ItemRecipeInfo
 import com.gregtechceu.gtceu.api.registry.GTRegistries
 import com.gregtechceu.gtceu.common.data.GTSoundEntries
-import com.gtohjs.api.LargePetalApothecaryRecipeType
+import com.gtohjs.api.LargePetalApothecaryRecipes
 import com.gtohjs.util.ModLog
+import com.gtolib.api.recipe.RecipeType as GtoRecipeType
 import com.gtolib.utils.register.RecipeTypeRegisterUtils
 import net.minecraft.resources.ResourceLocation
 import net.minecraftforge.registries.ForgeRegistries
 import net.minecraft.server.MinecraftServer
+import net.minecraft.world.item.crafting.Recipe
+import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.item.crafting.RecipeType
 
 import java.lang.reflect.Modifier
@@ -44,7 +49,7 @@ object LargePetalApothecaryRecipeTypeRegistration {
     private var state = State.NOT_STARTED
 
     @Volatile
-    private var definition: LargePetalApothecaryRecipeType? = null
+    private var recipes: LargePetalApothecaryRecipes? = null
 
     /** Called from GTO's recipe-type registration window before the registry freezes. */
     @JvmStatic
@@ -58,34 +63,32 @@ object LargePetalApothecaryRecipeTypeRegistration {
         try {
             val proxy = resolvePetalProxy()
             val existing = GTRegistries.RECIPE_TYPES.get(ID)
-            if (existing != null) {
-                val recipeType = existing as? LargePetalApothecaryRecipeType
+            val type = if (existing != null) {
+                existing as? GtoRecipeType
                     ?: throw IllegalStateException(
                                 "Existing recipe type has the wrong class: " + ID + " -> " +
                                         existing.javaClass.name)
-                definition = recipeType
             } else {
-                val created =
-                        LargePetalApothecaryRecipeType(
-                                ID, RecipeTypeRegisterUtils.MAGIC, proxy)
+                val created = RecipeTypeRegisterUtils.register(PATH, "大型花药台", RecipeTypeRegisterUtils.MAGIC)
+                created.getProxyRecipes().add(proxy)
                 created.setEUIO(IO.IN)
                         .setMaxIOSize(ITEM_INPUTS, ITEM_OUTPUTS,
                                 FLUID_INPUTS, FLUID_OUTPUTS)
                         .setProgressBar(GuiTextures.PROGRESS_BAR_BATH, LEFT_TO_RIGHT)
                         .setSound(GTSoundEntries.ARC)
 
-                GTRegistries.RECIPE_TYPES.register(ID, created)
-                definition = created
+                created
             }
 
-            validate(definition, proxy)
+            validate(type, proxy)
+            recipes = LargePetalApothecaryRecipes(type, proxy)
             state = State.REGISTERED
             ModLog.info("Registered recipe type {}; proxy={}; itemIO={}/{}; fluidIO={}/{}",
                     ID, BOTANIA_PROXY_ID, ITEM_INPUTS, ITEM_OUTPUTS,
                     FLUID_INPUTS, FLUID_OUTPUTS)
         } catch (error: Exception) {
             state = State.FAILED
-            definition = null
+            recipes = null
             ModLog.error("Large petal apothecary recipe type registration failed", error)
             if (error is RuntimeException) {
                 throw error
@@ -98,46 +101,53 @@ object LargePetalApothecaryRecipeTypeRegistration {
     @JvmStatic
     @Synchronized
     fun validateLoaded() {
-        val definition = definition
-        if (state != State.REGISTERED || definition == null) {
+        val current = recipes
+        if (state != State.REGISTERED || current == null) {
             throw IllegalStateException(
                     "Large petal apothecary recipe type was not registered; state=" + state)
         }
-        validate(definition, resolvePetalProxy())
+        validate(current.type, resolvePetalProxy())
     }
 
     @JvmStatic
     @Synchronized
     fun validateProxyRecipes(server: MinecraftServer): Int {
         validateLoaded()
-        return definition().validateProxyRecipes(server)
+        return registeredRecipes().validateProxyRecipes(server)
     }
 
     @JvmStatic
-    fun definition(): LargePetalApothecaryRecipeType {
-        val current = definition
-        if (current == null) {
-            throw IllegalStateException(
-                    "Large petal apothecary recipe type is not registered; state=" + state)
-        }
-        return current
+    fun synchronizeClientRecipes(manager: RecipeManager): List<GTRecipeDefinition> =
+        registeredRecipes().synchronizeClientRecipes(manager)
+
+    /** The GTM proxy converter calls this before its default conversion. */
+    @JvmStatic
+    fun convertProxy(type: GTRecipeType, id: ResourceLocation, source: Recipe<*>): GTRecipeDefinition? {
+        val current = recipes ?: return null
+        if (type !== current.type || source.type !== current.proxyType) return null
+        return current.convert(id, source)
     }
+
+    @JvmStatic
+    fun definition(): GtoRecipeType = registeredRecipes().type
+
+    private fun registeredRecipes(): LargePetalApothecaryRecipes =
+        checkNotNull(recipes) { "Large petal apothecary recipe type is not registered; state=$state" }
 
     @JvmStatic
     fun state(): State = state
 
     private fun validate(
-        candidate: LargePetalApothecaryRecipeType?,
+        candidate: GtoRecipeType,
         proxy: RecipeType<*>
     ) {
-        if (candidate == null || !ID.equals(candidate.registryName)) {
+        if (!ID.equals(candidate.registryName)) {
             throw IllegalStateException("Unexpected recipe type: " + candidate)
         }
         if (!RecipeTypeRegisterUtils.MAGIC.equals(candidate.group)) {
             throw IllegalStateException("Unexpected recipe group: " + candidate.group)
         }
-        if (candidate.proxyType() !== proxy || candidate.getProxyRecipes().size != 1 ||
-                !candidate.getProxyRecipes().contains(proxy)) {
+        if (candidate.getProxyRecipes().size != 1 || !candidate.getProxyRecipes().contains(proxy)) {
             throw IllegalStateException("Unexpected Botania proxy recipe type")
         }
         if (candidate.getMaxInputs(ItemRecipeInfo.INSTANCE) != ITEM_INPUTS ||

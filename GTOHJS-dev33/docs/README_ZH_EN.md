@@ -4,7 +4,9 @@
   layout, native API changes, the production build, verification, and
   generator-array tooltip and quest guidance. The
   [Dev2 startup fixes](DEV33_ADAPTATION.md#dev2-startup-fixes) cover Mixin
-  configuration and Large Petal Apothecary registration.
+  configuration and Large Petal Apothecary registration. The dev3
+  [native recipe tooling](DEV33_ADAPTATION.md#native-recipe-tooling) notes
+  cover the recipe loader and adaptive terminal startup repairs.
 - [Native fusion parallel support](native_fusion_parallel.md) describes the
   five fusion definitions and their shared parallel-hatch limit.
 

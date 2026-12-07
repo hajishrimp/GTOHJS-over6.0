@@ -2,6 +2,7 @@ package com.gtohjs.bootstrap
 
 import com.gto.datasynclib.annotations.SaveToDisk
 import com.gto.datasynclib.annotations.SyncToClient
+import com.gregtechceu.gtceu.api.transfer.key.StackInventory
 import com.gtocore.common.machine.multiblock.part.ae.slots.ExportOnlyAEFluidList
 import com.gtocore.common.machine.multiblock.part.ae.slots.ExportOnlyAEItemList
 import com.gtohjs.adaptivenet.AdaptiveNetHatchPartMachine
@@ -57,7 +58,7 @@ object MachineFieldContracts {
             FieldContract("frequency", "J", save = SaveToDisk()),
             FieldContract(
                 "templates",
-                "Lcom/gregtechceu/gtceu/api/transfer/item/CustomItemStackHandler;",
+                StackInventory::class.java.descriptorString(),
                 isFinal = true,
                 save = SaveToDisk()
             )

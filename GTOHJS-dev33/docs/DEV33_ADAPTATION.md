@@ -37,11 +37,20 @@ Kotlin outputs. Dev33 uses Java 21 and the dev33 pack dependency versions.
 
 ## Native recipe tooling
 
-The Large Petal Apothecary uses the GTM proxy extension point on
-`GTRecipeType`. The GTO `RecipeType` implementation is final in dev33.
-The existing conversion still adds the Botania reagent and retains the
-recipe namespace and path, 16 EU/t, and 100-tick duration. Validation reads
-the native content lists and checks that both recipe extension arrays are empty.
+The electric and steam Large Petal Apothecaries share the native Core
+`RecipeType` registered at `gtceu:large_petal_apothecary`. Core initializes
+recipe filters by casting every registered GT recipe type to that final
+class. The addon hooks GTM's proxy conversion for this recipe type and the
+Botania petal proxy. Conversion keeps the reagent, recipe IDs, 16 EU/t,
+and 100-tick duration. Recipe synchronization rebuilds the client displays
+from the synced recipes.
+
+At Forge load completion, the Adaptive Grid Terminal field contract expects
+the dev33 `StackInventory`. The field remains private and final, and the
+save key and existing inventory decoder continue to handle its saved slots.
+The dev3 production checks ran the field validator against all eleven
+compiled machine field sets and verified the proxy transform against the
+pinned GTM bytecode.
 
 ### Dev2 startup fixes
 

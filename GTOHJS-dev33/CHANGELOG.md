@@ -1,5 +1,21 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev3-for-gtocore-0.6.0-dev33 - 2026-12-07
+
+### 中文
+
+#### fix
+
+- 修复自适应电网终端的库存类型检查导致的启动崩溃。
+- 修复大型花药台的 Botania 配方类型导致的 Core 配方数据加载失败。
+
+### English
+
+#### fix
+
+- Fix a startup crash in the Adaptive Grid Terminal inventory check.
+- Fix Core recipe data loading for the Large Petal Apothecary's Botania recipes.
+
 ## 6.0-dev2-for-gtocore-0.6.0-dev33 - 2026-12-06
 
 ### 中文
