@@ -1,0 +1,68 @@
+name: Build and publish latest release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build and publish (must match gradle.properties and the newest changelog section)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GTOHJS-dev33
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Validate release version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          test -n "$RELEASE_VERSION"
+          python3 release/prepare_release.py --version "$RELEASE_VERSION"
+
+      - name: Build dev33 production JAR
+        run: |
+          ./gradlew clean build remapDev33Production \
+            -Pdev33ModsDir=libs/dev33 \
+            -Pdev33ReferenceDir=libs/dev33-reference \
+            --console=plain
+
+      - name: Package release and extract notes
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          python3 release/prepare_release.py --version "$RELEASE_VERSION" --output "$RUNNER_TEMP"
+
+      - name: Remove packaged build output from runner
+        shell: bash
+        run: rm -rf -- build/libs build/devlibs build/production-libs
+
+      - name: Publish GitHub Latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_VERSION" "$RUNNER_TEMP/gtohjs-${RELEASE_VERSION}.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$RELEASE_VERSION" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --latest

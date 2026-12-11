@@ -31,14 +31,11 @@ def release_details(requested_version):
 
 def package_release(version, notes, output):
     name = f"gtohjs-{version}"
-    jar = ROOT / "build" / "libs" / f"{name}.jar"
-    dev_jar = ROOT / "build" / "devlibs" / jar.name
+    jar = ROOT / "build" / "production-libs" / f"{name}.jar"
     chapters = ROOT / "chapters"
     usage = ROOT / "release" / "USAGE_zh-CN.txt"
-    if not dev_jar.is_file():
-        raise SystemExit("Development JAR is missing; verify the SRG reobfuscation pipeline")
     if not jar.is_file() or not any(path.is_file() for path in chapters.rglob("*")) or not usage.is_file():
-        raise SystemExit("Required release JAR, chapters, or usage guide is missing")
+        raise SystemExit("Required production JAR, chapters, or usage guide is missing")
 
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)

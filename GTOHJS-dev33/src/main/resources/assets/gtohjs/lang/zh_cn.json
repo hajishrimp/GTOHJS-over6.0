@@ -31,6 +31,7 @@
     "gtohjs.machine.chemical_distort.parallel": "LuV 及以下并行上限固定为 2000；ZPM 及以上按并行仓设定，无仓为 1。",
     "gtohjs.machine.chemical_distort.voltage": "分档取最高输入仓额定电压，安培数及仓室数量不抬档；实际并行受原料、供能和输出空间限制。",
     "gtceu.chemical_distort": "深度化学扭曲仪",
+    "gtceu.platinum_refining": "铂系精炼",
     "itemGroup.gtohjs":  "GTO HJS",
     "gtohjs.machine.auto_radiation.match": "有有效放射燃料时，自动满足机器的辐射要求。",
     "gtohjs.machine.auto_radiation.fuel": "沿用原生放射燃料的消耗与持续时间；没有燃烧中的放射性材料时，不提供任何辐射。",

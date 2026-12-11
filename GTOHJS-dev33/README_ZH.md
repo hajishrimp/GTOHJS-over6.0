@@ -13,6 +13,8 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.5.6-beta 的扩展，�
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[5.7-spe2 版本对比（英文）](docs/63_5_7_spe2_version_comparison.md)。
 
+铂系精炼矩阵的 EMI 配方分类现显示本地化名称 `铂系精炼`，不再显示原始 `gtceu.platinum_refining` 键。
+
 四台加工机器允许使用催化样板总成以外的输入仓，并在控制器上独立选择配方类型。超维度生化工厂派生提取、反应和培养配方，耗时减半、EU/t 不变，机器标记不消耗；培养配方按净化、无菌、绝对洁净维护等级筛选。构建、部署和待验收项目见[控制器输入与生化配方记录（英文）](docs/49_controller_inputs_and_biochemical_recipes.md)。
 
 跨配方机器的共享原生并行读取路径现会限制有效并行数，防止“并行数 × 线程数”超出有符号 64 位整数范围。机器继续使用原生读取接口与工厂。[评审修复与验证记录（英文）](docs/72_dev33_review_and_cross_recipe_budget.md)

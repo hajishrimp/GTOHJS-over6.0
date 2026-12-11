@@ -9,6 +9,7 @@
 - 修复大型花药台装配配方和工作台配方使用旧物品别名而导致配方初始化失败的问题。
 - 修复跨配方机器在高并行与高线程组合下的执行预算溢出。
 - 修复超维度生化工厂派生配方输入校验导致的启动崩溃。
+- 修复铂系精炼矩阵的 EMI 配方分类显示原始键而非本地化名称的问题。
 
 ### English
 
@@ -17,6 +18,7 @@
 - Fix recipe initialization by using Botania's canonical mana pool item in the Large Petal Apothecary and crafting recipe.
 - Fix cross-recipe execution budget overflow with high parallel and thread settings.
 - Fix a startup crash when validating derived Hyperdimensional Biochemical Factory recipe inputs.
+- Fix the Platinum Refining Matrix EMI category showing the raw recipe key instead of its localized name.
 
 ## 6.0-dev3-for-gtocore-0.6.0-dev33 - 2026-12-07
 

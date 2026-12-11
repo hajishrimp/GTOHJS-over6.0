@@ -62,6 +62,15 @@ output and energy input support remain on the same service positions. Geometry
 remains 29 wide x 19 high x 33 deep; structure resources and registration ID are
 unchanged. No new custom controller or CoreMod hook is needed.
 
+## EMI category label
+
+The default recipe category takes its language key from the recipe type's
+registry name. For `gtceu:platinum_refining`, EMI therefore resolves
+`gtceu.platinum_refining`. The GTOHJS language files provide
+`Platinum Refining` and `铂系精炼`; no GTCEu or EMI source is modified.
+The Java 21 online clean build and production remap passed, and the production
+JAR contains both localized keys. No task file is bundled.
+
 ## Verification
 
 Java 21.0.5 online IDEA MCP `./gradlew clean build` passed in 55 seconds, all

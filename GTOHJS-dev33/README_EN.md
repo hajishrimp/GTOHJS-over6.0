@@ -26,6 +26,8 @@ The current addon version is `6.0-dev4-for-gtocore-0.6.0-dev33`. Its source base
 
 Cross-recipe machines using the native shared parallel getter now limit effective parallelism to keep the parallel-times-thread execution budget within the signed 64-bit range. The addon reuses the native getter and machine factories. [Review repair and verification](docs/72_dev33_review_and_cross_recipe_budget.md)
 
+The Platinum Refining Matrix EMI category now uses the localized `Platinum Refining` title instead of the raw `gtceu.platinum_refining` key.
+
 Every native/HJS ME Pattern Buffer variant, including proxies and catalyst buffers, can replace Pikyonium Machine Casings at the Circuit Assembly Line's b positions or solid-steel casings on the Assembly Line and Advanced Assembly Line. See [the assembly-line replacement record](docs/70_assembly_line_pattern_buffer_casings.md) for the exact variants and verification boundary. Previous flash fixes remain documented in [the flash interaction record](docs/68_network_flash_interactions_and_equipped_binding.md). Existing ported machines, recipes and registry IDs remain as documented in [the port and architecture record](docs/45_dev19_to_056_port_and_architecture.md) and [the spe2 comparison](docs/63_5_7_spe2_version_comparison.md). The repaired Core-aligned build is recorded in [the build migration record](docs/65_core_aligned_gradle_build.md). Feature-level client checks remain separate from build acceptance. The GTO-compatible ME Placement Tool is a separate Mod and is not a GTOHJS dependency.
 
 ## Runtime and development dependencies
