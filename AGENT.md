@@ -24,11 +24,9 @@ references; they do not expand or override the user's request.
   `./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain`.
   Stop if dependency resolution or network access fails; do not switch to
   offline mode or silently substitute dependencies.
-- The exact pinned dev33 build dependencies are tracked under `libs/dev33/`
-  for reproducible GitHub Actions and contributor builds, as described in
-  `libs/README.md`.
-  They are not included in the GTOHJS release ZIP and remain subject to their
-  upstream terms. Never upload credentials or unrelated dependency JARs.
+- The exact dev33 build dependencies are local-only inputs under ignored
+  `libs/dev33/` and `libs/dev33-reference/`, as described in `libs/README.md`.
+  Never commit or upload third-party dependency JARs.
 - Keep build, package, deployment and client-validation evidence distinct.
   Do not deploy, launch, replace client files, or claim runtime acceptance
   unless the user requested and the evidence supports it.
@@ -70,7 +68,8 @@ history unless the user explicitly requests a separate engineering summary.
   logs, caches, backups, or private acceptance records.
 - Keep local AI instructions and private development notes under `.codex/`;
   this directory is ignored by Git. Do not stage or upload its contents.
-- Keep only the documented, pinned dependency JARs in tracked `libs/dev33/`.
+- Never commit dependency JARs. Keep the documented JARs in ignored local
+  `libs/dev33/` and `libs/dev33-reference/` directories.
   Review the exact staged file list before each commit.
 - Do not commit, push, tag or publish a GitHub Release unless the user
   explicitly requests that action. Never force-push.
@@ -86,8 +85,8 @@ history unless the user explicitly requests a separate engineering summary.
   Use the newest changelog section as GitHub Release notes and mark a published
   release as Latest using a full release and explicit `--latest`.
 - The public installation guide is tracked so release tooling and GitHub
-  Actions can include it. The manual hosted workflow uses the tracked pinned
-  dependencies, Java 21 and the Gradle wrapper, and publishes only the plugin
-  package.
+  Actions can include it. The controlled self-hosted workflow uses local
+  official dependencies, Java 21 and the Gradle wrapper, and publishes only
+  the plugin package.
   After successful packaging it removes the runner's generated `build/libs`
   directory. Preserve the release ZIP, packaged JAR and source `libs` dependencies.

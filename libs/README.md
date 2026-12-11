@@ -1,20 +1,11 @@
 # Build Dependencies
 
-The dev33 build uses these exact pinned compile/deobfuscation JARs in
-`libs/dev33/`. The release workflow builds with
-`-Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference`.
-They are not copied into the GTOHJS release ZIP; the target dev33 modpack
-supplies runtime dependencies. Keep these exact filenames aligned with
-`build.gradle`.
+Third-party GTO, GTCEu, AE2 and support JARs are **not tracked or uploaded**
+by this repository. The exact files belong in the ignored local directories
+`libs/dev33/` and `libs/dev33-reference/`, or in a controlled CI dependency
+directory supplied outside Git.
 
-> [!WARNING]
-> This project contains AI-generated or AI-assisted code and documentation. Dependency names and compatibility constraints must be independently reviewed before building or redistributing the project.
-
-The manually started GitHub Actions workflow retains these source `libs`
-dependencies. After copying the production JAR into the versioned package and
-successfully creating the ZIP, it removes only the runner's generated build
-outputs. It uploads the release ZIP; the packaged JAR and source dependencies
-remain. The generated `build/` tree is ignored by Git by default.
+The required dev33 filenames are:
 
 - `appliedenergistics2-forge-1.20.1-15.2611.17.jar`
 - `configuration-forge-3.1.1-1.20.1.jar`
@@ -30,17 +21,21 @@ remain. The generated `build/` tree is ignored by Git by default.
 - `ldlib-forge-1.20.1-1.0.52.a.jar`
 - `leanobject-1.20-26.11.1-forge.jar`
 
-The `gtocore-dev33-compile-reference-26.11.10.jar` in
-`libs/dev33-reference/` is the separate production-remap compile reference.
-It must remain version-matched to the runtime GTOCore JAR.
+The production remap reference is the matching
+`gtocore-dev33-compile-reference-26.11.10.jar` in the separate local
+`libs/dev33-reference/` directory. It must remain version-matched to the
+runtime GTOCore JAR.
 
-The build resolves the dev33 files through the exclusive `gtohjs.dev33`
-flat-directory repository. LegacyForge's `modImplementation` and
-`modCompileOnly` configurations remap the Forge mods; RecipeSearch uses
-ordinary `compileOnly`. Runtime copies are supplied by the GTO installation.
-Do not substitute nearby versions without auditing the GTOCore API and
-production remap boundary. See `docs/65_core_aligned_gradle_build.md` and
-`docs/DEV33_ADAPTATION.md` for the current build contract.
+The repository ignores JARs and local dependency directories. A local build
+can use:
 
-The project license file describes GTOHJS source and original assets. Each
-bundled dependency remains subject to its upstream license and terms.
+```powershell
+./gradlew clean build remapDev33Production `
+  -Pdev33ModsDir=libs/dev33 `
+  -Pdev33ReferenceDir=libs/dev33-reference
+```
+
+The release package includes only the GTOHJS production JAR, chapters and
+installation guide. Third-party runtime JARs remain supplied by the target
+modpack. Each dependency remains subject to its upstream license and terms;
+never publish a dependency from this repository.

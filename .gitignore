@@ -13,6 +13,8 @@ runs/
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+/libs/dev33/
+/libs/dev33-reference/
 
 # IDE and operating-system state
 .idea/

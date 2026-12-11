@@ -39,7 +39,7 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，
 
 关闭客户端后，将生产版 GTOHJS JAR 放入 GTO 0.6.0-dev33 实例的 `mods` 目录，移除旧版 GTOHJS JAR。
 
-将本目录作为独立的 IDEA Gradle 工程打开。使用 Java 21、Gradle 9.8.2 Wrapper，以及仓库内固定的 `libs/dev33` 和 `libs/dev33-reference` 构建输入。机器相关目录覆盖写入被 Git 忽略的 `local.properties`。
+将本目录作为独立的 IDEA Gradle 工程打开。使用 Java 21、Gradle 9.8.2 Wrapper，以及本地被 Git 忽略的 `libs/dev33` 和 `libs/dev33-reference` 构建输入。第三方依赖 JAR 不提交、不上传；见[构建依赖说明](libs/README.md)。
 
 ```powershell
 $env:JAVA_HOME = '<JDK 21 路径>'

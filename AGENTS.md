@@ -7,8 +7,9 @@ root directly as the standalone IDEA and Gradle project. Read its
 
 - The active addon target is GTO 0.6.0-dev33. Keep addon source and build
   outputs inside this repository root.
-- Use the exact tracked dependencies and compile reference documented in
-  `libs/README.md` and `docs/DEV33_ADAPTATION.md`.
+- Use local ignored dependencies and compile reference documented in
+  `libs/README.md` and `docs/DEV33_ADAPTATION.md`. Never commit or upload
+  third-party dependency JARs.
 - Use Java 21, allow Gradle network access, and run
   `./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain` through IDEA MCP.
   Stop on dependency or network failure. Do not use offline mode.

@@ -42,10 +42,10 @@ entry points retain `@JvmStatic`. The Java 21 production build passed, and
 `javap -s -p` confirmed the event entry points, renderer constructors and
 methods, static `CASING` field, and public vacuum-cover signatures.
 
-The root-level dev19 Gradle project cleanup remains pending. The dev33 wrapper
-was run directly from `GTOHJS-dev33` through the IDEA terminal with Java 21.
-The ignored project-local
-`local.properties` can set `dev33ModsDir` and `dev33ReferenceDir`. Precedence
+The repository root is now the dev33 Gradle project; the former nested
+`GTOHJS-dev33` directory was removed. The root wrapper was run through the
+IDEA terminal with Java 21. The ignored project-local `local.properties` can
+set `dev33ModsDir` and `dev33ReferenceDir`. Precedence
 is Gradle property, environment variable, local property, then `libs/dev33`
 for the mods directory. Configuration fails early with the exact missing
 mod-folder, Core JAR, FastRecipeSearch JAR or LeanObject JAR path.

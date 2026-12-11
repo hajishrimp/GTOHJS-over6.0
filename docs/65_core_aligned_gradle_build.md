@@ -1,5 +1,10 @@
 # Core-aligned Gradle build
 
+`docs/65` retains the historical 0.5.6 build migration notes below. In the
+current dev33 repository, third-party dependency JARs are not tracked or
+uploaded; place the exact versions in ignored local `libs/dev33/` and
+`libs/dev33-reference/` directories as described in `libs/README.md`.
+
 Release workflow update (2026-11-16): future publication uses a full release
 with explicit `--latest` instead of `--prerelease`. Existing Java21 clean build,
 SRG packaging and runner-output cleanup remain in the same workflow. This is

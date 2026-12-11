@@ -51,7 +51,7 @@ The Large Petal Apothecary uses Botania's canonical `botania:fluix_mana_pool` it
 
 After closing the client, place the production GTOHJS JAR in the `mods` directory of the GTO 0.6.0-dev33 instance and remove older GTOHJS JARs. `ME Placement Tool for gto` may be installed separately.
 
-Open this directory as the standalone IDEA Gradle project. Use Java 21, the Gradle 9.8.2 wrapper, and the tracked `libs/dev33` plus `libs/dev33-reference` build inputs. Local directory overrides belong in the ignored `local.properties` file.
+Open this directory as the standalone IDEA Gradle project. Use Java 21, the Gradle 9.8.2 wrapper, and local ignored `libs/dev33` plus `libs/dev33-reference` build inputs. Third-party dependency JARs are not committed or uploaded; see [libs/README.md](libs/README.md).
 
 ```powershell
 $env:JAVA_HOME = '<JDK 21 path>'
