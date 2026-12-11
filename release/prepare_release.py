@@ -3,9 +3,9 @@
 import argparse
 import re
 import shutil
-import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,10 +32,9 @@ def release_details(requested_version):
 def package_release(version, notes, output):
     name = f"gtohjs-{version}"
     jar = ROOT / "build" / "production-libs" / f"{name}.jar"
-    chapters = ROOT / "chapters"
     usage = ROOT / "release" / "USAGE_zh-CN.txt"
-    if not jar.is_file() or not any(path.is_file() for path in chapters.rglob("*")) or not usage.is_file():
-        raise SystemExit("Required production JAR, chapters, or usage guide is missing")
+    if not jar.is_file() or not usage.is_file():
+        raise SystemExit("Required production JAR or usage guide is missing")
 
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -44,11 +43,12 @@ def package_release(version, notes, output):
         package = staging / name
         package.mkdir()
         shutil.copy2(jar, package / jar.name)
-        shutil.copytree(chapters, package / "chapters")
         shutil.copy2(usage, package / "使用方法.txt")
 
         archive = staging / f"{name}.zip"
-        subprocess.run(["7z", "a", "-tzip", archive.name, name], cwd=staging, check=True)
+        with ZipFile(archive, "w", ZIP_DEFLATED) as zip_file:
+            for path in sorted(package.rglob("*")):
+                zip_file.write(path, path.relative_to(staging))
         archive.replace(output / archive.name)
     (output / "release-notes.md").write_text(notes, encoding="utf-8")
 

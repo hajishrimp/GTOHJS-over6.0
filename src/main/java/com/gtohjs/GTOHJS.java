@@ -14,6 +14,7 @@ import com.gtohjs.api.RecipeSourceCatalog;
 import com.gtohjs.item.GTOHJSItems;
 import com.gtohjs.item.GTOHJSItemTooltipHandler;
 import com.gtohjs.config.MEPatternBufferConfig;
+import com.gtohjs.compat.ftbquests.FTBQuestsChapterInstaller;
 import com.gtohjs.machine.FusionParallelSupport;
 import com.gtohjs.machine.wildcard.WildcardRebuildScheduler;
 import com.gtohjs.util.ModLog;
@@ -33,6 +34,7 @@ public final class GTOHJS {
 
     public GTOHJS(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
+        FTBQuestsChapterInstaller.installBundledChapter();
         MEPatternBufferConfig.instance();
         GTOHJSBlocks.register(modBus);
         GTOHJSBlockEntities.register(modBus);

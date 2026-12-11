@@ -275,6 +275,10 @@ tasks.named('test', Test) { failOnNoDiscoveredTests = false }
 
 tasks.named('processResources', ProcessResources).configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from('chapters') {
+        include 'gto_hjs.snbt'
+        into 'ftbquests/chapters'
+    }
     Map<File, String> encodedTextures = [
         (file('src/main/encoded-assets/infinite_wireless_energy_storage_unit.png.b64')): 'assets/gtohjs/textures/block/infinite_wireless_energy_storage_unit.png',
         (file('src/main/encoded-assets/dev15_widget_icons.png.b64')): 'assets/gtohjs/textures/gui/dev15_widget_icons.png',
@@ -306,6 +310,53 @@ tasks.named('processResources', ProcessResources).configure {
         expand replacements
     }
 }
+
+def bundledQuestChapter = layout.projectDirectory.file('chapters/gto_hjs.snbt')
+def packagedQuestChapter =
+        layout.buildDirectory.file('resources/main/ftbquests/chapters/gto_hjs.snbt')
+tasks.register('verifyBundledQuestChapter') {
+    group = 'verification'
+    description = 'Checks that the addon-owned FTB Quests chapter is packaged with unique IDs.'
+    dependsOn tasks.named('processResources')
+    inputs.file(bundledQuestChapter)
+    inputs.file(packagedQuestChapter)
+    doLast {
+        File source = bundledQuestChapter.asFile
+        File packaged = packagedQuestChapter.get().asFile
+        if (!source.isFile() || !packaged.isFile()) {
+            throw new GradleException('The GTOHJS quest chapter or packaged resource is missing')
+        }
+        if (!java.util.Arrays.equals(source.bytes, packaged.bytes)) {
+            throw new GradleException('The packaged GTOHJS quest chapter differs from its source')
+        }
+
+        String text = source.getText('UTF-8')
+        List<String> ids = []
+        text.eachMatch(/(?m)^\s*id:\s*"([0-9A-Fa-f]+)"/) { ids.add(it[1]) }
+        if (ids.isEmpty()) {
+            throw new GradleException('The GTOHJS quest chapter has no object IDs')
+        }
+        Map<String, List<String>> byId = ids.groupBy { it }
+        List<String> duplicates = byId.findAll { key, values -> values.size() > 1 }.keySet().sort()
+        if (!duplicates.isEmpty()) {
+            throw new GradleException('Duplicate GTOHJS quest IDs: ' + duplicates.join(', '))
+        }
+        if (!text.contains('filename: "gto_hjs"')) {
+            throw new GradleException('The packaged chapter is not gto_hjs.snbt')
+        }
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyBundledQuestChapter') }
+
+tasks.register('verifyQuestChapterInstaller', JavaExec) {
+    group = 'verification'
+    description = 'Checks clean chapter creation, temporary-file cleanup and existing-file preservation.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.compat.ftbquests.FTBQuestsChapterInstallerChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('verifyQuestChapterInstaller') }
 
 tasks.named('jar', Jar).configure {
     from('LICENSE') {

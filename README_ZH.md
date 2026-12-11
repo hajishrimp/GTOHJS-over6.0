@@ -1,6 +1,6 @@
 # GTO HJS
 
-GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，保留既有机器、配方、任务模板和资源内容，并适配 dev33 的注册与运行时 API。
+GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，保留既有机器、配方、内嵌任务章节和资源内容，并适配 dev33 的注册与运行时 API。
 
 > [!WARNING]
 > 本项目部分代码、文档、材质和任务内容由 AI 辅助生成或制作，可能包含错误、安全问题，或与上游 API 和许可证不兼容。使用、修改或再分发前请先检查和测试。
@@ -9,7 +9,7 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，
 
 项目通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
 
-当前发布版本为 `6.0-dev4-for-gtocore-0.6.0-dev33`，是本项目 GTO 0.6.0-dev33 线的首个更新日志版本。完整中英文变更记录见[本版更新日志](CHANGELOG.md#6.0-dev4-for-gtocore-0.6.0-dev33---2026-12-11)。
+当前版本为 `6.0-dev5-for-gtocore-0.6.0-dev33`，新增内嵌 FTB Quests 章节的自动安装。完整中英文变更记录见[本版更新日志](CHANGELOG.md#6.0-dev5-for-gtocore-0.6.0-dev33---2026-12-12)。
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[版本发布报告（英文）](docs/74_dev4_release_report.md)。
 
@@ -39,6 +39,11 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，
 
 关闭客户端后，将生产版 GTOHJS JAR 放入 GTO 0.6.0-dev33 实例的 `mods` 目录，移除旧版 GTOHJS JAR。
 
+若已安装 FTB Quests，首次启动会在该文件不存在时，从 JAR 内嵌资源生成
+`config/ftbquests/quests/chapters/gto_hjs.snbt`。内嵌文件是干净的初始模板，
+不包含玩家完成或领取记录。GTOHJS 不覆盖既有章节，不修改世界进度，也不会
+安装或替换 45 个上游 GTO 章节。说明见[内嵌任务章节契约（英文）](docs/75_embedded_ftb_quests_chapter.md)。
+
 将本目录作为独立的 IDEA Gradle 工程打开。使用 Java 21、Gradle 9.8.2 Wrapper，以及本地被 Git 忽略的 `libs/dev33` 和 `libs/dev33-reference` 构建输入。第三方依赖 JAR 不提交、不上传；见[构建依赖说明](libs/README.md)。
 
 ```powershell
@@ -46,7 +51,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev4-for-gtocore-0.6.0-dev33.jar`。
+生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev5-for-gtocore-0.6.0-dev33.jar`。
 
 本版将大部分 Mod 源码迁移至 Kotlin。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

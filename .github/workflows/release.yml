@@ -45,8 +45,6 @@ jobs:
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y p7zip-full
           python3 release/prepare_release.py --version "$RELEASE_VERSION" --output "$RUNNER_TEMP"
 
       - name: Remove packaged build output from runner

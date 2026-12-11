@@ -236,13 +236,19 @@ energy. The 0.5.6 per-machine loss override has no verified equivalent in
 the pinned dev33 APIs.
 
 The English and Chinese array tooltips describe the bank requirement. The
-FTB Quests templates in `chapters/` now contain 46 files: the 45 GTO task
-chapters imported byte-for-byte from the dev33 client, plus the retained
-`gto_hjs.snbt` source chapter. The client export omitted the HJS-specific
-chapter. The advanced array and infinite storage entries in `gto_hjs.snbt`
-explain the dev33 setup while preserving quest IDs, dependencies, coordinates,
-and rewards. These SNBT templates
-are separate from Core's native quest book.
+FTB Quests templates in `chapters/` contain 46 files: the 45 GTO task chapters
+imported byte-for-byte from the dev33 client, plus the addon-owned
+`gto_hjs.snbt` source chapter. The 45 upstream files remain review references
+and are not packaged in the addon JAR or installed by GTOHJS.
+
+`chapters/gto_hjs.snbt` is copied by `processResources` to
+`ftbquests/chapters/gto_hjs.snbt`. When FTB Quests is present,
+`FTBQuestsChapterInstaller` copies the clean starter chapter to
+`config/ftbquests/quests/chapters/gto_hjs.snbt` only when that file is absent.
+It does not overwrite an existing chapter or modify world progress. See the
+[embedded chapter maintenance contract](75_embedded_ftb_quests_chapter.md).
+The advanced array and infinite storage entries explain the dev33 setup while
+preserving quest IDs, dependencies, coordinates, and rewards.
 
 For zero-loss wireless output, enable the advanced array's wireless mode and
 form a wireless energy substation in the same dimension under the same team.

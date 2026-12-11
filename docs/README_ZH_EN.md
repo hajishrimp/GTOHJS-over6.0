@@ -1,5 +1,8 @@
 # GTOHJS Documentation Index
 
+- [Embedded FTB Quests chapter](75_embedded_ftb_quests_chapter.md) records the
+  clean starter-template installation, existing-file preservation and the
+  boundary between the addon-owned chapter and 45 upstream templates.
 - [Dev33 biochemical input validation repair](73_dev33_biochemical_input_validation.md) records the native slicing contract, compiled-consumer regression and production verification.
 - [Platinum Refining Matrix](46_platinum_refining_matrix.md) records the localized `gtceu.platinum_refining` EMI category title and the native recipe contract.
 - [GTOHJS 6.0-dev4 release report](74_dev4_release_report.md) records the player-visible fixes and the GitHub release package.
@@ -138,10 +141,11 @@
 > [!WARNING]
 > This project contains AI-generated or AI-assisted code, documentation, textures, and quest content. Review and test it before use.
 
-The current source version is `6.0-refactor-for-gtocore-0.5.6-beta`.
-The production JAR is `gtohjs-6.0-refactor-for-gtocore-0.5.6-beta.jar`.
+The current source version is `6.0-dev5-for-gtocore-0.6.0-dev33`.
+The production JAR is `gtohjs-6.0-dev5-for-gtocore-0.6.0-dev33.jar`.
 
-**Runtime baseline:** Minecraft 1.20.1, Forge 47.4.20, Java 21, GTOCore 0.5.6-beta, GTOLib 26.7.4.
+**Runtime baseline:** Minecraft 1.20.1, Forge 47.4.29, Java 21,
+GTOCore and embedded GTOLib 26.11.10.
 
 ## Reading order
 

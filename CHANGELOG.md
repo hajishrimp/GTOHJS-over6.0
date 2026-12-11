@@ -1,5 +1,19 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev5-for-gtocore-0.6.0-dev33 - 2026-12-12
+
+### 中文
+
+#### feat
+
+- HJS 任务章节现内嵌在模组 JAR 中；安装 FTB Quests 后，若章节尚不存在，游戏会在标准配置目录生成一份干净的初始任务模板，不包含玩家完成或领取记录，也不会修改既有章节或世界进度。
+
+### English
+
+#### feat
+
+- The HJS quest chapter is now embedded in the mod JAR. When FTB Quests is installed, a clean starter template is created in the standard config directory if the chapter is absent. It contains no player completion or claim records and does not modify an existing chapter or world progress.
+
 ## 6.0-dev4-for-gtocore-0.6.0-dev33 - 2026-12-11
 
 首个 GTO 0.6.0-dev33 版本记录 / First release record for GTO 0.6.0-dev33.

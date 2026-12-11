@@ -1,5 +1,8 @@
 把 GTO HJS JAR 放进：
-版本根目录\mod
+版本根目录\mods
 
-把 chapters 整个目录放到：
-版本根目录\config\ftbquests\quests
+若已安装 FTB Quests，首次启动时若该文件不存在，模组会生成干净的 HJS 初始任务章节：
+版本根目录\config\ftbquests\quests\chapters\gto_hjs.snbt
+
+该文件不包含玩家完成或领取记录。已有章节和世界进度不会被改写。
+无需手动复制 chapters 目录。

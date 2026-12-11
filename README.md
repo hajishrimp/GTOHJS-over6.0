@@ -3,7 +3,7 @@
 > [!WARNING]
 > 本项目部分代码、文档、材质和任务内容由 AI 辅助生成或制作，可能包含错误、安全问题，或与上游 API 和许可证不兼容。使用、修改或再分发前请先检查和测试。
 
-当前版本为 `6.0-dev4-for-gtocore-0.6.0-dev33`，发布包为 `gtohjs-6.0-dev4-for-gtocore-0.6.0-dev33.zip`。本版以既有功能基线完成 GTO 0.6.0-dev33 适配，保留既有机器、配方、任务模板和资源，并修复 dev33 启动、配方注册、跨配方执行预算和 EMI 分类翻译问题。[本版完整更新日志](CHANGELOG.md#6.0-dev4-for-gtocore-0.6.0-dev33---2026-12-11)
+当前版本为 `6.0-dev5-for-gtocore-0.6.0-dev33`，发布包为 `gtohjs-6.0-dev5-for-gtocore-0.6.0-dev33.zip`。本版在 dev33 基线中加入自动安装的内嵌 FTB Quests 章节，玩家只需安装 GTOHJS JAR。[本版完整更新日志](CHANGELOG.md#6.0-dev5-for-gtocore-0.6.0-dev33---2026-12-12)
 
 本版将主要 Mod 源码迁移至 Kotlin，并保留既有 Java 注册入口、Mixin、注册 ID 和存档行为。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

@@ -79,8 +79,10 @@ history unless the user explicitly requests a separate engineering summary.
 - Use `mod_version` from `gradle.properties`. Require it to match the newest
   `CHANGELOG.md` heading and the built JAR filename.
 - Name the package folder `gtohjs-<mod_version>`. Include only the matching
-  `gtohjs-<mod_version>.jar`, the complete `chapters/` folder, and
-  `使用方法.txt` copied from `release/USAGE_zh-CN.txt`.
+  `gtohjs-<mod_version>.jar` and `使用方法.txt` copied from
+  `release/USAGE_zh-CN.txt`. The own `gto_hjs.snbt` chapter is embedded under
+  `ftbquests/chapters/` and copied to the player's chapter directory only when
+  absent; do not require players to copy the 45 upstream GTO chapter templates.
 - Create a ZIP that preserves the version folder as its top-level directory.
   Use the newest changelog section as GitHub Release notes and mark a published
   release as Latest using a full release and explicit `--latest`.

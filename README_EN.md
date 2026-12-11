@@ -2,8 +2,8 @@
 
 GTO HJS is a compatibility extension for the Minecraft 1.20.1 Forge build of
 GregTech Odyssey 0.6.0-dev33. It retains the existing machine, recipe,
-quest-template and resource content while adapting registration and runtime
-behavior to the dev33 API.
+embedded quest-chapter and resource content while adapting registration and
+runtime behavior to the dev33 API.
 
 **GTO 0.6.0-dev33 release line.** See the
 [adaptation record](docs/DEV33_ADAPTATION.md)
@@ -25,7 +25,10 @@ for the build, deployment and pending runtime verification.
 
 The project adds items, blocks, machines, multiblock parts, recipe types and recipes through GTOCore's native registration windows without modifying GTOCore or EMI files.
 
-The current release is `6.0-dev4-for-gtocore-0.6.0-dev33`, the first changelog entry for the GTO 0.6.0-dev33 line. The [complete bilingual changelog](CHANGELOG.md#6.0-dev4-for-gtocore-0.6.0-dev33---2026-12-11) records the dev33 adaptation and the fixes included in this release.
+The current version is `6.0-dev5-for-gtocore-0.6.0-dev33`. This release adds
+automatic installation of the embedded FTB Quests chapter. The
+[complete bilingual changelog](CHANGELOG.md#6.0-dev5-for-gtocore-0.6.0-dev33---2026-12-12)
+records the change.
 
 Cross-recipe machines using the native shared parallel getter now limit effective parallelism to keep the parallel-times-thread execution budget within the signed 64-bit range. The addon reuses the native getter and machine factories. [Review repair and verification](docs/72_dev33_review_and_cross_recipe_budget.md)
 
@@ -51,6 +54,14 @@ The Large Petal Apothecary uses Botania's canonical `botania:fluix_mana_pool` it
 
 After closing the client, place the production GTOHJS JAR in the `mods` directory of the GTO 0.6.0-dev33 instance and remove older GTOHJS JARs. `ME Placement Tool for gto` may be installed separately.
 
+If FTB Quests is installed, the first launch creates
+`config/ftbquests/quests/chapters/gto_hjs.snbt` from the chapter embedded in
+the JAR when that file is absent. The bundled file is a clean starter template
+with no player completion or claim records. GTOHJS does not overwrite an
+existing chapter or modify world progress, and it does not install or replace
+the 45 upstream GTO chapters. See
+[the embedded chapter contract](docs/75_embedded_ftb_quests_chapter.md).
+
 Open this directory as the standalone IDEA Gradle project. Use Java 21, the Gradle 9.8.2 wrapper, and local ignored `libs/dev33` plus `libs/dev33-reference` build inputs. Third-party dependency JARs are not committed or uploaded; see [libs/README.md](libs/README.md).
 
 ```powershell
@@ -58,7 +69,7 @@ $env:JAVA_HOME = '<JDK 21 path>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-The production JAR is written to `build/production-libs/gtohjs-6.0-dev4-for-gtocore-0.6.0-dev33.jar`.
+The production JAR is written to `build/production-libs/gtohjs-6.0-dev5-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 
