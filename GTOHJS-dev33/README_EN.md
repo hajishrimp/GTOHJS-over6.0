@@ -1,6 +1,9 @@
 # GTO HJS
 
-**Dev33 development snapshot.** See the [cloud handoff](CLOUD_HANDOFF.md)
+Derived biochemical recipe validation now selects the original input prefix and checks the appended marker independently. [Startup repair and verification](docs/73_dev33_biochemical_input_validation.md)
+
+**GTO 0.6.0-dev33 development snapshot.** See the
+[adaptation record](docs/DEV33_ADAPTATION.md)
 for the active target, build inputs, and open work. The 0.5.6 material below
 documents the feature baseline.
 
@@ -19,7 +22,9 @@ for the build, deployment and pending runtime verification.
 
 GTO HJS is a compatibility extension for the Minecraft 1.20.1 Forge build of GregTech Odyssey 0.5.6-beta. It expands GTO with more machines and recipes. The project adds items, blocks, machines, multiblock parts, recipe types and recipes through GTOCore's native registration windows without modifying GTOCore or EMI files.
 
-The current addon version is `6.0-dev3-for-gtocore-0.6.0-dev33`. Its source baseline is `6.0-refactor-for-gtocore-0.5.6-beta`, which added ten naquadah processing shortcuts, fixed a Simple Space Station server crash and automatic recipe selection in the ME Super Wildcard Pattern Buffer, and removed the wheat-to-stem-cells extractor recipe. [0.5.6 baseline changes](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+The current addon version is `6.0-dev4-for-gtocore-0.6.0-dev33`. Its source baseline is `6.0-refactor-for-gtocore-0.5.6-beta`, which added ten naquadah processing shortcuts, fixed a Simple Space Station server crash and automatic recipe selection in the ME Super Wildcard Pattern Buffer, and removed the wheat-to-stem-cells extractor recipe. [0.5.6 baseline changes](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+
+Cross-recipe machines using the native shared parallel getter now limit effective parallelism to keep the parallel-times-thread execution budget within the signed 64-bit range. The addon reuses the native getter and machine factories. [Review repair and verification](docs/72_dev33_review_and_cross_recipe_budget.md)
 
 Every native/HJS ME Pattern Buffer variant, including proxies and catalyst buffers, can replace Pikyonium Machine Casings at the Circuit Assembly Line's b positions or solid-steel casings on the Assembly Line and Advanced Assembly Line. See [the assembly-line replacement record](docs/70_assembly_line_pattern_buffer_casings.md) for the exact variants and verification boundary. Previous flash fixes remain documented in [the flash interaction record](docs/68_network_flash_interactions_and_equipped_binding.md). Existing ported machines, recipes and registry IDs remain as documented in [the port and architecture record](docs/45_dev19_to_056_port_and_architecture.md) and [the spe2 comparison](docs/63_5_7_spe2_version_comparison.md). The repaired Core-aligned build is recorded in [the build migration record](docs/65_core_aligned_gradle_build.md). Feature-level client checks remain separate from build acceptance. The GTO-compatible ME Placement Tool is a separate Mod and is not a GTOHJS dependency.
 
@@ -35,21 +40,20 @@ Every native/HJS ME Pattern Buffer variant, including proxies and catalyst buffe
 | AE2 | 15.2611.17 |
 | Configuration | 3.1.1; supplies the in-game mod configuration screen |
 
-The Large Petal Apothecary also relies on Botania, AppBot and related GTO integrations supplied by the target modpack. Use the original dev33 mod JARs alongside the compile reference. [Build inputs](CLOUD_HANDOFF.md)
+The Large Petal Apothecary uses Botania's canonical `botania:fluix_mana_pool` item. The original dev33 pack supplies Botania and the related GTO integrations. [Build inputs and checks](docs/DEV33_ADAPTATION.md#build-and-verification)
 
 ## Install and build
 
 After closing the client, place the production GTOHJS JAR in the `mods` directory of the GTO 0.6.0-dev33 instance and remove older GTOHJS JARs. `ME Placement Tool for gto` may be installed separately.
 
-Use Java 21, the Gradle 9.8.2 wrapper, and the original dev33 pack dependencies. [Build inputs](CLOUD_HANDOFF.md)
+Open this directory as the standalone IDEA Gradle project. Use Java 21, the Gradle 9.8.2 wrapper, and the original dev33 pack dependencies. Local directory overrides belong in the ignored `local.properties` file.
 
 ```powershell
 $env:JAVA_HOME = '<JDK 21 path>'
-$env:GTOHJS_DEV33_MODS = '<dev33 mods directory>'
-./gradlew -Pdev33ReferenceDir=libs/dev33-reference clean build remapDev33Production
+./gradlew clean build remapDev33Production --console=plain
 ```
 
-The production JAR is written to `build/production-libs/gtohjs-6.0-dev3-for-gtocore-0.6.0-dev33.jar`.
+The production JAR is written to `build/production-libs/gtohjs-6.0-dev4-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 

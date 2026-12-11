@@ -4,6 +4,7 @@
   "package": "com.gtohjs.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "CrossRecipeMultiblockMachineMixin",
     "GTAEMachinesMixin",
     "GTORecipeTypesMixin",
     "GTOMachinesMixin"

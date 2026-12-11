@@ -373,7 +373,7 @@
 			id: "2F82A29CA6835B0B"
 			tasks: [{
 				id: "371422E8C29380DB"
-				item: "appbot:fluix_mana_pool"
+				item: "botania:fluix_mana_pool"
 				type: "item"
 			}]
 			title: "福鲁伊克斯魔力池"

@@ -1,7 +1,0 @@
-{
-  "variants": {
-    "": {
-      "model": "gtocore:block/multi_wire_proportional_chamber_detector_block"
-    }
-  }
-}

@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility
 import com.gregtechceu.gtceu.api.registry.GTRegistries
 import com.gtohjs.util.ModLog
+import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraftforge.fml.loading.FMLEnvironment
 import java.util.function.IntSupplier
@@ -29,6 +30,10 @@ object MESuperPatternBufferRegistration {
 
     private val slot: RegistrationSlot<Definitions> =
             RegistrationSlot("ME super pattern buffer")
+    private val outputAbilities = arrayOf(PartAbility.EXPORT_ITEMS, PartAbility.EXPORT_FLUIDS,
+            PartAbility.DUAL_OUTPUT)
+    private val requiredAbilities = arrayOf(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS,
+            PartAbility.DUAL_INPUT, *outputAbilities)
 
     private data class Definitions(
         val bufferDefinition: MachineDefinition,
@@ -42,6 +47,7 @@ object MESuperPatternBufferRegistration {
             val proxyDefinition = findOrRegisterProxy()
             validateRegistryIdentity(bufferDefinition, BUFFER_ID)
             validateRegistryIdentity(proxyDefinition, PROXY_ID)
+            registerOutputAbilitiesWithBlock(bufferDefinition)
             ModLog.info("Registered configurable ME pattern assemblies: buffer={}, proxy={}, capacity={} ({}x{}x{})",
                     BUFFER_ID, PROXY_ID, MEPatternBufferConfig.patternCount(),
                     MEPatternBufferConfig.columns(), MEPatternBufferConfig.rows(), MEPatternBufferConfig.pages())
@@ -76,9 +82,7 @@ object MESuperPatternBufferRegistration {
                 .langValue("ME Super Pattern Buffer Proxy")
                 .tier(6)
                 .allRotation()
-                .abilities(PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS,
-                        PartAbility.EXPORT_ITEMS, PartAbility.EXPORT_FLUIDS,
-                        PartAbility.DUAL_INPUT, PartAbility.DUAL_OUTPUT)
+                .abilities(*requiredAbilities)
                 .renderer {
                     AmprosiumPatternBufferRenderer(GTValues.UHV,
                         GTCEu.id("block/machine/part/me_pattern_buffer_proxy"))
@@ -93,11 +97,15 @@ object MESuperPatternBufferRegistration {
         }
     }
 
-    internal fun registerOutputAbilities(definition: MachineDefinition) {
-        val block = definition.get()
-        PartAbility.EXPORT_ITEMS.register(definition.tier, block)
-        PartAbility.EXPORT_FLUIDS.register(definition.tier, block)
-        PartAbility.DUAL_OUTPUT.register(definition.tier, block)
+    internal fun registerOutputAbilitiesWithBlock(definition: MachineDefinition) {
+        // GTM snapshots each ability's blocks on first use. Bind after the block
+        // is registered, before common setup builds the multiblock predicates.
+        GTORegistration.GTO.addRegisterCallback(Registries.BLOCK) {
+            val block = definition.get()
+            for (ability in outputAbilities) {
+                ability.register(definition.tier, block)
+            }
+        }
     }
 
     private fun validateRegistryIdentity(definition: MachineDefinition?, id: ResourceLocation) {
@@ -106,24 +114,22 @@ object MESuperPatternBufferRegistration {
         }
     }
 
-    private fun validate(definition: MachineDefinition, id: ResourceLocation) {
-        validateRegistryIdentity(definition, id)
-        if (!PartAbility.IMPORT_ITEMS.getAllBlocks().contains(definition.get())
-                || !PartAbility.IMPORT_FLUIDS.getAllBlocks().contains(definition.get())
-                || !PartAbility.EXPORT_ITEMS.getAllBlocks().contains(definition.get())
-                || !PartAbility.EXPORT_FLUIDS.getAllBlocks().contains(definition.get())
-                || !PartAbility.DUAL_INPUT.isApplicable(definition.get())
-                || !PartAbility.DUAL_OUTPUT.isApplicable(definition.get())) {
-            throw IllegalStateException("ME super pattern ability registration is incomplete: " + id)
+    internal fun validateAbilities(definition: MachineDefinition) {
+        val block = definition.get()
+        val missing = requiredAbilities.filterNot { it.isApplicable(block) }
+        if (missing.isNotEmpty()) {
+            throw IllegalStateException("ME super pattern ability registration is incomplete for " +
+                    "${definition.id}. Missing abilities: ${missing.joinToString { it.name }}")
         }
     }
 
     @JvmStatic
     fun validateLoaded() {
         val definitions = slot.requireRegistered()
-        registerOutputAbilities(definitions.bufferDefinition)
-        validate(definitions.bufferDefinition, BUFFER_ID)
-        validate(definitions.proxyDefinition, PROXY_ID)
+        validateRegistryIdentity(definitions.bufferDefinition, BUFFER_ID)
+        validateRegistryIdentity(definitions.proxyDefinition, PROXY_ID)
+        validateAbilities(definitions.bufferDefinition)
+        validateAbilities(definitions.proxyDefinition)
     }
 
     @JvmStatic

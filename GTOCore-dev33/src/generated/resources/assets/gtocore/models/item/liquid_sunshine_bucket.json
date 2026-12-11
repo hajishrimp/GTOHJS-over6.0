@@ -1,5 +1,0 @@
-{
-  "parent": "forge:item/bucket",
-  "fluid": "gtocore:liquid_sunshine",
-  "loader": "forge:fluid_container"
-}

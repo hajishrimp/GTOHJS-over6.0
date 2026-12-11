@@ -8,7 +8,7 @@ Fix62 reads, but does not modify, recipe drafts in the external development asse
 | --- | --- | --- |
 | `gtohjs:advanced_alchemy_cauldron` | `gtocore:advanced_alchemy_cauldron` | 7 steel plates, an Alchemy Cauldron, and 1 arbitrary LV circuit |
 | `gtohjs:advanced_generator_array` | `gtocore:advanced_generator_array` | 4 steel plates, a Generator Array, and 4 arbitrary LV circuits |
-| `gtohjs:fluix_mana_pool` | `appbot:fluix_mana_pool` | 5 Fluix blocks and 1 AE2 interface |
+| `gtohjs:fluix_mana_pool` | `botania:fluix_mana_pool` | 5 Fluix blocks and 1 AE2 interface |
 
 The fixed `gtocore:suprachronal_circuit_lv` inputs from the first two drafts are replaced with GTCEu's `CustomTags.LV_CIRCUITS`, whose data tag is `#gtceu:circuits/lv`. The recipes therefore accept all LV circuits currently or subsequently added to that tag by other mods. Registration remains immediately after the sole `RecipeFilter.init()` call in GTO's `Data.commonInit()` and introduces no new recipe lifecycle.
 

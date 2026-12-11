@@ -1,5 +1,23 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev4-for-gtocore-0.6.0-dev33 - 2026-12-10
+
+### 中文
+
+#### fix
+
+- 修复大型花药台装配配方和工作台配方使用旧物品别名而导致配方初始化失败的问题。
+- 修复跨配方机器在高并行与高线程组合下的执行预算溢出。
+- 修复超维度生化工厂派生配方输入校验导致的启动崩溃。
+
+### English
+
+#### fix
+
+- Fix recipe initialization by using Botania's canonical mana pool item in the Large Petal Apothecary and crafting recipe.
+- Fix cross-recipe execution budget overflow with high parallel and thread settings.
+- Fix a startup crash when validating derived Hyperdimensional Biochemical Factory recipe inputs.
+
 ## 6.0-dev3-for-gtocore-0.6.0-dev33 - 2026-12-07
 
 ### 中文
@@ -8,6 +26,7 @@
 
 - 修复自适应电网终端的库存类型检查导致的启动崩溃。
 - 修复大型花药台的 Botania 配方类型导致的 Core 配方数据加载失败。
+- 修复 ME 超级样板总成和超级通配符样板总成的输出能力注册导致的启动失败。
 
 ### English
 
@@ -15,6 +34,7 @@
 
 - Fix a startup crash in the Adaptive Grid Terminal inventory check.
 - Fix Core recipe data loading for the Large Petal Apothecary's Botania recipes.
+- Fix a startup failure when registering output abilities for the ME Super Pattern Buffer and its wildcard variant.
 
 ## 6.0-dev2-for-gtocore-0.6.0-dev33 - 2026-12-06
 

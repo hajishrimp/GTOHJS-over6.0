@@ -51,7 +51,7 @@ object ImportedRecipeDirectoryRegistration {
                 material(TagPrefix.ingot, Supplier { GTOMaterials.Manasteel }, 4),
                 material(TagPrefix.gem, Supplier { GTOMaterials.ManaDiamond }, 8),
                 material(TagPrefix.plate, Supplier { GTOMaterials.InfusedGold }, 2),
-                item("appbot:fluix_mana_pool", 1),
+                item("botania:fluix_mana_pool", 1),
                 material(TagPrefix.ingot, Supplier { GTOMaterials.OriginalBronze }, 4)
             ),
             java.util.List.of<ItemSpec>(item("gtocore:large_petal_apothecary", 1)),

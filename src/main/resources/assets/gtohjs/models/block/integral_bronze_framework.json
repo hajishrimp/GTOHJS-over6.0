@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "gtohjs:block/casings/integral_bronze_framework"
-  }
-}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "gtocore:item/purify_refined_soul_jade_crystal_ore"
-  }
-}

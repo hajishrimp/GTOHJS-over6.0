@@ -1,11 +1,62 @@
 # GTOHJS dev33 adaptation
 
+## Dev4 biochemical recipe input validation
+
+Derived biochemical recipes validate the native input prefix using
+`ContentList.range(0, inputCount)`. The final nonconsumable marker is checked
+separately. This repairs the recipe-registration crash caused by selecting
+the final entry with `trimLast(1)`. See the
+[repair and verification record](73_dev33_biochemical_input_validation.md).
+
+## Dev4 cross-recipe parallel budget
+
+The addon adds a parallel getter override to the pinned native cross-recipe
+multiblock base through its Mixin configuration. It reads the original native
+parallel selection and caps the effective value at `Long.MAX_VALUE / max(1, threads)`.
+The existing custom coil getter already applies this formula. Machines that
+inherit the native shared getter receive the same execution-budget protection.
+
+The Java 21 online clean build and production remap passed on 2026-12-11.
+The new verification task checks the exact Core input and Mixin contract,
+verifies the compiled method with ASM, and executes 11 JVM boundary cases.
+The production archive passed CRC, metadata and Mixin instruction checks.
+Game launch and recipe execution acceptance remain pending. The six review
+findings and their addon applicability are recorded in the
+[review repair note](72_dev33_review_and_cross_recipe_budget.md).
+
+## Dev4 recipe registry correction
+
+The Botania item used by the addon is `botania:fluix_mana_pool`. The old
+AppBot compatibility alias is not present in the strict dev33 item registry
+lookup. Both the Large Petal Apothecary assembler recipe
+and the retained `gtohjs:fluix_mana_pool` crafting recipe now resolve the
+canonical Botania item. The crafting recipe remains five Fluix blocks plus an
+AE2 interface. The assembler output remains `gtocore:large_petal_apothecary`.
+The existing Botania `fabulous_pool` crafting route remains available. The
+quest task references the canonical item without changing its task ID,
+dependencies or reward.
+
+The seven remaining ordinary client/render and cover business classes use
+Kotlin under their existing package and source paths. The Forge static event
+entry points retain `@JvmStatic`. The Java 21 production build passed, and
+`javap -s -p` confirmed the event entry points, renderer constructors and
+methods, static `CASING` field, and public vacuum-cover signatures.
+
+The root-level dev19 Gradle project cleanup remains pending. The dev33 wrapper
+was run directly from `GTOHJS-dev33` through the IDEA terminal with Java 21.
+The ignored project-local
+`local.properties` can set `dev33ModsDir` and `dev33ReferenceDir`. Precedence
+is Gradle property, environment variable, local property, then `libs/dev33`
+for the mods directory. Configuration fails early with the exact missing
+mod-folder, Core JAR, FastRecipeSearch JAR or LeanObject JAR path.
+
 The isolated port starts from the old GTOHJS `6.0-refactor` commit `291fec1`.
 The production contract is GTOCore and embedded GTOLib `26.11.10`, build
 `ci-44079057929.1-1bd24fd111`, in the original dev33 pack.
 
-Set `GTOHJS_DEV33_MODS` or `-Pdev33ModsDir` to the original dev33 mod
-directory. The build takes exact-version dependency JARs from that directory,
+Set `dev33ModsDir` in ignored `local.properties`, `GTOHJS_DEV33_MODS`, or
+`-Pdev33ModsDir` to the original dev33 mod directory. The build takes
+exact-version dependency JARs from that directory,
 using the Forge 47.4.29 pack target, Java 21, and the Gradle 9.8.2 wrapper
 from the dev33 Core snapshot. The historical `libs` content
 remains in the worktree for provenance. The dev33 dependency group uses the
@@ -51,6 +102,15 @@ save key and existing inventory decoder continue to handle its saved slots.
 The dev3 production checks ran the field validator against all eleven
 compiled machine field sets and verified the proxy transform against the
 pinned GTM bytecode.
+
+### Dev3 Super Pattern Buffer startup repair
+
+GTM 26.11.26 snapshots each `PartAbility` on first use. The ordinary and
+wildcard Super Pattern Buffers now bind item, fluid, and dual output in the
+native GTO Registrate block completion callback. This makes the blocks
+available before common setup builds multiblock predicates. The proxy
+continues to declare all six abilities in its native machine builder.
+Load-complete validation checks all three blocks and names any missing ability.
 
 ### Dev2 startup fixes
 

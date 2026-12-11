@@ -204,7 +204,7 @@ object CustomCraftingRecipeRegistration {
             val generatorArray = requiredItem("gtocore:generator_array")
             val steamArray = requiredItem("gtocore:steam_array")
             val advancedSteamArray = requiredItem("gtocore:advanced_steam_array")
-            val fluixManaPool = requiredItem("appbot:fluix_mana_pool")
+            val fluixManaPool = requiredItem("botania:fluix_mana_pool")
             val interfaceBlock = requiredItem("ae2:interface")
             val lvMachineHull = requiredItem("gtceu:lv_machine_hull")
             val mvMachineHull = requiredItem("gtceu:mv_machine_hull")

@@ -1,5 +1,14 @@
 # GTOHJS Documentation Index
 
+- [Dev33 biochemical input validation repair](73_dev33_biochemical_input_validation.md) records the native slicing contract, compiled-consumer regression and production verification.
+
+- Dev33 review and cross-recipe budget safety covers the pinned dependency
+  contract, shared-base Mixin, 11 compiled JVM cases, and successful Java 21
+  online clean build with production JAR verification. Game startup and
+  saved-world execution acceptance are pending.
+  [Development record](72_dev33_review_and_cross_recipe_budget.md)
+
+- [Dev4 recipe registry correction and Kotlin migration](DEV33_ADAPTATION.md#dev4-recipe-registry-correction): canonical Botania item references, preserved crafting and assembler outputs, seven additional Kotlin implementations, and the standalone Gradle setup.
 - [GTOHJS dev33 adaptation](DEV33_ADAPTATION.md) records the Kotlin source
   layout, native API changes, the production build, verification, and
   generator-array tooltip and quest guidance. The

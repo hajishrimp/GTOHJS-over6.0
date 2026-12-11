@@ -148,7 +148,7 @@ object HyperdimensionalBiochemicalRecipes : GTRecipeBatchSource {
             (!entry.family.removeRadiation || !recipe.data.containsKey(GTORecipeDataKeys.RADIOACTIVITY))) {
             "Invalid derived biochemical recipe: ${recipe.id}"
         }
-        ChemicalDistortRecipes.validateContents(source.itemInputs, recipe.itemInputs.trimLast(1))
+        ChemicalDistortRecipes.validateContents(source.itemInputs, recipe.itemInputs.range(0, inputCount))
         ChemicalDistortRecipes.validateContents(source.itemOutputs, recipe.itemOutputs)
         ChemicalDistortRecipes.validateContents(source.fluidInputs, recipe.fluidInputs)
         ChemicalDistortRecipes.validateContents(source.fluidOutputs, recipe.fluidOutputs)

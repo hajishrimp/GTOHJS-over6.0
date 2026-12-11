@@ -1,5 +1,6 @@
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.util.zip.ZipFile
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -16,22 +17,59 @@ base { archivesName = mod_id }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+def localBuildProperties = new Properties()
+def localBuildPropertiesFile = file('local.properties')
+if (localBuildPropertiesFile.isFile()) {
+    localBuildPropertiesFile.withInputStream { localBuildProperties.load(it) }
+}
+
 def dev33Mods = file(providers.gradleProperty('dev33ModsDir')
         .orElse(providers.environmentVariable('GTOHJS_DEV33_MODS'))
+        .orElse(providers.provider { localBuildProperties.getProperty('dev33ModsDir') })
         .getOrElse('libs/dev33'))
 def dev33ReferenceDir = providers.gradleProperty('dev33ReferenceDir')
+        .orElse(providers.provider { localBuildProperties.getProperty('dev33ReferenceDir') })
 def dev33CoreJar = new File(dev33Mods, 'gtocore-forge-1.20.1-26.11.10.jar')
+def dev33FastRecipeSearchJar = new File(dev33Mods, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')
+def dev33LeanObjectJar = new File(dev33Mods, 'leanobject-1.20-26.11.1-forge.jar')
+def requireDev33File = { File input, String description ->
+    if (!input.isFile()) {
+        throw new GradleException("Missing ${description}: ${input.absolutePath}")
+    }
+}
+
+if (!dev33Mods.isDirectory()) {
+    throw new GradleException("Missing dev33 mods directory: ${dev33Mods.absolutePath}")
+}
+requireDev33File(dev33CoreJar, 'dev33 GTOCore JAR')
+requireDev33File(dev33FastRecipeSearchJar, 'dev33 FastRecipeSearch mod JAR')
+requireDev33File(dev33LeanObjectJar, 'dev33 LeanObject mod JAR')
+
+[
+    [dev33FastRecipeSearchJar, 'META-INF/jarjar/RecipeSearch-26.8.4.jar'],
+    [dev33LeanObjectJar, 'META-INF/jarjar/FastCollection-26.11.1.jar']
+].each { File container, String entry ->
+    ZipFile archive = new ZipFile(container)
+    try {
+        if (archive.getEntry(entry) == null) {
+            throw new GradleException("Missing nested dependency '${entry}' in ${container.absolutePath}")
+        }
+    } finally {
+        archive.close()
+    }
+}
+
 def dev33ProductionRemapper = configurations.create('dev33ProductionRemapper') {
     canBeConsumed = false
     canBeResolved = true
 }
 def dev33RecipeSearch = files({
-    zipTree(new File(dev33Mods, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')).matching {
+    zipTree(dev33FastRecipeSearchJar).matching {
         include 'META-INF/jarjar/RecipeSearch-26.8.4.jar'
     }.singleFile
 })
 def dev33FastCollection = files({
-    zipTree(new File(dev33Mods, 'leanobject-1.20-26.11.1-forge.jar')).matching {
+    zipTree(dev33LeanObjectJar).matching {
         include 'META-INF/jarjar/FastCollection-26.11.1.jar'
     }.singleFile
 })
@@ -131,6 +169,8 @@ dependencies {
     // Match GTOCore's Kotlin ABI; the runtime is supplied by the GTO client/Kotlin-for-Forge setup.
     compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.3.20'
     testImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.3.20'
+    testImplementation 'org.ow2.asm:asm-tree:9.9.1'
+    testImplementation 'org.ow2.asm:asm-analysis:9.9.1'
 }
 
 // Match GTOHJS on GTO 0.5.6. Most Kotlin modules sit beside Java entry points,
@@ -184,6 +224,31 @@ tasks.register('verifySafetyReviewContracts', JavaExec) {
     mainClass.set('com.gtohjs.item.SafetyReviewChecks')
 }
 tasks.named('check') { dependsOn tasks.named('verifySafetyReviewContracts') }
+
+tasks.register('verifyCrossRecipeBudget', JavaExec) {
+    group = 'verification'
+    description = 'Checks the cross-recipe Mixin against the pinned dev33 Core and JVM overflow boundaries.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.machine.CrossRecipeBudgetChecks'
+    args dev33CoreJar.absolutePath
+    inputs.file(dev33CoreJar)
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('verifyCrossRecipeBudget') }
+
+tasks.register('verifyBiochemicalInputSlice', JavaExec) {
+    group = 'verification'
+    description = 'Checks compiled biochemical input slicing against the pinned dev33 GTCEu implementation.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.recipes.BiochemicalInputSliceChecks'
+    def gtceuJar = new File(dev33Mods, 'gtceu-1.20.1-forge-1.20.1-26.11.26.jar')
+    args gtceuJar.absolutePath
+    inputs.file(gtceuJar)
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('verifyBiochemicalInputSlice') }
 
 tasks.register('verifyManaConversion', JavaExec) {
     group = 'verification'
