@@ -87,7 +87,7 @@
 	quests: [
 		{
 			dependencies: ["3BC9246D8FD4B649"]
-			description: ["你要问为什么不是先砍树——你砍得动吗？"]
+			description: ["{gto.main-stoneage.quests.00FC570B313227A1.description0}"]
 			id: "00FC570B313227A1"
 			rewards: [
 				{
@@ -105,14 +105,14 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "西部大开发"
+			subtitle: "{gto.main-stoneage.quests.00FC570B313227A1.subtitle}"
 			tasks: [{
 				count: 64L
 				id: "754B7DBB3F865931"
 				item: "minecraft:gravel"
 				type: "item"
 			}]
-			title: "淘金客"
+			title: "{gto.main-stoneage.quests.00FC570B313227A1.title}"
 			x: -3.0d
 			y: 0.0d
 		}
@@ -120,9 +120,9 @@
 			dependencies: ["00FC570B313227A1"]
 			dependency_requirement: "all_started"
 			description: [
-				"所有的木制和石制工具都被禁用了，所以你得从燧石工具开始做起。"
+				"{gto.main-stoneage.quests.43D37FAEE15EE972.description0}"
 				""
-				"你需要做出第一个&6燧石斧&r才能砍树，并且不用工作台做的&6燧石斧&r只有16点耐久"
+				"{gto.main-stoneage.quests.43D37FAEE15EE972.description1}"
 			]
 			hide_dependency_lines: true
 			icon: {
@@ -149,18 +149,18 @@
 			]
 			shape: "pentagon"
 			size: 1.0d
-			subtitle: "唉......"
+			subtitle: "{gto.main-stoneage.quests.43D37FAEE15EE972.subtitle}"
 			tasks: [{
 				id: "7DC5C93453D7A86A"
 				type: "checkmark"
 			}]
-			title: "我的工具呢？"
+			title: "{gto.main-stoneage.quests.43D37FAEE15EE972.title}"
 			x: -1.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["21C33087531A293F"]
-			description: ["有木头才能继续推进流程，如果你发现你砍不了树，不妨去看看前置任务"]
+			description: ["{gto.main-stoneage.quests.7D6FCF32575CB7DA.description0}"]
 			icon: "minecraft:oak_log"
 			id: "7D6FCF32575CB7DA"
 			rewards: [
@@ -168,7 +168,7 @@
 					exclude_from_claim_all: true
 					id: "4CDDE8131D022FAA"
 					table_id: 7220137926571062997L
-					title: "任意木板*64"
+					title: "{gto.main-stoneage.quests.7D6FCF32575CB7DA.rewards.4CDDE8131D022FAA.title}"
 					type: "choice"
 				}
 				{
@@ -180,7 +180,7 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "有种熟悉的感觉"
+			subtitle: "{gto.main-stoneage.quests.7D6FCF32575CB7DA.subtitle}"
 			tasks: [{
 				count: 64L
 				id: "3B114172D1AD4D70"
@@ -192,24 +192,24 @@
 					}
 				}
 				match_nbt: true
-				title: "任意原木"
+				title: "{gto.main-stoneage.quests.7D6FCF32575CB7DA.tasks.3B114172D1AD4D70.title}"
 				type: "item"
 				weak_nbt_match: true
 			}]
-			title: "想致富，先撸树！"
+			title: "{gto.main-stoneage.quests.7D6FCF32575CB7DA.title}"
 			x: 3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7D6FCF32575CB7DA"]
 			description: [
-				"你需要收集这些植物来为后续发展打下基础"
+				"{gto.main-stoneage.quests.2ABA8FC7FEAF1926.description0}"
 				""
-				"1. &6橡胶树&r跟工业2版本的有很大区别，&6树脂&r是随着原木或树叶一起掉落的。"
+				"{gto.main-stoneage.quests.2ABA8FC7FEAF1926.description1}"
 				""
-				"2. &6甘蔗&r主要用于造纸，当然在 GregTech 整合包造纸的方式与原版 Minecraft 有些区别。"
+				"{gto.main-stoneage.quests.2ABA8FC7FEAF1926.description2}"
 				""
-				"建议先预留一块地方来种植这些作物。"
+				"{gto.main-stoneage.quests.2ABA8FC7FEAF1926.description3}"
 			]
 			icon: "gtceu:rubber_sapling"
 			id: "2ABA8FC7FEAF1926"
@@ -220,7 +220,7 @@
 				type: "item"
 			}]
 			size: 1.0d
-			subtitle: "“不过就是做了一些该做的事情嘛”"
+			subtitle: "{gto.main-stoneage.quests.2ABA8FC7FEAF1926.subtitle}"
 			tasks: [
 				{
 					count: 16L
@@ -235,18 +235,18 @@
 					type: "item"
 				}
 			]
-			title: "沾花惹草"
+			title: "{gto.main-stoneage.quests.2ABA8FC7FEAF1926.title}"
 			x: 4.5d
 			y: -1.0d
 		}
 		{
 			dependencies: ["7D6FCF32575CB7DA"]
 			description: [
-				"FTBUtimine 的连锁挖掘功能默认消耗饱食度，所以吃饱肚子还是很关键的。"
+				"{gto.main-stoneage.quests.734195C86A471D24.description0}"
 				""
-				"搞点简单的农业产出是个很不错的选择。"
+				"{gto.main-stoneage.quests.734195C86A471D24.description1}"
 				""
-				"任选一项提交即可"
+				"{gto.main-stoneage.quests.734195C86A471D24.description2}"
 			]
 			icon: "farmersdelight:cabbage"
 			id: "734195C86A471D24"
@@ -277,7 +277,7 @@
 				}
 			]
 			size: 1.0d
-			subtitle: "民以食为天"
+			subtitle: "{gto.main-stoneage.quests.734195C86A471D24.subtitle}"
 			tasks: [
 				{
 					count: 64L
@@ -289,7 +289,7 @@
 							value: "forge:crops"
 						}
 					}
-					title: "任意作物*64"
+					title: "{gto.main-stoneage.quests.734195C86A471D24.tasks.0F9E250FC6792BCB.title}"
 					type: "item"
 				}
 				{
@@ -302,11 +302,11 @@
 							value: "forge:seeds"
 						}
 					}
-					title: "任意种子*32"
+					title: "{gto.main-stoneage.quests.734195C86A471D24.tasks.40E4D58C5A884749.title}"
 					type: "item"
 				}
 			]
-			title: "吃饱饭才能加油干"
+			title: "{gto.main-stoneage.quests.734195C86A471D24.title}"
 			x: 4.5d
 			y: 1.0d
 		}
@@ -316,7 +316,7 @@
 				"5A8040869C6ECADD"
 			]
 			dependency_requirement: "one_completed"
-			description: ["兜兜转转大半天可能还是去获取点肉来能填饱肚子"]
+			description: ["{gto.main-stoneage.quests.368F06963D54EFCA.description0}"]
 			icon: "minecraft:beef"
 			id: "368F06963D54EFCA"
 			rewards: [
@@ -334,20 +334,20 @@
 				}
 			]
 			size: 1.0d
-			subtitle: "是的，我肚子饿了"
+			subtitle: "{gto.main-stoneage.quests.368F06963D54EFCA.subtitle}"
 			tasks: [{
 				count: 16L
 				id: "63FE2FB46A81B5C5"
 				item: "minecraft:leather"
 				type: "item"
 			}]
-			title: "至于动物？我祝他们一切安好"
+			title: "{gto.main-stoneage.quests.368F06963D54EFCA.title}"
 			x: 2.5d
 			y: 1.0d
 		}
 		{
 			dependencies: ["7D6FCF32575CB7DA"]
-			description: ["这可能是你发现的第一个彩蛋任务"]
+			description: ["{gto.main-stoneage.quests.3CF903DBC993F284.description0}"]
 			hide_dependency_lines: true
 			icon: "minecraft:spruce_wood"
 			id: "3CF903DBC993F284"
@@ -374,7 +374,7 @@
 				}
 			]
 			size: 1.0d
-			subtitle: "彩蛋 #1"
+			subtitle: "{gto.main-stoneage.quests.3CF903DBC993F284.subtitle}"
 			tasks: [{
 				count: 256L
 				id: "250D5035EB285F6A"
@@ -385,21 +385,21 @@
 						value: "minecraft:logs"
 					}
 				}
-				title: "任意原木"
+				title: "{gto.main-stoneage.quests.3CF903DBC993F284.tasks.250D5035EB285F6A.title}"
 				type: "item"
 			}]
-			title: "下班甜点~"
+			title: "{gto.main-stoneage.quests.3CF903DBC993F284.title}"
 			x: 2.5d
 			y: -1.0d
 		}
 		{
 			dependencies: ["7D6FCF32575CB7DA"]
 			description: [
-				"它的配方与原版 Minecraft 有着截然不同的差距，你需要用两个&6燧石&r和两个&6原木&r。"
+				"{gto.main-stoneage.quests.561D79DE960A034D.description0}"
 				""
-				"你可以查看EMI来获得合成配方，然后在材料充足的情况下点击加号来自动合成。"
+				"{gto.main-stoneage.quests.561D79DE960A034D.description1}"
 				""
-				"&o&7简单模式下配方不变，四个木板即可"
+				"{gto.main-stoneage.quests.561D79DE960A034D.description2}"
 			]
 			icon: "minecraft:crafting_table"
 			id: "561D79DE960A034D"
@@ -420,24 +420,24 @@
 			]
 			shape: "hexagon"
 			size: 2.0d
-			subtitle: "制作你的第一个工作台"
+			subtitle: "{gto.main-stoneage.quests.561D79DE960A034D.subtitle}"
 			tasks: [{
 				id: "793E95D3E03B6A85"
 				item: "minecraft:crafting_table"
 				type: "item"
 			}]
-			title: "工作台"
+			title: "{gto.main-stoneage.quests.561D79DE960A034D.title}"
 			x: 6.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["561D79DE960A034D"]
 			description: [
-				"一开始你做的&6基础背包&r装不了多少东西，但也总算拯救了你的物品栏"
+				"{gto.main-stoneage.quests.4DC482C16035F261.description0}"
 				""
-				"终端成型建造多方块结构的时候可以把装不下的方块仓室什么的放到背包里面"
+				"{gto.main-stoneage.quests.4DC482C16035F261.description1}"
 				""
-				"[ \"可以在\", { \"text\": \"摩登时代\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1CE34BD4900990C6\" } }, \"章节继续寻找升级的方式\" ]"
+				"[\"\", {\"translate\": \"gto.main-stoneage.quests.4DC482C16035F261.description2.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1CE34BD4900990C6\"}, \"translate\": \"gto.main-stoneage.quests.4DC482C16035F261.description2.rich_text1\"}, {\"translate\": \"gto.main-stoneage.quests.4DC482C16035F261.description2.rich_text2\"}]"
 			]
 			icon: "sophisticatedbackpacks:backpack"
 			id: "4DC482C16035F261"
@@ -457,29 +457,23 @@
 			]
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "精妙背包"
+			subtitle: "{gto.main-stoneage.quests.4DC482C16035F261.subtitle}"
 			tasks: [{
-				id: "43315D2EEA370DCC"
-				item: {
-					Count: 1
-					id: "itemfilters:tag"
-					tag: {
-						value: "curios:back"
-					}
-				}
-				title: "背包"
+				count: 4L
+				id: "3C986AD014DAD0CB"
+				item: { Count: 4, id: "minecraft:leather" }
 				type: "item"
 			}]
-			title: "背背背起了行囊"
+			title: "{gto.main-stoneage.quests.4DC482C16035F261.title}"
 			x: 6.5d
 			y: -2.0d
 		}
 		{
 			dependencies: ["561D79DE960A034D"]
 			description: [
-				"找找看附近有趣的东西，记得用魔力充能嗷！"
+				"{gto.main-stoneage.quests.2403CDCD080D34B1.description0}"
 				""
-				"可以去会员店买多一个，如果有需要的话"
+				"{gto.main-stoneage.quests.2403CDCD080D34B1.description1}"
 			]
 			icon: {
 				Count: 1
@@ -502,7 +496,7 @@
 				type: "item"
 			}]
 			size: 1.0d
-			subtitle: "麻雀虽小"
+			subtitle: "{gto.main-stoneage.quests.2403CDCD080D34B1.subtitle}"
 			tasks: [{
 				consume_items: true
 				count: 256L
@@ -510,22 +504,22 @@
 				item: "minecraft:cobblestone"
 				type: "item"
 			}]
-			title: "挖穿地心！"
+			title: "{gto.main-stoneage.quests.2403CDCD080D34B1.title}"
 			x: 5.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["561D79DE960A034D"]
 			description: [
-				"格雷科技的矿石都是以矿脉形式生成的，每个矿脉都有特定的矿石，&e按U可查看矿脉生成信息&r"
+				"{gto.main-stoneage.quests.45C8A2DF9C0E5473.description0}"
 				""
-				"你可以使用&6探矿仪&r扫描来寻找矿脉，也可以观察地表，地表上会有地表岩石，指示下方有什么矿脉"
+				"{gto.main-stoneage.quests.45C8A2DF9C0E5473.description1}"
 				""
-				"你能连锁的&a上限&r取决于你的&e工具等级&r，等级越高能连锁的方块也就越多，如果能&e通电&r则能连锁更多的方块，详见提示章节"
+				"{gto.main-stoneage.quests.45C8A2DF9C0E5473.description2}"
 				""
-				"[ \"你现在可以看看\", { \"text\": \"矿石生成\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"23DF7BAC762AF885\" } }, \"章节内主世界矿物的分布了\" ]"
+				"[\"\", {\"translate\": \"gto.main-stoneage.quests.45C8A2DF9C0E5473.description3.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"23DF7BAC762AF885\"}, \"translate\": \"gto.main-stoneage.quests.45C8A2DF9C0E5473.description3.rich_text1\"}, {\"translate\": \"gto.main-stoneage.quests.45C8A2DF9C0E5473.description3.rich_text2\"}]"
 				""
-				"&o&7别忘了领取前面任务给你发的魔力钢探矿仪"
+				"{gto.main-stoneage.quests.45C8A2DF9C0E5473.description4}"
 			]
 			icon: {
 				Count: 1
@@ -573,24 +567,24 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "该来的还是要来"
+			subtitle: "{gto.main-stoneage.quests.45C8A2DF9C0E5473.subtitle}"
 			tasks: [{
 				id: "08F6C967231B2EA4"
-				title: "那么该去下矿了！"
+				title: "{gto.main-stoneage.quests.45C8A2DF9C0E5473.tasks.08F6C967231B2EA4.title}"
 				type: "checkmark"
 			}]
-			title: "下矿时间到！"
+			title: "{gto.main-stoneage.quests.45C8A2DF9C0E5473.title}"
 			x: 11.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["45C8A2DF9C0E5473"]
 			description: [
-				"恭喜你遇到了原油"
+				"{gto.main-stoneage.quests.4F77CB97CE068D7F.description0}"
 				""
-				"拿桶舀一点吧，现在可能用不上但后面会需要用到的"
+				"{gto.main-stoneage.quests.4F77CB97CE068D7F.description1}"
 				""
-				"等到了LV阶段就可以用基础泵来抽取原油泉了——你会需要原油并搭建石化产线"
+				"{gto.main-stoneage.quests.4F77CB97CE068D7F.description2}"
 			]
 			icon: "gtceu:oil_medium_bucket"
 			id: "4F77CB97CE068D7F"
@@ -607,7 +601,7 @@
 					type: "item"
 				}
 			]
-			subtitle: "是美军吸引器"
+			subtitle: "{gto.main-stoneage.quests.4F77CB97CE068D7F.subtitle}"
 			tasks: [{
 				id: "1C0C9ED28756C725"
 				item: "gtceu:oil_medium_bucket"
@@ -619,9 +613,9 @@
 		{
 			dependencies: ["45C8A2DF9C0E5473"]
 			description: [
-				"铜矿和锡矿，你当前最重要的矿"
+				"{gto.main-stoneage.quests.0EFC6C245CC001CB.description0}"
 				""
-				"如果附近没有的需要走远点看看，这个阶段挖掉一整个矿脉应该是够用了"
+				"{gto.main-stoneage.quests.0EFC6C245CC001CB.description1}"
 			]
 			id: "0EFC6C245CC001CB"
 			rewards: [
@@ -660,7 +654,7 @@
 			]
 			shape: "hexagon"
 			size: 1.25d
-			subtitle: "前期特别重要的矿石"
+			subtitle: "{gto.main-stoneage.quests.0EFC6C245CC001CB.subtitle}"
 			tasks: [
 				{
 					id: "2F3877D66CFEDD91"
@@ -668,6 +662,9 @@
 						Count: 1
 						id: "itemfilters:or"
 						tag: {
+							display: {
+								Name: "{\"translate\": \"gto.main-stoneage.quests.0EFC6C245CC001CB.tasks.2F3877D66CFEDD91.name\"}"
+							}
 							items: [
 								{
 									Count: 1b
@@ -684,7 +681,6 @@
 							]
 						}
 					}
-					title: "任意粗锡矿"
 					type: "item"
 				}
 				{
@@ -693,6 +689,9 @@
 						Count: 1
 						id: "itemfilters:or"
 						tag: {
+							display: {
+								Name: "{\"translate\": \"gto.main-stoneage.quests.0EFC6C245CC001CB.tasks.0570186823481BED.name\"}"
+							}
 							items: [
 								{
 									Count: 1b
@@ -709,17 +708,16 @@
 							]
 						}
 					}
-					title: "任意粗铜矿"
 					type: "item"
 				}
 			]
-			title: "史蒂夫去哪儿？"
+			title: "{gto.main-stoneage.quests.0EFC6C245CC001CB.title}"
 			x: 13.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["45C8A2DF9C0E5473"]
-			description: ["你还需要这些，建议多挖点"]
+			description: ["{gto.main-stoneage.quests.67264EF0565CC030.description0}"]
 			icon: "minecraft:raw_iron"
 			id: "67264EF0565CC030"
 			rewards: [
@@ -776,20 +774,20 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "当前重要的矿石"
+			subtitle: "{gto.main-stoneage.quests.67264EF0565CC030.subtitle}"
 			tasks: [{
 				count: 64L
 				id: "637AFE077E68161F"
 				item: "minecraft:iron_ingot"
 				type: "item"
 			}]
-			title: "愚公移山"
+			title: "{gto.main-stoneage.quests.67264EF0565CC030.title}"
 			x: 11.0d
 			y: 4.0d
 		}
 		{
 			dependencies: ["45C8A2DF9C0E5473"]
-			description: ["这里有你其他需要挖的矿物，现阶段不是那么紧要，先备着些"]
+			description: ["{gto.main-stoneage.quests.4993AFF5280AC837.description0}"]
 			icon: "minecraft:raw_gold"
 			id: "4993AFF5280AC837"
 			rewards: [{
@@ -798,7 +796,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "也来点"
+			subtitle: "{gto.main-stoneage.quests.4993AFF5280AC837.subtitle}"
 			tasks: [
 				{
 					count: 64L
@@ -813,6 +811,9 @@
 						Count: 1
 						id: "itemfilters:or"
 						tag: {
+							display: {
+								Name: "{\"translate\": \"gto.main-stoneage.quests.4993AFF5280AC837.tasks.570AAF6384F7ADE8.name\"}"
+							}
 							items: [
 								{
 									Count: 1b
@@ -825,7 +826,6 @@
 							]
 						}
 					}
-					title: "任意粗铅矿"
 					type: "item"
 				}
 				{
@@ -835,18 +835,18 @@
 					type: "item"
 				}
 			]
-			title: "其他矿石"
+			title: "{gto.main-stoneage.quests.4993AFF5280AC837.title}"
 			x: 13.0d
 			y: 2.0d
 		}
 		{
 			dependencies: ["67264EF0565CC030"]
 			description: [
-				"这些工具主要用于工作台合成"
+				"{gto.main-stoneage.quests.73479CC3BADD15F1.description0}"
 				""
-				"大多数使用到工具的合成配方到后面你都能用相应的机器代替你完成，而且更加节省资源。但到那一步之前你得先手动合成一些东西"
+				"{gto.main-stoneage.quests.73479CC3BADD15F1.description1}"
 				""
-				"提供一些你现在能合成的工具，换一些好一点的工具"
+				"{gto.main-stoneage.quests.73479CC3BADD15F1.description2}"
 			]
 			icon: {
 				Count: 1
@@ -938,7 +938,7 @@
 			]
 			shape: "hexagon"
 			size: 1.0d
-			subtitle: "必先利其器"
+			subtitle: "{gto.main-stoneage.quests.73479CC3BADD15F1.subtitle}"
 			tasks: [
 				{
 					consume_items: true
@@ -950,7 +950,7 @@
 							value: "forge:tools/hammers"
 						}
 					}
-					title: "任意锻造锤"
+					title: "{gto.main-stoneage.quests.73479CC3BADD15F1.tasks.320E71D29C48085D.title}"
 					type: "item"
 				}
 				{
@@ -963,7 +963,7 @@
 							value: "forge:tools/files"
 						}
 					}
-					title: "任意锉"
+					title: "{gto.main-stoneage.quests.73479CC3BADD15F1.tasks.2D27A609A4B2B6BF.title}"
 					type: "item"
 				}
 				{
@@ -976,11 +976,11 @@
 							value: "forge:tools/mortars"
 						}
 					}
-					title: "任意研钵"
+					title: "{gto.main-stoneage.quests.73479CC3BADD15F1.tasks.47AED98A684D43EA.title}"
 					type: "item"
 				}
 			]
-			title: "工欲善其事"
+			title: "{gto.main-stoneage.quests.73479CC3BADD15F1.title}"
 			x: 9.0d
 			y: 4.0d
 		}
@@ -990,12 +990,12 @@
 				"07169625BC595BD3"
 			]
 			description: [
-				"扳手：    右键点击可以&e&l设置GT机器的端口&r，而潜行右键点击可以&e&l旋转机器&r，也可以代替镐子破坏机器"
-				"螺丝刀：可以&e&l打开机器覆盖板"
-				"撬棍：     可以&e&l拆下覆盖板&r&r"
-				"剪线钳： 可以&e&l连接线缆"
+				"{gto.main-stoneage.quests.30D4CC9142D59DBD.description0}"
+				"{gto.main-stoneage.quests.30D4CC9142D59DBD.description1}"
+				"{gto.main-stoneage.quests.30D4CC9142D59DBD.description2}"
+				"{gto.main-stoneage.quests.30D4CC9142D59DBD.description3}"
 				""
-				"[ \"你可以查看提示章节的\", { \"text\": \"GT工具使用手册\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1A0EA7A29CFD830D\" } } ]"
+				"[\"\", {\"translate\": \"gto.main-stoneage.quests.30D4CC9142D59DBD.description4.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1A0EA7A29CFD830D\"}, \"translate\": \"gto.main-stoneage.quests.30D4CC9142D59DBD.description4.rich_text1\"}]"
 			]
 			icon: {
 				Count: 1
@@ -1169,7 +1169,7 @@
 			]
 			shape: "hexagon"
 			size: 1.0d
-			subtitle: "真是个十八般兵器全上阵"
+			subtitle: "{gto.main-stoneage.quests.30D4CC9142D59DBD.subtitle}"
 			tasks: [
 				{
 					consume_items: true
@@ -1181,7 +1181,7 @@
 							value: "forge:tools/wrenches"
 						}
 					}
-					title: "提交任意扳手"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.5799A21FFA3196A3.title}"
 					type: "item"
 				}
 				{
@@ -1194,7 +1194,7 @@
 							value: "forge:tools/screwdrivers"
 						}
 					}
-					title: "提交任意螺丝刀"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.644999670E6CC430.title}"
 					type: "item"
 				}
 				{
@@ -1207,7 +1207,7 @@
 							value: "forge:tools/wire_cutters"
 						}
 					}
-					title: "提交任意剪线钳"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.45E7D50B99727539.title}"
 					type: "item"
 				}
 				{
@@ -1220,7 +1220,7 @@
 							value: "forge:tools/knives"
 						}
 					}
-					title: "提交任意小刀"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.1F4884593BDF6DC8.title}"
 					type: "item"
 				}
 				{
@@ -1233,7 +1233,7 @@
 							value: "forge:tools/saws"
 						}
 					}
-					title: "提交任意锯子"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.6CE2DBFF30D17E11.title}"
 					type: "item"
 				}
 				{
@@ -1246,7 +1246,7 @@
 							value: "forge:tools/crowbars"
 						}
 					}
-					title: "提交任意撬棍"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.1151ADBD5C3FCA72.title}"
 					type: "item"
 				}
 				{
@@ -1259,11 +1259,11 @@
 							value: "forge:tools/mallets"
 						}
 					}
-					title: "提交任意软锤"
+					title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.tasks.6494AA469B16ECC0.title}"
 					type: "item"
 				}
 			]
-			title: "琳琅满目"
+			title: "{gto.main-stoneage.quests.30D4CC9142D59DBD.title}"
 			x: 11.0d
 			y: 6.0d
 		}
@@ -1273,11 +1273,11 @@
 				"30D4CC9142D59DBD"
 			]
 			description: [
-				"——就是把他们烧掉"
+				"{gto.main-stoneage.quests.15C69E5AE559EE9B.description0}"
 				""
-				"现在你&c没办法&r&e增产矿物&r，也&c没办法&r获得矿物的&e副产物&r"
+				"{gto.main-stoneage.quests.15C69E5AE559EE9B.description1}"
 				""
-				"等时机成熟，你会搭建一套简易的矿物处理产线！"
+				"{gto.main-stoneage.quests.15C69E5AE559EE9B.description2}"
 			]
 			icon: "minecraft:blast_furnace"
 			id: "15C69E5AE559EE9B"
@@ -1297,21 +1297,21 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "你现在最好的矿物处理方式——"
+			subtitle: "{gto.main-stoneage.quests.15C69E5AE559EE9B.subtitle}"
 			tasks: [{
 				id: "423D6918BA0C161F"
 				type: "checkmark"
 			}]
-			title: "996"
+			title: "{gto.main-stoneage.quests.15C69E5AE559EE9B.title}"
 			x: 9.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["15C69E5AE559EE9B"]
 			description: [
-				"把&6铁锭&r丢到炉子里面烧成&6热铁锭&r，然后在工作台上用&6锻造锤&r把它打成&6锻铁锭&r"
+				"{gto.main-stoneage.quests.12116F27AB89BB58.description0}"
 				""
-				"你在下一个阶段会&5大量&r需要它的"
+				"{gto.main-stoneage.quests.12116F27AB89BB58.description1}"
 			]
 			id: "12116F27AB89BB58"
 			rewards: [
@@ -1330,24 +1330,24 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "千锤百炼"
+			subtitle: "{gto.main-stoneage.quests.12116F27AB89BB58.subtitle}"
 			tasks: [{
 				id: "5A648B6D0EC4427E"
 				item: "gtceu:wrought_iron_ingot"
 				type: "item"
 			}]
-			title: "古法炼钢"
+			title: "{gto.main-stoneage.quests.12116F27AB89BB58.title}"
 			x: 6.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["15C69E5AE559EE9B"]
 			description: [
-				"将3个&6铜粉&r和1个&6锡粉&r放置在工作台上合成&6青铜粉&r，放进熔炉里进行熔炼"
+				"{gto.main-stoneage.quests.0F7F02C261EF18FA.description0}"
 				""
-				"Ahh...高炉不行"
+				"{gto.main-stoneage.quests.0F7F02C261EF18FA.description1}"
 				""
-				"&o&7无序合成配方，意味着你想把粉放在哪个格子都行&r"
+				"{gto.main-stoneage.quests.0F7F02C261EF18FA.description2}"
 			]
 			icon: "gtceu:bronze_dust"
 			id: "0F7F02C261EF18FA"
@@ -1367,7 +1367,7 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "可惜不能搓青铜面具"
+			subtitle: "{gto.main-stoneage.quests.0F7F02C261EF18FA.subtitle}"
 			tasks: [
 				{
 					count: 3L
@@ -1381,7 +1381,7 @@
 					type: "item"
 				}
 			]
-			title: "三星堆人"
+			title: "{gto.main-stoneage.quests.0F7F02C261EF18FA.title}"
 			x: 6.5d
 			y: 8.0d
 		}
@@ -1391,11 +1391,11 @@
 				"0F7F02C261EF18FA"
 			]
 			description: [
-				"到这了？如果你从开始一直玩到这的话可以去休息会。"
+				"{gto.main-stoneage.quests.14A66BA5BC9DB220.description0}"
 				""
-				"你需要制作一个&6低压蒸汽固体燃料锅炉&r，你不得不从这台机器开始。"
+				"{gto.main-stoneage.quests.14A66BA5BC9DB220.description1}"
 				""
-				"&2继续前进，路还很长呢。&r"
+				"{gto.main-stoneage.quests.14A66BA5BC9DB220.description2}"
 			]
 			id: "14A66BA5BC9DB220"
 			rewards: [
@@ -1422,19 +1422,19 @@
 			]
 			shape: "gear"
 			size: 3.0d
-			subtitle: "你终于可以开始用蒸汽做点事了"
+			subtitle: "{gto.main-stoneage.quests.14A66BA5BC9DB220.subtitle}"
 			tasks: [{
 				id: "0836277400399D72"
 				item: "gtceu:lp_steam_solid_boiler"
 				type: "item"
 			}]
-			title: "继续前进！"
+			title: "{gto.main-stoneage.quests.14A66BA5BC9DB220.title}"
 			x: 3.5d
 			y: 8.0d
 		}
 		{
 			dependencies: ["3BC9246D8FD4B649"]
-			description: ["整点泥土来，木棍收好嗷"]
+			description: ["{gto.main-stoneage.quests.78A394F6AE731B50.description0}"]
 			icon: "minecraft:dirt"
 			id: "78A394F6AE731B50"
 			rewards: [
@@ -1452,7 +1452,7 @@
 			]
 			shape: "circle"
 			size: 1.5d
-			subtitle: "小福利"
+			subtitle: "{gto.main-stoneage.quests.78A394F6AE731B50.subtitle}"
 			tasks: [{
 				count: 16L
 				id: "3FE1F5058F3122B6"
@@ -1463,21 +1463,21 @@
 						value: "minecraft:dirt"
 					}
 				}
-				title: "任意泥土*16"
+				title: "{gto.main-stoneage.quests.78A394F6AE731B50.tasks.3FE1F5058F3122B6.title}"
 				type: "item"
 			}]
-			title: "来点木棍"
+			title: "{gto.main-stoneage.quests.78A394F6AE731B50.title}"
 			x: -3.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["12116F27AB89BB58"]
 			description: [
-				"&6简易合成终端&r可以与对应容器交互，当作前期的AE"
+				"{gto.main-stoneage.quests.2E05753AF03C5608.description0}"
 				""
-				"但是这个合成终端&c只能链接单个容器&r"
+				"{gto.main-stoneage.quests.2E05753AF03C5608.description1}"
 				""
-				"&o&7提示：你可以直接把物品从EMI中拖到终端的搜索栏上来快速搜索"
+				"{gto.main-stoneage.quests.2E05753AF03C5608.description2}"
 			]
 			hide_dependency_lines: false
 			id: "2E05753AF03C5608"
@@ -1496,7 +1496,7 @@
 			]
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "合成站"
+			subtitle: "{gto.main-stoneage.quests.2E05753AF03C5608.subtitle}"
 			tasks: [{
 				id: "60A8CE735A142D85"
 				item: "gtocore:simple_crafting_terminal"
@@ -1508,11 +1508,11 @@
 		{
 			dependencies: ["45C8A2DF9C0E5473"]
 			description: [
-				"这是Ad Astra的石油井，这种结构只在海上生成"
+				"{gto.main-stoneage.quests.514A8AAF7CF7D673.description0}"
 				""
-				"如果你找不到Gregtech原版的油泉，抽它也可以"
+				"{gto.main-stoneage.quests.514A8AAF7CF7D673.description1}"
 				""
-				"&7&o注意石油和原油的区别，你应该会查看EMI&r&r"
+				"{gto.main-stoneage.quests.514A8AAF7CF7D673.description2}"
 			]
 			id: "514A8AAF7CF7D673"
 			rewards: [
@@ -1528,12 +1528,12 @@
 					type: "item"
 				}
 			]
-			subtitle: "谁才是真正的“油”戏王？"
+			subtitle: "{gto.main-stoneage.quests.514A8AAF7CF7D673.subtitle}"
 			tasks: [{
 				icon: "ad_astra:oil_bucket"
 				id: "79CD405CCAACE903"
 				structure: "ad_astra:oil_well"
-				title: "海上黑金"
+				title: "{gto.main-stoneage.quests.514A8AAF7CF7D673.tasks.79CD405CCAACE903.title}"
 				type: "structure"
 			}]
 			x: 10.0d
@@ -1544,14 +1544,14 @@
 				"43D37FAEE15EE972"
 				"00FC570B313227A1"
 			]
-			description: ["用小刀打草概率掉落植物纤维，空手破坏树叶概率掉落木棍"]
+			description: ["{gto.main-stoneage.quests.114AB458EFA11202.description0}"]
 			id: "114AB458EFA11202"
 			rewards: [{
 				id: "77E10F9B82239EEF"
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "樵夫乐事"
+			subtitle: "{gto.main-stoneage.quests.114AB458EFA11202.subtitle}"
 			tasks: [{
 				id: "4BD8C011608A16D2"
 				item: {
@@ -1568,7 +1568,7 @@
 		}
 		{
 			dependencies: ["114AB458EFA11202"]
-			description: ["你需要收集一些"]
+			description: ["{gto.main-stoneage.quests.1D2340E3912053DA.description0}"]
 			id: "1D2340E3912053DA"
 			rewards: [{
 				id: "6C85FAC2E8DFC2FA"
@@ -1576,7 +1576,7 @@
 				type: "item"
 			}]
 			shape: "circle"
-			subtitle: "这可不能做成蓑衣"
+			subtitle: "{gto.main-stoneage.quests.1D2340E3912053DA.subtitle}"
 			tasks: [{
 				id: "687702C617CBCB1B"
 				item: "gtocore:plant_fiber"
@@ -1587,7 +1587,7 @@
 		}
 		{
 			dependencies: ["1D2340E3912053DA"]
-			description: ["制造一把&6燧石斧&r，放开了去砍吧！"]
+			description: ["{gto.main-stoneage.quests.21C33087531A293F.description0}"]
 			id: "21C33087531A293F"
 			rewards: [{
 				id: "5D9A323D13C684BC"
@@ -1595,7 +1595,7 @@
 				type: "item"
 			}]
 			shape: "circle"
-			subtitle: "燧石大力量"
+			subtitle: "{gto.main-stoneage.quests.21C33087531A293F.subtitle}"
 			tasks: [{
 				id: "42EAEBF2E11AFC57"
 				item: {
@@ -1658,7 +1658,7 @@
 					type: "item"
 				}
 			]
-			subtitle: "彩蛋 #2"
+			subtitle: "{gto.main-stoneage.quests.06D038D098B3533F.subtitle}"
 			tasks: [{
 				count: 32L
 				id: "740A094E766BDB40"
@@ -1669,16 +1669,16 @@
 						value: "minecraft:saplings"
 					}
 				}
-				title: "任意树苗"
+				title: "{gto.main-stoneage.quests.06D038D098B3533F.tasks.740A094E766BDB40.title}"
 				type: "item"
 			}]
-			title: "在找繁茂洞穴？"
+			title: "{gto.main-stoneage.quests.06D038D098B3533F.title}"
 			x: 4.5d
 			y: 2.5d
 		}
 		{
 			dependencies: ["67264EF0565CC030"]
-			description: ["也许你需要准备一个小牧场来产出食物"]
+			description: ["{gto.main-stoneage.quests.5A8040869C6ECADD.description0}"]
 			hide_dependency_lines: true
 			icon: {
 				Count: 1
@@ -1706,7 +1706,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "免费的抢夺Ⅲ"
+			subtitle: "{gto.main-stoneage.quests.5A8040869C6ECADD.subtitle}"
 			tasks: [{
 				id: "5C7445702C185723"
 				item: {
@@ -1716,7 +1716,7 @@
 						value: "forge:tools/butchery_knives"
 					}
 				}
-				title: "屠刀"
+				title: "{gto.main-stoneage.quests.5A8040869C6ECADD.tasks.5C7445702C185723.title}"
 				type: "item"
 			}]
 			x: 2.5d
@@ -1728,12 +1728,12 @@
 				"528BD3F48D7742DF"
 			]
 			dependency_requirement: "one_started"
-			description: ["这也许是防止遭受怪物袭击最好的手段"]
+			description: ["{gto.main-stoneage.quests.77EE7D3484410CE3.description0}"]
 			icon: "minecraft:white_bed"
 			id: "77EE7D3484410CE3"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "高科技时间折跃装置"
+			subtitle: "{gto.main-stoneage.quests.77EE7D3484410CE3.subtitle}"
 			tasks: [{
 				id: "61DC9BC9B2E28B5D"
 				item: {
@@ -1743,7 +1743,7 @@
 						value: "minecraft:beds"
 					}
 				}
-				title: "床"
+				title: "{gto.main-stoneage.quests.77EE7D3484410CE3.tasks.61DC9BC9B2E28B5D.title}"
 				type: "item"
 			}]
 			x: 9.75d
@@ -1752,9 +1752,9 @@
 		{
 			dependencies: ["561D79DE960A034D"]
 			description: [
-				"软锤不仅可以作为合成材料，也可以作为工具"
+				"{gto.main-stoneage.quests.20AE5EDFB6C59021.description0}"
 				""
-				"&b右键&r机器即可暂停机器工作，&b潜行右键&r机器可以让机器在&e运行完当前配方之后&r再暂停工作"
+				"{gto.main-stoneage.quests.20AE5EDFB6C59021.description1}"
 			]
 			id: "20AE5EDFB6C59021"
 			optional: true
@@ -1763,7 +1763,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "其实是个开关"
+			subtitle: "{gto.main-stoneage.quests.20AE5EDFB6C59021.subtitle}"
 			tasks: [{
 				id: "06F876B3B51390F7"
 				item: {
@@ -1786,14 +1786,14 @@
 		}
 		{
 			dependencies: ["561D79DE960A034D"]
-			description: ["右击&6草&r极大概率掉落小麦种子，有小概率掉落胡萝卜等农作物"]
+			description: ["{gto.main-stoneage.quests.3E80C257F74352D0.description0}"]
 			id: "3E80C257F74352D0"
 			rewards: [{
 				id: "53ADB34F72908866"
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "又名种子收割刀"
+			subtitle: "{gto.main-stoneage.quests.3E80C257F74352D0.subtitle}"
 			tasks: [{
 				id: "60E24C1973632EE2"
 				item: {
@@ -1810,7 +1810,7 @@
 		}
 		{
 			dependencies: ["114AB458EFA11202"]
-			description: ["你可以使用&e农夫乐事&r模组的&6砧板&r获得它，在这里你不能徒手分解花朵！"]
+			description: ["{gto.main-stoneage.quests.07169625BC595BD3.description0}"]
 			hide_dependency_lines: true
 			id: "07169625BC595BD3"
 			rewards: [{
@@ -1818,7 +1818,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "拒绝辣手摧花"
+			subtitle: "{gto.main-stoneage.quests.07169625BC595BD3.subtitle}"
 			tasks: [
 				{
 					id: "3BFACC07CC05C8F1"
@@ -1834,24 +1834,24 @@
 							value: "c:dyes"
 						}
 					}
-					title: "任意染料"
+					title: "{gto.main-stoneage.quests.07169625BC595BD3.tasks.377170224E4EC88E.title}"
 					type: "item"
 				}
 			]
-			title: "需要染料？"
+			title: "{gto.main-stoneage.quests.07169625BC595BD3.title}"
 			x: 13.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["12116F27AB89BB58"]
 			description: [
-				"多方块机器需要手撘？不不不，终端会帮你搞定一切"
+				"{gto.main-stoneage.quests.07C8D75D90114580.description0}"
 				""
-				"手持终端，确保物品栏或背包中有需要的方块，潜行右键多方块主机即可搭建结构"
+				"{gto.main-stoneage.quests.07C8D75D90114580.description1}"
 				""
-				"当然多方块的成型判定会有一定延迟"
+				"{gto.main-stoneage.quests.07C8D75D90114580.description2}"
 				""
-				"&8&o这个任务放在这里是为了提醒你要做这东西，并不是意味着你要在当前阶段就把它搓出来（你也搓不出来）&r&r"
+				"{gto.main-stoneage.quests.07C8D75D90114580.description3}"
 			]
 			id: "07C8D75D90114580"
 			rewards: [{
@@ -1862,13 +1862,13 @@
 			}]
 			shape: "pentagon"
 			size: 2.0d
-			subtitle: "你会需要它的"
+			subtitle: "{gto.main-stoneage.quests.07C8D75D90114580.subtitle}"
 			tasks: [{
 				id: "35961EF03AF8A124"
 				item: "gtceu:terminal"
 				type: "item"
 			}]
-			title: "多方块帮手"
+			title: "{gto.main-stoneage.quests.07C8D75D90114580.title}"
 			x: 3.5d
 			y: 4.5d
 		}
@@ -1878,28 +1878,28 @@
 				"27F4D9739FE33A02"
 			]
 			description: [
-				"高级终端功能极其强大，蹲下并右键可以看到详细的设置，这里将一一详细介绍："
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description0}"
 				""
-				"&c等级方块：&r点开右上角选择要安装的等级方块，包括但不限于玻璃，线圈，外壳等"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description1}"
 				""
-				"&5重复结构次数：&r影响多方块的重复结构层数，例如装配线的长度，中子活化器的高度等。"
-				"eg.在搭建装配线的时候选择了重复结构15，则自动搭建合成配方16格的装配线"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description2}"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description3}"
 				""
-				"&e无仓室模式：&r在这个模式开启之后，可在该多方块上放置多个的功能性仓室将不会被放置，而唯一的功能性仓室则不受影响。"
-				"eg.在电力高炉上开启该模式后放置时，只会放置消声仓而不会放置输入输出仓等"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description4}"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description5}"
 				""
-				"&a替换模式：&r模式开启后，对现有的多方块使用终端的时候会尝试使用物品栏/背包/AE内的符合的等级方块来进行替换"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description6}"
 				""
-				"&b使用AE物品：&r顾名思义会使用AE的物品，前提是你身上有终端并且终端通过无线链接到了你的ME存储"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description7}"
 				"{@pagebreak}"
 				""
-				"&9镜像搭建：&r将多方块左右镜像搭建"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description8}"
 				""
-				"&2模块搭建：&r仅搭建对应多方块的附属模块"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description9}"
 				""
-				"&4拆除模式：&r拆除搭建好的多方块"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description10}"
 				""
-				"注：&e拆除模式&r配合&e模块搭建&r可以指定要拆除的部分（模块or本体）"
+				"{gto.main-stoneage.quests.06FE84E75DBE704A.description11}"
 			]
 			id: "06FE84E75DBE704A"
 			rewards: [{
@@ -1910,7 +1910,7 @@
 			}]
 			shape: "pentagon"
 			size: 2.0d
-			subtitle: "Ter-100-EX全能型终端"
+			subtitle: "{gto.main-stoneage.quests.06FE84E75DBE704A.subtitle}"
 			tasks: [{
 				id: "53F78DFB0490C85C"
 				item: {
@@ -1926,20 +1926,20 @@
 				}
 				type: "item"
 			}]
-			title: "更强更大"
+			title: "{gto.main-stoneage.quests.06FE84E75DBE704A.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"如果你暂时不想推进主线了，可以看看支线：&b独善其身&r"
+				"{gto.main-stoneage.quests.1BA9FA9358CBF2E7.description0}"
 				""
-				"包含AE，魔法，神化，食物以及一些其他东西"
+				"{gto.main-stoneage.quests.1BA9FA9358CBF2E7.description1}"
 				""
-				"&e虽然魔法在到达LuV前并不是必选项，但我还是你建议发展魔法。&r发展魔法能够极大的提升你在科技线中的体验，&o沉淀总是有所回报的"
+				"{gto.main-stoneage.quests.1BA9FA9358CBF2E7.description2}"
 				"{@pagebreak}"
-				"简单提一下魔法在主线中的应用：HV之前只需魔力池做超导体，HV需要魔力钢做样板更好的配方，需要开精灵门做源质钢做样板供应器更好的配方，LuV需要开门拿精灵玻璃做精灵透镜（&6必选&r），后续有部分超导体合成配方；EV做符文可以做下界之星更好的配方，UHV开始需要用到盖亚钢和盖亚魂钢，UEV开始大量使用盖亚魂，准备好盖亚魂循环"
+				"{gto.main-stoneage.quests.1BA9FA9358CBF2E7.description3}"
 			]
 			icon: {
 				Count: 1
@@ -1958,7 +1958,7 @@
 			size: 1.5d
 			tasks: [{
 				id: "3BE63FE63D8503C7"
-				title: "看看支线？"
+				title: "{gto.main-stoneage.quests.1BA9FA9358CBF2E7.tasks.3BE63FE63D8503C7.title}"
 				type: "checkmark"
 			}]
 			x: -3.0d
@@ -1969,7 +1969,7 @@
 				"24C53B5FF515ACAC"
 				"056EC4E6FAF614B7"
 			]
-			description: ["简单模式下，一些重要节点会赠送大量补助"]
+			description: ["{gto.main-stoneage.quests.41F8B4785DF68920.description0}"]
 			hide_until_deps_visible: true
 			icon: "gtceu:bronze_ingot"
 			id: "41F8B4785DF68920"
@@ -2028,12 +2028,12 @@
 				}
 			]
 			shape: "octagon"
-			subtitle: "简单特供"
+			subtitle: "{gto.main-stoneage.quests.41F8B4785DF68920.subtitle}"
 			tasks: [{
 				id: "5972E40DA50C965A"
 				type: "checkmark"
 			}]
-			title: "青铜补助&a（简单）&r"
+			title: "{gto.main-stoneage.quests.41F8B4785DF68920.title}"
 			x: 0.0d
 			y: 10.5d
 		}
@@ -2042,7 +2042,7 @@
 				"24C53B5FF515ACAC"
 				"18E057F31DDC4065"
 			]
-			description: ["普通模式下，一些重要节点会赠送一定补助"]
+			description: ["{gto.main-stoneage.quests.3B7A2492AD1F9B85.description0}"]
 			hide_until_deps_visible: true
 			icon: "gtceu:bronze_ingot"
 			id: "3B7A2492AD1F9B85"
@@ -2074,12 +2074,12 @@
 				}
 			]
 			shape: "octagon"
-			subtitle: "普通特供"
+			subtitle: "{gto.main-stoneage.quests.3B7A2492AD1F9B85.subtitle}"
 			tasks: [{
 				id: "20E4A1BA83F87F1C"
 				type: "checkmark"
 			}]
-			title: "青铜补助&e（普通）&r"
+			title: "{gto.main-stoneage.quests.3B7A2492AD1F9B85.title}"
 			x: 0.0d
 			y: 10.0d
 		}
@@ -2089,9 +2089,9 @@
 				"1FB1EC5B9CEFC2BC"
 			]
 			description: [
-				"都玩专家模式了，简单和普通的额外奖励是肯定没有的"
+				"{gto.main-stoneage.quests.6097173C67222EC0.description0}"
 				""
-				"你只有流程中少得可怜的象征性奖励可以领"
+				"{gto.main-stoneage.quests.6097173C67222EC0.description1}"
 			]
 			hide_until_deps_visible: true
 			icon: "gtceu:bronze_ingot"
@@ -2110,27 +2110,27 @@
 				}
 			]
 			shape: "octagon"
-			subtitle: "专家没有"
+			subtitle: "{gto.main-stoneage.quests.6097173C67222EC0.subtitle}"
 			tasks: [{
 				id: "25AD90D98C7417AA"
 				type: "checkmark"
 			}]
-			title: "青铜补助&d（专家）&r"
+			title: "{gto.main-stoneage.quests.6097173C67222EC0.title}"
 			x: 0.0d
 			y: 9.5d
 		}
 		{
 			dependencies: ["561D79DE960A034D"]
 			description: [
-				"用熔炉在地上摆放一个&a3x3x3&r形状的立方体，就会自动成型为&6巨型熔炉&r"
+				"{gto.main-stoneage.quests.24AD2CCEF0E48FD5.description0}"
 				""
-				"在其原料栏位放入&a27个&r熔炉可以烧制出一个同样的&6巨型熔炉&r物品，放入右下的槽位可以增加&e1并行&r"
+				"{gto.main-stoneage.quests.24AD2CCEF0E48FD5.description1}"
 				""
-				"手持剪刀&e[Shift]+[右键]&r可以拆除巨型熔炉"
+				"{gto.main-stoneage.quests.24AD2CCEF0E48FD5.description2}"
 				""
-				"&o&7它的性价比完爆了蒸汽时代熔炉，65并行足以满足你前期的烧炼需求。它还因为过强险些被删除"
+				"{gto.main-stoneage.quests.24AD2CCEF0E48FD5.description3}"
 				""
-				"&o&m&7没有主机的多方块结构不能叫做多方块结构"
+				"{gto.main-stoneage.quests.24AD2CCEF0E48FD5.description4}"
 			]
 			id: "24AD2CCEF0E48FD5"
 			rewards: [{
@@ -2140,23 +2140,23 @@
 			}]
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "你的第一个多方块结构...真的算是吗？"
+			subtitle: "{gto.main-stoneage.quests.24AD2CCEF0E48FD5.subtitle}"
 			tasks: [{
 				icon: "jumbofurnace:jumbo_furnace"
 				id: "383550A2A702BCF6"
 				observe_type: 0
 				timer: 0L
-				title: "观察: &a巨型熔炉&r"
+				title: "{gto.main-stoneage.quests.24AD2CCEF0E48FD5.tasks.383550A2A702BCF6.title}"
 				to_observe: "jumbofurnace:jumbo_furnace"
 				type: "observation"
 			}]
-			title: "巨型熔炉"
+			title: "{gto.main-stoneage.quests.24AD2CCEF0E48FD5.title}"
 			x: 6.5d
 			y: 2.0d
 		}
 		{
 			dependencies: ["3BC9246D8FD4B649"]
-			description: ["GTO自带了夜视——如果你没有改键位的话，按住&e[Z]&r键可以进入HUD编辑状态，然后点击右上角“+”号唤出&b“玩家实时属性”&r窗口，编辑各种属性，包括夜视！"]
+			description: ["{gto.main-stoneage.quests.0BBC0B63C2FB2486.description0}"]
 			hide_dependency_lines: true
 			icon: {
 				Count: 1
@@ -2170,21 +2170,21 @@
 				type: "item"
 			}]
 			shape: "pentagon"
-			subtitle: "无需火把——但是为了避免刷怪还是插上吧"
+			subtitle: "{gto.main-stoneage.quests.0BBC0B63C2FB2486.subtitle}"
 			tasks: [{
 				id: "31E519C621A9793E"
 				type: "checkmark"
 			}]
-			title: "夜视"
+			title: "{gto.main-stoneage.quests.0BBC0B63C2FB2486.title}"
 			x: -1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["67264EF0565CC030"]
 			description: [
-				"销毁你的垃圾"
+				"{gto.main-stoneage.quests.36ABEC62B0F6C71D.description0}"
 				""
-				"后面还能用来制作物质球和奇点"
+				"{gto.main-stoneage.quests.36ABEC62B0F6C71D.description1}"
 			]
 			icon: "ae2:condenser"
 			id: "36ABEC62B0F6C71D"
@@ -2200,16 +2200,16 @@
 					type: "item"
 				}
 			]
-			subtitle: "别丢错东西了"
+			subtitle: "{gto.main-stoneage.quests.36ABEC62B0F6C71D.subtitle}"
 			tasks: [{
 				id: "25AA8859F1282B4E"
 				type: "checkmark"
 			}]
-			title: "垃圾桶"
+			title: "{gto.main-stoneage.quests.36ABEC62B0F6C71D.title}"
 			x: 13.0d
 			y: 4.0d
 		}
 	]
-	subtitle: ["Hello World!"]
-	title: "0.石器时代(Stone Age)"
+	subtitle: ["{gto.main-stoneage.subtitle0}"]
+	title: "{gto.main-stoneage.title}"
 }

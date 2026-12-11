@@ -206,9 +206,9 @@
 				"75569B5559E011E2"
 			]
 			description: [
-				"UHV以后的稀土离心路线"
+				"{gto.rare-dust.quests.72DFAC3212692136.description0}"
 				""
-				"多了钷粉的产出"
+				"{gto.rare-dust.quests.72DFAC3212692136.description1}"
 			]
 			icon: "gtocore:p507_bucket"
 			id: "72DFAC3212692136"
@@ -239,7 +239,7 @@
 						value: "extraction_nano_resin"
 					}
 				}
-				title: "任意纳米萃取树脂桶"
+				title: "{gto.rare-dust.quests.45B6AB3615FF2228.tasks.47F8248F58964D34.title}"
 				type: "item"
 			}]
 			x: -3.0d
@@ -317,7 +317,7 @@
 						value: "extracted_nano_resin"
 					}
 				}
-				title: "任意溢满的纳米萃取树脂桶"
+				title: "{gto.rare-dust.quests.5FE4742B6A5FFABA.tasks.1FDA2841EA2F33EC.title}"
 				type: "item"
 			}]
 			x: 1.0d
@@ -436,7 +436,7 @@
 		}
 		{
 			dependencies: ["75569B5559E011E2"]
-			description: ["钕矿副产物"]
+			description: ["{gto.rare-dust.quests.2ED005FB3DC2EAB2.description0}"]
 			id: "2ED005FB3DC2EAB2"
 			shape: "hexagon"
 			size: 1.5d
@@ -453,7 +453,7 @@
 				"2FD681A788D189E9"
 				"3703CE6AC3C7DF99"
 			]
-			description: ["增产100%"]
+			description: ["{gto.rare-dust.quests.08BE4F17331AA62A.description0}"]
 			icon: "gtocore:nitric_leachate_from_monazite_bucket"
 			id: "08BE4F17331AA62A"
 			tasks: [
@@ -570,7 +570,7 @@
 				"2ED005FB3DC2EAB2"
 				"01967C002078825B"
 			]
-			description: ["增产50%"]
+			description: ["{gto.rare-dust.quests.317B25B778FAF317.description0}"]
 			id: "317B25B778FAF317"
 			tasks: [{
 				count: 3L
@@ -816,20 +816,20 @@
 		{
 			dependencies: ["02C299889115BADD"]
 			description: [
-				"本章节仅供流程参考"
+				"{gto.rare-dust.quests.75569B5559E011E2.description0}"
 				""
-				"规则:"
+				"{gto.rare-dust.quests.75569B5559E011E2.description1}"
 				""
-				"六角形:原材料"
-				"圆形:主要步骤"
-				"菱形:处理副产步骤"
+				"{gto.rare-dust.quests.75569B5559E011E2.description2}"
+				"{gto.rare-dust.quests.75569B5559E011E2.description3}"
+				"{gto.rare-dust.quests.75569B5559E011E2.description4}"
 				""
-				"齿轮形:最终主要产物"
-				"圆角方形:最终副产物"
+				"{gto.rare-dust.quests.75569B5559E011E2.description5}"
+				"{gto.rare-dust.quests.75569B5559E011E2.description6}"
 				""
-				"五角形:稀土离心使用"
+				"{gto.rare-dust.quests.75569B5559E011E2.description7}"
 				""
-				"副产步骤不是必须的，&6稀土&r会产出所有产物，副产步骤仅供想回收副产的人参考。"
+				"{gto.rare-dust.quests.75569B5559E011E2.description8}"
 			]
 			hide_dependent_lines: true
 			hide_until_deps_complete: true
@@ -934,7 +934,7 @@
 						value: "oxides_solution"
 					}
 				}
-				title: "任意氧化物溶液桶"
+				title: "{gto.rare-dust.quests.771071BC3AE89E04.tasks.696EAA9B37D58534.title}"
 				type: "item"
 			}]
 			x: 7.5d
@@ -942,7 +942,7 @@
 		}
 		{
 			dependencies: ["771071BC3AE89E04"]
-			description: ["钷粉不在这里"]
+			description: ["{gto.rare-dust.quests.0635204264B6AD53.description0}"]
 			id: "0635204264B6AD53"
 			tasks: [{
 				id: "038050253D12FEF8"
@@ -953,7 +953,7 @@
 						value: "gtocore:(?!small_)(?:lanthanum|cerium|praseodymium|neodymium|gadolinium|samarium|europium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium|scandium|yttrium)_oxide_dust"
 					}
 				}
-				title: "任意稀土氧化物粉"
+				title: "{gto.rare-dust.quests.0635204264B6AD53.tasks.038050253D12FEF8.title}"
 				type: "item"
 			}]
 			x: 9.0d
@@ -962,9 +962,9 @@
 		{
 			dependencies: ["4EF9B854A7D883F3"]
 			description: [
-				"UHV以后的稀土离心路线"
+				"{gto.rare-dust.quests.52BBBFB5B18A8ED9.description0}"
 				""
-				"多了钷粉的产出"
+				"{gto.rare-dust.quests.52BBBFB5B18A8ED9.description1}"
 			]
 			hide_dependency_lines: true
 			id: "52BBBFB5B18A8ED9"
@@ -992,7 +992,7 @@
 		}
 		{
 			dependencies: ["75569B5559E011E2"]
-			description: ["从太空无人机4开始获取"]
+			description: ["{gto.rare-dust.quests.0DDE9561812DC3E3.description0}"]
 			id: "0DDE9561812DC3E3"
 			tasks: [{
 				id: "27DAD7DC8F7E734D"
@@ -1014,13 +1014,13 @@
 						value: "gtceu:small_(lanthanum|cerium|praseodymium|neodymium|gadolinium|samarium|europium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium|scandium|yttrium|promethium)_dust"
 					}
 				}
-				title: "任意稀土小堆粉"
+				title: "{gto.rare-dust.quests.1B3B842E12BE448E.tasks.03F19ADC0C49EE6E.title}"
 				type: "item"
 			}]
 			x: -6.3d
 			y: 5.0d
 		}
 	]
-	subtitle: ["Rare Earth"]
-	title: "稀土"
+	subtitle: ["{gto.rare-dust.subtitle0}"]
+	title: "{gto.rare-dust.title}"
 }

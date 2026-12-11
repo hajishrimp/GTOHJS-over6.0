@@ -32,10 +32,23 @@
 			x: 19.5d
 			y: 1.5d
 		}
+		{
+			height: 1.0d
+			image: "botania:block/blaze_block"
+			rotation: 0.0d
+			width: 1.0d
+			x: 1.0d
+			y: 2.5d
+		}
 	]
 	order_index: 1
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [{
+		id: "1637CAA410A0BDED"
+		linked_quest: "65EEE3C0DA2495EC"
+		x: 8.5d
+		y: -2.5d
+	}]
 	quests: [
 		{
 			dependencies: ["371E5E1E435E41AA"]
@@ -66,7 +79,7 @@
 					type: "item"
 				}
 			]
-			title: "白色"
+			title: "{gto.magic1.quests.586AF33A5298B77D.title}"
 			x: 9.25d
 			y: 3.75d
 		}
@@ -99,7 +112,7 @@
 					type: "item"
 				}
 			]
-			title: "橙色"
+			title: "{gto.magic1.quests.3A8286DF6F667F74.title}"
 			x: 8.25d
 			y: 3.75d
 		}
@@ -132,7 +145,7 @@
 					type: "item"
 				}
 			]
-			title: "品红色"
+			title: "{gto.magic1.quests.520E3DAD6C87B989.title}"
 			x: 9.75d
 			y: 6.0d
 		}
@@ -165,7 +178,7 @@
 					type: "item"
 				}
 			]
-			title: "淡蓝色"
+			title: "{gto.magic1.quests.6B2A61833A05C56E.title}"
 			x: 7.5d
 			y: 5.5d
 		}
@@ -198,7 +211,7 @@
 					type: "item"
 				}
 			]
-			title: "黄色"
+			title: "{gto.magic1.quests.573838380230C65D.title}"
 			x: 8.75d
 			y: 6.25d
 		}
@@ -231,7 +244,7 @@
 					type: "item"
 				}
 			]
-			title: "黄绿色"
+			title: "{gto.magic1.quests.3C16EB51FA4CA1D9.title}"
 			x: 8.25d
 			y: 6.25d
 		}
@@ -264,7 +277,7 @@
 					type: "item"
 				}
 			]
-			title: "粉色"
+			title: "{gto.magic1.quests.5295793DD0FBEC3D.title}"
 			x: 8.75d
 			y: 3.75d
 		}
@@ -297,7 +310,7 @@
 					type: "item"
 				}
 			]
-			title: "灰色"
+			title: "{gto.magic1.quests.7C757F654BD74016.title}"
 			x: 7.5d
 			y: 5.0d
 		}
@@ -330,7 +343,7 @@
 					type: "item"
 				}
 			]
-			title: "淡灰色"
+			title: "{gto.magic1.quests.68CB1D1BAD343540.title}"
 			x: 9.25d
 			y: 6.25d
 		}
@@ -363,7 +376,7 @@
 					type: "item"
 				}
 			]
-			title: "青色"
+			title: "{gto.magic1.quests.7BFCD0822FC37F50.title}"
 			x: 9.75d
 			y: 4.0d
 		}
@@ -397,7 +410,7 @@
 					type: "item"
 				}
 			]
-			title: "紫色"
+			title: "{gto.magic1.quests.196C47DDEEE313B4.title}"
 			x: 7.5d
 			y: 4.5d
 		}
@@ -430,7 +443,7 @@
 					type: "item"
 				}
 			]
-			title: "蓝色"
+			title: "{gto.magic1.quests.6CA3A5E801C82C19.title}"
 			x: 10.0d
 			y: 4.5d
 		}
@@ -463,7 +476,7 @@
 					type: "item"
 				}
 			]
-			title: "棕色"
+			title: "{gto.magic1.quests.0B59E29219F4588C.title}"
 			x: 10.0d
 			y: 5.0d
 		}
@@ -496,7 +509,7 @@
 					type: "item"
 				}
 			]
-			title: "红色"
+			title: "{gto.magic1.quests.781B75C63237C8E3.title}"
 			x: 7.75d
 			y: 6.0d
 		}
@@ -529,7 +542,7 @@
 					type: "item"
 				}
 			]
-			title: "黑色"
+			title: "{gto.magic1.quests.28A1E86651472522.title}"
 			x: 10.0d
 			y: 5.5d
 		}
@@ -562,16 +575,16 @@
 					type: "item"
 				}
 			]
-			title: "绿色"
+			title: "{gto.magic1.quests.2AE020FE64D401F5.title}"
 			x: 7.75d
 			y: 4.0d
 		}
 		{
 			dependencies: ["79BE48D56622542F"]
 			description: [
-				"&a&a白雏菊&f&r是您最早制作的神奇花卉之一!"
+				"{gto.magic1.quests.4E02DC8A474A4A2F.description0}"
 				""
-				"该花卉能将周围8格内的&2原木&r或&9石头&r分别转化为&2活木&r或&9活石&r,转化范围为以花为中心的1格半径区域."
+				"{gto.magic1.quests.4E02DC8A474A4A2F.description1}"
 			]
 			id: "4E02DC8A474A4A2F"
 			shape: "hexagon"
@@ -580,13 +593,13 @@
 				item: "botania:pure_daisy"
 				type: "item"
 			}]
-			title: "我们的第一朵花"
+			title: "{gto.magic1.quests.4E02DC8A474A4A2F.title}"
 			x: 7.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["4E02DC8A474A4A2F"]
-			description: ["使用&b&a白雏菊&f&r将石头转化为活石!"]
+			description: ["{gto.magic1.quests.23ADD20D9B1AE0F3.description0}"]
 			id: "23ADD20D9B1AE0F3"
 			shape: "hexagon"
 			tasks: [{
@@ -595,7 +608,7 @@
 				item: "botania:livingrock"
 				type: "item"
 			}]
-			title: "&7活石"
+			title: "{gto.magic1.quests.23ADD20D9B1AE0F3.title}"
 			x: 9.0d
 			y: 3.0d
 		}
@@ -604,7 +617,7 @@
 				"4E02DC8A474A4A2F"
 				"33682F4B44950123"
 			]
-			description: ["使用&b&a白雏菊&f&r将至高木转化为活木!"]
+			description: ["{gto.magic1.quests.597E4D997A20736D.description0}"]
 			id: "597E4D997A20736D"
 			shape: "hexagon"
 			tasks: [{
@@ -613,20 +626,20 @@
 				item: "botania:livingwood_log"
 				type: "item"
 			}]
-			title: "&2活木&r"
+			title: "{gto.magic1.quests.597E4D997A20736D.title}"
 			x: 9.0d
 			y: 1.0d
 		}
 		{
 			dependencies: ["23ADD20D9B1AE0F3"]
 			description: [
-				"现在我们制作了&b活石&r,可以开始合成&9&a魔力池&f&r了."
+				"{gto.magic1.quests.7A359C1F5E041C4F.description0}"
 				""
-				"&a魔力池&f是储存魔力的核心设施.当池中存储足够魔力后,即可将特定资源转化为魔能材料.转换时只需将物品投入注有魔力的池中即可."
+				"{gto.magic1.quests.7A359C1F5E041C4F.description1}"
 				""
-				"要&b生成魔力&r,您需要制作&2&a产能花&f&r,例如&c火红莲&r."
+				"{gto.magic1.quests.7A359C1F5E041C4F.description2}"
 				""
-				"提示:&a魔力池&f可以存储1,000,000魔力.手持&2&a森林法杖&f&r观察池体可查看当前魔力储量."
+				"{gto.magic1.quests.7A359C1F5E041C4F.description3}"
 			]
 			id: "7A359C1F5E041C4F"
 			min_width: 300
@@ -641,10 +654,11 @@
 				{
 					id: "1E0404137C6BB0CF"
 					item: "botania:endoflame"
+					optional_task: true
 					type: "item"
 				}
 			]
-			title: "&b魔力&r"
+			title: "{gto.magic1.quests.7A359C1F5E041C4F.title}"
 			x: 11.0d
 			y: 3.0d
 		}
@@ -654,9 +668,9 @@
 				"205BBDFBCA582E3B"
 			]
 			description: [
-				"将特定物品投入&b&a魔力池&f&r可灌注&9魔力&r."
+				"{gto.magic1.quests.70C5A902C0D26628.description0}"
 				""
-				"各物品所需魔力请通过JEI查看合成配方."
+				"{gto.magic1.quests.70C5A902C0D26628.description1}"
 			]
 			id: "70C5A902C0D26628"
 			shape: "hexagon"
@@ -683,12 +697,12 @@
 					type: "item"
 				}
 			]
-			title: "灌注魔法材料"
+			title: "{gto.magic1.quests.70C5A902C0D26628.title}"
 			x: 12.75d
 			y: 2.0d
 		}
 		{
-			description: ["魔法线糅合了&a植物魔法&r和&e新生魔艺&r两个模组"]
+			description: ["{gto.magic1.quests.13D401048A926A74.description0}"]
 			id: "13D401048A926A74"
 			shape: "octagon"
 			size: 2.5d
@@ -704,20 +718,20 @@
 					type: "item"
 				}
 			]
-			title: "欢迎来到&a&d魔法线&f&r"
+			title: "{gto.magic1.quests.13D401048A926A74.title}"
 			x: 2.5d
 			y: 1.0d
 		}
 		{
 			dependencies: ["13D401048A926A74"]
 			description: [
-				"现在我们已经拥有基础花卉,可以通过&9&a花药台&f&r将普通植物转化为功能性产能花!"
+				"{gto.magic1.quests.79BE48D56622542F.description0}"
 				""
-				"要激活&a神秘花&f花瓣的能量,需先向花药台注入&b水&r.可通过&a右键&f使用水桶或直接投掷水桶完成注水."
+				"{gto.magic1.quests.79BE48D56622542F.description1}"
 				""
-				"合成时只需将配方物品投入花药台.&a空手右键&f可取出已放置的物品."
+				"{gto.magic1.quests.79BE48D56622542F.description2}"
 				""
-				"完成首次合成后,20秒内&a&a空手右键&f&r可快速重复上次配方,方便批量制作!"
+				"{gto.magic1.quests.79BE48D56622542F.description3}"
 			]
 			id: "79BE48D56622542F"
 			min_width: 250
@@ -734,13 +748,13 @@
 		{
 			dependencies: ["13D401048A926A74"]
 			description: [
-				"使用&d植物魔法&f的产能花需要&a神秘花&f."
+				"{gto.magic1.quests.371E5E1E435E41AA.description0}"
 				""
-				"获取&a神秘花&f需制作&a花肥&f,将其施用于草方块即可生长出&a神秘花&f,将其施用于石头即可生长出&a神秘蘑菇&f."
+				"{gto.magic1.quests.371E5E1E435E41AA.description1}"
 				""
-				"推荐使用&e灌注室&r直接制作."
+				"{gto.magic1.quests.371E5E1E435E41AA.description2}"
 				""
-				"当你获得了所有&a神秘花&r就可以使用&e附魔装置&r大量生产,你之后需要超超超多的&a神秘花&r."
+				"{gto.magic1.quests.371E5E1E435E41AA.description3}"
 			]
 			hide_dependency_lines: true
 			hide_until_deps_visible: false
@@ -764,7 +778,7 @@
 		}
 		{
 			dependencies: ["7B3FAF5CA4DD217C"]
-			description: ["&c火红莲&r会吸收附近掉落的可燃物品/方块(逐个吸收),通过焚烧这些材料来生成&b魔力&r."]
+			description: ["{gto.magic1.quests.177658CA70DB0C89.description0}"]
 			id: "177658CA70DB0C89"
 			shape: "square"
 			size: 1.5d
@@ -773,16 +787,16 @@
 				item: "botania:endoflame"
 				type: "item"
 			}]
-			title: "使用&c火&r产生魔力"
+			title: "{gto.magic1.quests.177658CA70DB0C89.title}"
 			x: 5.25d
 			y: 6.0d
 		}
 		{
 			dependencies: ["7B3FAF5CA4DD217C"]
 			description: [
-				"这种杂项花朵用于检测你的&a魔力池&f是否处于盈利或亏损状态."
+				"{gto.magic1.quests.0F9DABC15ED589CB.description0}"
 				""
-				"放置&d魔力指示花&r在魔力池旁,观察花色变化:泛红光表示池子正在亏损,泛蓝光则表示有盈余!"
+				"{gto.magic1.quests.0F9DABC15ED589CB.description1}"
 			]
 			hide_dependency_lines: true
 			hide_until_deps_visible: true
@@ -1157,7 +1171,7 @@
 				item: "botania:hopperhock"
 				type: "item"
 			}]
-			title: "这是一个漏斗"
+			title: "{gto.magic1.quests.305EDB583A9380FC.title}"
 			x: 5.25d
 			y: 4.5d
 		}
@@ -1388,7 +1402,7 @@
 		}
 		{
 			dependencies: ["7A359C1F5E041C4F"]
-			description: ["&0&a黑莲花&f&r仅存于宝箱中,可投入非空&a魔力池&f为其注入大量浓缩魔力."]
+			description: ["{gto.magic1.quests.5E2AA5695D1F21D7.description0}"]
 			hide_dependency_lines: true
 			hide_until_deps_visible: true
 			id: "5E2AA5695D1F21D7"
@@ -1400,6 +1414,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"color\": \"green\", \"translate\": \"gto.magic1.quests.5E2AA5695D1F21D7.tasks.490EAAA3703A576F.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -1412,19 +1429,18 @@
 						]
 					}
 				}
-				title: "&a黑莲花&f"
 				type: "item"
 			}]
-			title: "神秘的魔力莲花"
+			title: "{gto.magic1.quests.5E2AA5695D1F21D7.title}"
 			x: 11.75d
 			y: 2.0d
 		}
 		{
 			dependencies: ["205BBDFBCA582E3B"]
 			description: [
-				"&2&a魔力发射器&f&r通过发射&a魔力脉冲&f引导魔力流向."
+				"{gto.magic1.quests.1C48F2612F2FA828.description0}"
 				""
-				"使用&2&a森林法杖&f&r将发射器绑定至方块即可设定脉冲方向.持杖时还能查看魔力缓冲器及&a魔力脉冲&f状态."
+				"{gto.magic1.quests.1C48F2612F2FA828.description1}"
 			]
 			id: "1C48F2612F2FA828"
 			tasks: [{
@@ -1432,20 +1448,20 @@
 				item: "botania:mana_spreader"
 				type: "item"
 			}]
-			title: "魔力传导"
+			title: "{gto.magic1.quests.1C48F2612F2FA828.title}"
 			x: 11.0d
 			y: -0.5d
 		}
 		{
 			dependencies: ["597E4D997A20736D"]
 			description: [
-				"&2&a森林法杖&f&r是&d植物魔法&f的必备工具."
+				"{gto.magic1.quests.205BBDFBCA582E3B.description0}"
 				""
-				"法杖拥有&a绑定&r与&9功能&r双模式:"
+				"{gto.magic1.quests.205BBDFBCA582E3B.description1}"
 				""
-				"&a&a绑定模式&f&r用于连接植物魔法装置,潜行-&a右击&f首个方块/花朵,再次潜行-&a右击&f目标即可建立连接."
+				"{gto.magic1.quests.205BBDFBCA582E3B.description2}"
 				""
-				"&9&a功能模式&f&r可旋转方块,如同扳手."
+				"{gto.magic1.quests.205BBDFBCA582E3B.description3}"
 			]
 			id: "205BBDFBCA582E3B"
 			shape: "hexagon"
@@ -1462,20 +1478,20 @@
 				}
 				type: "item"
 			}]
-			title: "&d植物魔法&f的万用工具"
+			title: "{gto.magic1.quests.205BBDFBCA582E3B.title}"
 			x: 11.0d
 			y: 1.0d
 		}
 		{
 			dependencies: ["7A359C1F5E041C4F"]
 			description: [
-				"&b&a魔力分配器&f&r可将输入魔力脉冲分流至多个&a魔力池&f."
+				"{gto.magic1.quests.2CBBE8EF07B1D3DA.description0}"
 				""
-				"&d火花&r用于定向传输魔力,在&d植物魔法&f进阶中至关重要."
+				"{gto.magic1.quests.2CBBE8EF07B1D3DA.description1}"
 				""
-				"在&a魔力池&f与接收方块上各放置火花,即可\"无线传输\"魔力."
+				"{gto.magic1.quests.2CBBE8EF07B1D3DA.description2}"
 				""
-				"使用&2&a森林法杖&f&r潜行-&a右击&f可移除火花."
+				"{gto.magic1.quests.2CBBE8EF07B1D3DA.description3}"
 			]
 			id: "2CBBE8EF07B1D3DA"
 			shape: "diamond"
@@ -1491,13 +1507,13 @@
 					type: "item"
 				}
 			]
-			title: "魔力存储调控"
+			title: "{gto.magic1.quests.2CBBE8EF07B1D3DA.title}"
 			x: 10.5d
 			y: 4.0d
 		}
 		{
 			dependencies: ["66E12F82F66FB8CE"]
-			description: ["将&d&a炼金催化器&f&r置于&b&a魔力池&f&r下方可开启&9炼金术&r,实现物品转化(如腐肉变皮革)."]
+			description: ["{gto.magic1.quests.32DF4BC46620F952.description0}"]
 			id: "32DF4BC46620F952"
 			shape: "hexagon"
 			tasks: [{
@@ -1511,11 +1527,11 @@
 		{
 			dependencies: ["7A359C1F5E041C4F"]
 			description: [
-				"&9&a魔力石板&f&r是便携式&a魔力池&f!"
+				"{gto.magic1.quests.2162EA0216E27D68.description0}"
 				""
-				"投入池中可充/放魔力,使用&2&a森林法杖&f&r潜行-&a右击&f切换模式."
+				"{gto.magic1.quests.2162EA0216E27D68.description1}"
 				""
-				"注:石板不会消失."
+				"{gto.magic1.quests.2162EA0216E27D68.description2}"
 			]
 			id: "2162EA0216E27D68"
 			shape: "diamond"
@@ -1524,13 +1540,13 @@
 				item: "botania:mana_tablet"
 				type: "item"
 			}]
-			title: "便携式魔力存储"
+			title: "{gto.magic1.quests.2162EA0216E27D68.title}"
 			x: 11.5d
 			y: 4.0d
 		}
 		{
 			dependencies: ["2162EA0216E27D68"]
-			description: ["&9&a魔力之戒&f&r是可佩戴的&a魔力石板&f,&a可装备&f如饰品般使用."]
+			description: ["{gto.magic1.quests.379AC75F99212089.description0}"]
 			id: "379AC75F99212089"
 			shape: "diamond"
 			tasks: [{
@@ -1543,7 +1559,7 @@
 		}
 		{
 			dependencies: ["379AC75F99212089"]
-			description: ["将&a魔力之戒&f与泰拉钢锭合成可升级为&d高阶魔力之戒&f&r,魔力储存容量提升至4倍."]
+			description: ["{gto.magic1.quests.2F01BF021E1BE0A2.description0}"]
 			id: "2F01BF021E1BE0A2"
 			shape: "diamond"
 			tasks: [{
@@ -1557,31 +1573,31 @@
 		{
 			dependencies: ["79BE48D56622542F"]
 			description: [
-				"通过使用&a花药台&f,我们可以制造多种在冒险过程中能提供帮助的花朵,这些花朵分为两大类:&9&a功能花&f&r和&a&a产能花&f&r."
+				"{gto.magic1.quests.7B3FAF5CA4DD217C.description0}"
 				""
-				"&9&a功能花&f&r是辅助日常事务的花卉.例如&7漏斗兰&r会像漏斗一样运作,吸收周围一定范围内的物品.部分&a功能花&f需要消耗&d魔力&r才能运作."
+				"{gto.magic1.quests.7B3FAF5CA4DD217C.description1}"
 				""
-				"&a&a产能花&f&r是通过不同方式产生&d魔力&r的花卉.最常用的产能花是&c火红莲&r,通过消耗附近煤炭等可燃物来生成魔力."
+				"{gto.magic1.quests.7B3FAF5CA4DD217C.description2}"
 				""
-				"在本任务链中,任务图标为&c正方形&r的是&a产能花&f,而&9圆形&r图标代表&a功能花&f.您也可以通过&a植物魔典 &d植物魔法篇&f&r查阅各花朵的具体功能."
+				"{gto.magic1.quests.7B3FAF5CA4DD217C.description3}"
 			]
 			hide_until_deps_visible: false
 			id: "7B3FAF5CA4DD217C"
 			tasks: [{
 				id: "7F362CF1D18C7FB1"
-				title: "&a功能类植物&f"
+				title: "{gto.magic1.quests.7B3FAF5CA4DD217C.tasks.7F362CF1D18C7FB1.title}"
 				type: "checkmark"
 			}]
-			title: "功能花、产能花"
+			title: "{gto.magic1.quests.7B3FAF5CA4DD217C.title}"
 			x: 6.75d
 			y: 4.5d
 		}
 		{
 			dependencies: ["1C48F2612F2FA828"]
 			description: [
-				"将&4红石&r与&2&a魔力发射器&f&r结合可制作&9&a红石魔力发射器&f&r."
+				"{gto.magic1.quests.4C22BA5824662C7E.description0}"
 				""
-				"该装置可通过红石信号控制,仅在接收到红石脉冲时才会发射魔力脉冲."
+				"{gto.magic1.quests.4C22BA5824662C7E.description1}"
 			]
 			id: "4C22BA5824662C7E"
 			optional: true
@@ -2293,9 +2309,9 @@
 		{
 			dependencies: ["3D4D88B8BE881351"]
 			description: [
-				"制作二级符文需消耗5级经验值."
+				"{gto.magic1.quests.63DD7F5A4441ACE7.description0}"
 				""
-				"同时需要&9法师的&a法术典籍&f&r作为合成媒介."
+				"{gto.magic1.quests.63DD7F5A4441ACE7.description1}"
 			]
 			id: "63DD7F5A4441ACE7"
 			shape: "hexagon"
@@ -2303,29 +2319,29 @@
 				id: "15C6E9C02D1FBEC0"
 				type: "checkmark"
 			}]
-			title: "二级符文"
+			title: "{gto.magic1.quests.63DD7F5A4441ACE7.title}"
 			x: 5.5d
 			y: -3.25d
 		}
 		{
 			dependencies: ["3D4D88B8BE881351"]
-			description: ["制作一级符文需消耗3级经验值."]
+			description: ["{gto.magic1.quests.441C0659ED28D935.description0}"]
 			id: "441C0659ED28D935"
 			shape: "hexagon"
 			tasks: [{
 				id: "1CC556A6921208B8"
 				type: "checkmark"
 			}]
-			title: "一级符文"
+			title: "{gto.magic1.quests.441C0659ED28D935.title}"
 			x: 5.5d
 			y: -1.75d
 		}
 		{
 			dependencies: ["3D4D88B8BE881351"]
 			description: [
-				"制作三级符文需消耗10级经验值."
+				"{gto.magic1.quests.6F3602F5600A6221.description0}"
 				""
-				"需使用&e大法师的&a法术典籍&f&r进行合成."
+				"{gto.magic1.quests.6F3602F5600A6221.description1}"
 			]
 			id: "6F3602F5600A6221"
 			shape: "hexagon"
@@ -2333,16 +2349,16 @@
 				id: "65D68BEEB36FC805"
 				type: "checkmark"
 			}]
-			title: "三级符文"
+			title: "{gto.magic1.quests.6F3602F5600A6221.title}"
 			x: 5.5d
 			y: -4.75d
 		}
 		{
 			dependencies: ["58EC47584C773B82"]
 			description: [
-				"当魔灵花完成生长周期后,可用其花瓣制作魔法纤维."
+				"{gto.magic1.quests.542C6D76B579886C.description0}"
 				""
-				"这些纤维用于合成多种物品,包括您的第一套魔法护甲!"
+				"{gto.magic1.quests.542C6D76B579886C.description1}"
 			]
 			id: "542C6D76B579886C"
 			tasks: [{
@@ -2356,11 +2372,11 @@
 		{
 			dependencies: ["18A2FBE2D4133FA2"]
 			description: [
-				"&9&a附魔装置&f&r用于制作模组内各类物品,需消耗源能运作."
+				"{gto.magic1.quests.3D862A3D3F83CA26.description0}"
 				""
-				"该装置为多块结构,需配合&a奥术基座&f进行合成."
+				"{gto.magic1.quests.3D862A3D3F83CA26.description1}"
 				""
-				"首先在地面放置&a奥术核心&f,再将&a附魔装置&f置于其上.最后用&a奥术基座&f环绕装置布置."
+				"{gto.magic1.quests.3D862A3D3F83CA26.description2}"
 			]
 			id: "3D862A3D3F83CA26"
 			shape: "hexagon"
@@ -2377,28 +2393,28 @@
 					type: "item"
 				}
 			]
-			title: "&a附魔装置&f"
+			title: "{gto.magic1.quests.3D862A3D3F83CA26.title}"
 			x: 16.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5C3FF43CF16BCF30"]
 			description: [
-				"&a奥术基座&f是构建&a仪式火盆&f和使用&a附魔装置&f合成物品的必备组件."
+				"{gto.magic1.quests.18A2FBE2D4133FA2.description0}"
 				""
-				"建议先制作8个备用."
+				"{gto.magic1.quests.18A2FBE2D4133FA2.description1}"
 			]
 			id: "18A2FBE2D4133FA2"
 			shape: "hexagon"
 			size: 1.25d
-			subtitle: "神秘工作台"
+			subtitle: "{gto.magic1.quests.18A2FBE2D4133FA2.subtitle}"
 			tasks: [{
 				count: 8L
 				id: "5B80C1EF5D85EA64"
 				item: "ars_nouveau:arcane_pedestal"
 				type: "item"
 			}]
-			title: "&a奥术基座&f"
+			title: "{gto.magic1.quests.18A2FBE2D4133FA2.title}"
 			x: 14.5d
 			y: 0.0d
 		}
@@ -2600,21 +2616,21 @@
 		{
 			dependencies: ["70C5A902C0D26628"]
 			description: [
-				"若想施展更强大的法术,需通过&e&a抄写台&f&r为法术典籍&a解锁&f新符文."
+				"{gto.magic1.quests.3D4D88B8BE881351.description0}"
 				""
-				"符文分为三个等级,每个等级的解锁都需要消耗经验值与特定材料."
+				"{gto.magic1.quests.3D4D88B8BE881351.description1}"
 				""
-				"&a抄写台&f还可用于将法术刻录至&a法术羊皮纸&f.操作方式:将羊皮纸置于台上,手持法术典籍潜行右击台面选择法术."
+				"{gto.magic1.quests.3D4D88B8BE881351.description2}"
 				""
-				"制作符文时,手持典籍右击&a抄写台&f,检索目标符文后点击底部选择按钮.将所需材料右击投入即可合成符文,使用符文即可习得."
+				"{gto.magic1.quests.3D4D88B8BE881351.description3}"
 				""
-				"注:工作台可自动提取周边容器内的材料."
+				"{gto.magic1.quests.3D4D88B8BE881351.description4}"
 			]
 			hide_dependency_lines: true
 			id: "3D4D88B8BE881351"
 			shape: "gear"
 			size: 1.5d
-			subtitle: "法术强化"
+			subtitle: "{gto.magic1.quests.3D4D88B8BE881351.subtitle}"
 			tasks: [{
 				id: "5ADEEEE0C217B20F"
 				item: "ars_nouveau:scribes_table"
@@ -2640,18 +2656,18 @@
 		{
 			dependencies: ["13D401048A926A74"]
 			description: [
-				"要开始使用,你需要先合成一本&e新手法术书&r."
+				"{gto.magic1.quests.64D0E66CB4FBEC82.description0}"
 				""
-				"这是你创建和存储法术的地方."
+				"{gto.magic1.quests.64D0E66CB4FBEC82.description1}"
 				""
-				"按下&9C&r键将打开\"创建法术\"页面.左侧有多个标签页,但主要的3个是:法术创建、&a拾色器&f和使魔."
+				"{gto.magic1.quests.64D0E66CB4FBEC82.description2}"
 				""
-				"该法术书仅允许你创建和使用一级符纹.要制作更强大的法术,你需要升级法术书!"
+				"{gto.magic1.quests.64D0E66CB4FBEC82.description3}"
 			]
 			id: "64D0E66CB4FBEC82"
 			shape: "gear"
 			size: 1.5d
-			subtitle: "第一本法术书"
+			subtitle: "{gto.magic1.quests.64D0E66CB4FBEC82.subtitle}"
 			tasks: [{
 				id: "6988873450238F30"
 				item: "ars_nouveau:novice_spell_book"
@@ -2666,9 +2682,9 @@
 				"425EA283AFEAF3FA"
 			]
 			description: [
-				"这是法术书的进阶升级版!"
+				"{gto.magic1.quests.0D330FAD6C993DBC.description0}"
 				""
-				"将提升总体魔力值与魔力恢复速度,并允许你创建和使用二级符纹."
+				"{gto.magic1.quests.0D330FAD6C993DBC.description1}"
 			]
 			hide_dependency_lines: true
 			id: "0D330FAD6C993DBC"
@@ -2687,9 +2703,9 @@
 				"66E12F82F66FB8CE"
 			]
 			description: [
-				"要制作最终阶法术书,你需要击败&e&a荒野奇美拉&f&r."
+				"{gto.magic1.quests.17D7D34F519F7E5F.description0}"
 				""
-				"这是需要通过&9&a仪式火盆&f&r完成的&a魔法仪式&f."
+				"{gto.magic1.quests.17D7D34F519F7E5F.description1}"
 			]
 			hide_dependency_lines: true
 			id: "17D7D34F519F7E5F"
@@ -2704,11 +2720,11 @@
 		{
 			dependencies: ["18A2FBE2D4133FA2"]
 			description: [
-				"&9&a仪式火盆&f&r用于施放仪式,也可作为装饰.点燃火盆需对其使用光亮法术."
+				"{gto.magic1.quests.457DE8C154641437.description0}"
 				""
-				"进行仪式还需&a奥术基座&f.因存在众多仪式类型,请使用&e破旧笔记&r查阅每种仪式!"
+				"{gto.magic1.quests.457DE8C154641437.description1}"
 				""
-				"手持典籍时在&a仪式台&f按Ctrl键即可操作."
+				"{gto.magic1.quests.457DE8C154641437.description2}"
 			]
 			id: "457DE8C154641437"
 			shape: "hexagon"
@@ -2724,14 +2740,14 @@
 		{
 			dependencies: ["227DBA8836021B0B"]
 			description: [
-				"&9&a药水罐&f&r最多储存100瓶药水.使用空瓶或药水烧瓶可取出."
+				"{gto.magic1.quests.04D9F6587EF8D9B7.description0}"
 				""
-				"小精灵会在自动药水合成时使用这些容器."
+				"{gto.magic1.quests.04D9F6587EF8D9B7.description1}"
 			]
 			id: "04D9F6587EF8D9B7"
 			shape: "hexagon"
 			size: 0.5d
-			subtitle: "存储药水"
+			subtitle: "{gto.magic1.quests.04D9F6587EF8D9B7.subtitle}"
 			tasks: [{
 				id: "7F3D9B9E5E4FD3B8"
 				item: "ars_nouveau:potion_jar"
@@ -2743,15 +2759,15 @@
 		{
 			dependencies: ["70C5A902C0D26628"]
 			description: [
-				"要制作奥术核心合成材料&9&a魔源水晶&f&r,我们'需要先建造&6&a灌注室&f&r."
+				"{gto.magic1.quests.5766C8B9E850C186.description0}"
 				""
-				"&a灌注室&f需消耗源能进行物品灌注.其本身会产生微量源能,也可使用&a魔源罐&f作为能源."
+				"{gto.magic1.quests.5766C8B9E850C186.description1}"
 				""
-				"部分配方还要求在其周围布置&a奥术基座&f."
+				"{gto.magic1.quests.5766C8B9E850C186.description2}"
 			]
 			id: "5766C8B9E850C186"
 			shape: "hexagon"
-			subtitle: "制造 &a魔源水晶&f"
+			subtitle: "{gto.magic1.quests.5766C8B9E850C186.subtitle}"
 			tasks: [{
 				id: "78B5B8F9CE9EC702"
 				item: "ars_nouveau:imbuement_chamber"
@@ -2762,7 +2778,7 @@
 		}
 		{
 			dependencies: ["64D0E66CB4FBEC82"]
-			description: ["为了魔法,我们需要特殊魔法木材!"]
+			description: ["{gto.magic1.quests.33682F4B44950123.description0}"]
 			id: "33682F4B44950123"
 			shape: "hexagon"
 			tasks: [{
@@ -2774,24 +2790,24 @@
 						value: "forge:logs/archwood"
 					}
 				}
-				title: "至高木"
+				title: "{gto.magic1.quests.33682F4B44950123.tasks.163A6E303D6F419D.title}"
 				type: "item"
 			}]
-			title: "至高木"
+			title: "{gto.magic1.quests.33682F4B44950123.title}"
 			x: 7.0d
 			y: 1.0d
 		}
 		{
 			dependencies: ["40BC67BDEE15D1DE"]
 			description: [
-				"在&d新生魔艺&f中,能源称作&9魔源&r."
+				"{gto.magic1.quests.227DBA8836021B0B.description0}"
 				""
-				"初始收集魔源需&a魔源罐&f."
+				"{gto.magic1.quests.227DBA8836021B0B.description1}"
 			]
 			id: "227DBA8836021B0B"
 			shape: "gear"
 			size: 1.5d
-			subtitle: "储存源能"
+			subtitle: "{gto.magic1.quests.227DBA8836021B0B.subtitle}"
 			tasks: [{
 				id: "55AA5FAABC23709E"
 				item: "ars_nouveau:source_jar"
@@ -2831,19 +2847,19 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"利用&a附魔装置&f结构,我们将制作首个种子——&5&a法师之花种子&f&r."
+				"{gto.magic1.quests.58EC47584C773B82.description0}"
 				""
-				"用于培育魔法服饰材料!"
+				"{gto.magic1.quests.58EC47584C773B82.description1}"
 			]
 			id: "58EC47584C773B82"
-			subtitle: "培育魔法"
+			subtitle: "{gto.magic1.quests.58EC47584C773B82.subtitle}"
 			tasks: [{
 				count: 3L
 				id: "6CB12C3C6401287A"
 				item: "ars_nouveau:magebloom_crop"
 				type: "item"
 			}]
-			title: "&a法师之花种子&f"
+			title: "{gto.magic1.quests.58EC47584C773B82.title}"
 			x: 16.5d
 			y: 1.5d
 		}
@@ -2889,11 +2905,11 @@
 		{
 			dependencies: ["227DBA8836021B0B"]
 			description: [
-				"&a火山魔源通道&f通过消耗可燃物生成源能.&a至高木&f可产生额外魔源."
+				"{gto.magic1.quests.19D02325579F2AA8.description0}"
 				""
-				"燃烧过程中会将周边石头转化为熔岩."
+				"{gto.magic1.quests.19D02325579F2AA8.description1}"
 				""
-				"同时生成&a熔岩睡莲&f."
+				"{gto.magic1.quests.19D02325579F2AA8.description2}"
 			]
 			id: "19D02325579F2AA8"
 			shape: "hexagon"
@@ -2909,14 +2925,14 @@
 		{
 			dependencies: ["0E2AD156E5EF263A"]
 			description: [
-				"&a符文粉笔&f用于在地面绘制永久符文.这些符文会对经过的生物施法."
+				"{gto.magic1.quests.151648179684B088.description0}"
 				""
-				"要将法术附着于符文,需用&a抄写台&f将法术铭刻到&e&a法术羊皮纸&f&r上."
+				"{gto.magic1.quests.151648179684B088.description1}"
 				""
-				"注:&a符文&f需要源能驱动."
+				"{gto.magic1.quests.151648179684B088.description2}"
 			]
 			id: "151648179684B088"
-			subtitle: "可布设法术"
+			subtitle: "{gto.magic1.quests.151648179684B088.subtitle}"
 			tasks: [{
 				id: "2E649D2172E6D537"
 				item: {
@@ -3129,15 +3145,15 @@
 		{
 			dependencies: ["64D0E66CB4FBEC82"]
 			description: [
-				"手持法术书时按C键可打开法术创建界面."
+				"{gto.magic1.quests.5CFBA24B3E0CDEDD.description0}"
 				""
-				"每个法术必须包含施法形态.初始拥有三种基础形态:投射型、自身施放型与接触型."
+				"{gto.magic1.quests.5CFBA24B3E0CDEDD.description1}"
 				""
-				"效果部分决定法术生效方式,单个法术最多可叠加9种效果."
+				"{gto.magic1.quests.5CFBA24B3E0CDEDD.description2}"
 				""
-				"新手阶段可使用伤害与破坏效果."
+				"{gto.magic1.quests.5CFBA24B3E0CDEDD.description3}"
 				""
-				"选择形态与效果组合,命名后即可创建新法术."
+				"{gto.magic1.quests.5CFBA24B3E0CDEDD.description4}"
 			]
 			icon: {
 				Count: 1
@@ -3147,7 +3163,7 @@
 			id: "5CFBA24B3E0CDEDD"
 			tasks: [{
 				id: "1B916AE67F84E6D7"
-				title: "创建你的第一个法术"
+				title: "{gto.magic1.quests.5CFBA24B3E0CDEDD.tasks.1B916AE67F84E6D7.title}"
 				type: "checkmark"
 			}]
 			x: 5.25d
@@ -3156,9 +3172,9 @@
 		{
 			dependencies: ["64D0E66CB4FBEC82"]
 			description: [
-				"屏幕左下方的能量条代表你的魔力池!"
+				"{gto.magic1.quests.6B511C8B572E8940.description0}"
 				""
-				"随着模组进程,可通过多种方式提升魔力上限或施法效率.升级法术书也能增强魔力!"
+				"{gto.magic1.quests.6B511C8B572E8940.description1}"
 			]
 			icon: {
 				Count: 1
@@ -3168,10 +3184,10 @@
 				}
 			}
 			id: "6B511C8B572E8940"
-			subtitle: "&a魔能&f"
+			subtitle: "{gto.magic1.quests.6B511C8B572E8940.subtitle}"
 			tasks: [{
 				id: "01FD75641E5EA5E4"
-				title: "魔力"
+				title: "{gto.magic1.quests.6B511C8B572E8940.tasks.01FD75641E5EA5E4.title}"
 				type: "checkmark"
 			}]
 			x: 4.25d
@@ -3179,7 +3195,7 @@
 		}
 		{
 			dependencies: ["5766C8B9E850C186"]
-			description: ["制作&a魔源水晶&f需将&a猫眼石&r或&a橄榄石&f放入&a灌注室&f,经过转化即可获得!"]
+			description: ["{gto.magic1.quests.40BC67BDEE15D1DE.description0}"]
 			id: "40BC67BDEE15D1DE"
 			shape: "hexagon"
 			size: 1.0d
@@ -3189,7 +3205,7 @@
 				item: "ars_nouveau:source_gem"
 				type: "item"
 			}]
-			title: "&5&a魔源水晶&f"
+			title: "{gto.magic1.quests.40BC67BDEE15D1DE.title}"
 			x: 12.75d
 			y: -2.0d
 		}
@@ -3198,7 +3214,7 @@
 			id: "295C77EEC89000FC"
 			shape: "hexagon"
 			size: 0.5d
-			subtitle: "通过生物死亡和动物繁殖生成魔源"
+			subtitle: "{gto.magic1.quests.295C77EEC89000FC.subtitle}"
 			tasks: [{
 				id: "33072A37F4A28A77"
 				item: "ars_nouveau:vitalic_sourcelink"
@@ -3210,14 +3226,14 @@
 		{
 			dependencies: ["04D9F6587EF8D9B7"]
 			description: [
-				"&9&a炼金魔源通道&f&r可从相邻药水罐中提取源力."
+				"{gto.magic1.quests.41A0BE357C8A74E1.description0}"
 				""
-				"提取量根据药水种类与炼制复杂度而异."
+				"{gto.magic1.quests.41A0BE357C8A74E1.description1}"
 			]
 			id: "41A0BE357C8A74E1"
 			shape: "hexagon"
 			size: 0.5d
-			subtitle: "从药水得到魔源"
+			subtitle: "{gto.magic1.quests.41A0BE357C8A74E1.subtitle}"
 			tasks: [{
 				id: "2D08E66F6D607676"
 				item: "ars_nouveau:alchemical_sourcelink"
@@ -3231,7 +3247,7 @@
 			id: "77145113CD5B26FB"
 			shape: "hexagon"
 			size: 0.5d
-			subtitle: "通过食物获取魔源"
+			subtitle: "{gto.magic1.quests.77145113CD5B26FB.subtitle}"
 			tasks: [{
 				id: "3F5621FA53258210"
 				item: "ars_nouveau:mycelial_sourcelink"
@@ -3243,14 +3259,14 @@
 		{
 			dependencies: ["227DBA8836021B0B"]
 			description: [
-				"放置于生长中的植物或树苗附近可产生魔源.至高木提供额外魔源!"
+				"{gto.magic1.quests.2D0CF18C8B2ABB7D.description0}"
 				""
-				"注:骨粉催生不产生魔源."
+				"{gto.magic1.quests.2D0CF18C8B2ABB7D.description1}"
 			]
 			id: "2D0CF18C8B2ABB7D"
 			shape: "hexagon"
 			size: 0.5d
-			subtitle: "利用植物生长生产魔源"
+			subtitle: "{gto.magic1.quests.2D0CF18C8B2ABB7D.subtitle}"
 			tasks: [{
 				id: "7CEAACDBB77206CC"
 				item: "ars_nouveau:agronomic_sourcelink"
@@ -3273,7 +3289,7 @@
 		}
 		{
 			dependencies: ["542C6D76B579886C"]
-			description: ["需配合&a抄写台&f进行法术铭刻"]
+			description: ["{gto.magic1.quests.0E2AD156E5EF263A.description0}"]
 			id: "0E2AD156E5EF263A"
 			tasks: [{
 				id: "5D09025968ED4E34"
@@ -3289,7 +3305,7 @@
 		}
 		{
 			dependencies: ["3D862A3D3F83CA26"]
-			description: ["&a支配之杖&f用于操控世界中遭遇的生物!每类生物对法杖反应各异,请务必查阅破旧笔记!"]
+			description: ["{gto.magic1.quests.1D86B2E553503E53.description0}"]
 			id: "1D86B2E553503E53"
 			shape: "rsquare"
 			size: 0.5d
@@ -3298,18 +3314,18 @@
 				item: "ars_nouveau:dominion_wand"
 				type: "item"
 			}]
-			title: "召唤辅助!"
+			title: "{gto.magic1.quests.1D86B2E553503E53.title}"
 			x: 16.5d
 			y: -2.5d
 		}
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"&9&a巫师之剑&f&r允许附加接触类法术."
+				"{gto.magic1.quests.14DB8A515CA50932.description0}"
 				""
-				"剑上所有法术的末位效果将获得1级增幅强化."
+				"{gto.magic1.quests.14DB8A515CA50932.description1}"
 				""
-				"通过&a抄写台&f铭刻法术时,请勿使用形态符."
+				"{gto.magic1.quests.14DB8A515CA50932.description2}"
 			]
 			id: "14DB8A515CA50932"
 			shape: "diamond"
@@ -3331,9 +3347,9 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"格挡伤害时,&9&a巫师之盾&f&r将赋予使用者短时效的&a魔力再生&f与&a法术伤害提升&f."
+				"{gto.magic1.quests.3182E8AF755104E4.description0}"
 				""
-				"此外,盾牌会持续消耗佩戴者魔力进行自我修复."
+				"{gto.magic1.quests.3182E8AF755104E4.description1}"
 			]
 			id: "3182E8AF755104E4"
 			shape: "diamond"
@@ -3355,11 +3371,11 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"&9&a巫师之镜&f&r使用时可触发自身法术."
+				"{gto.magic1.quests.632BC46928CC9A8C.description0}"
 				""
-				"通过此镜施放的法术耗能降低且持续时间延长."
+				"{gto.magic1.quests.632BC46928CC9A8C.description1}"
 				""
-				"通过抄写台铭刻时,请勿使用形态符."
+				"{gto.magic1.quests.632BC46928CC9A8C.description2}"
 			]
 			id: "632BC46928CC9A8C"
 			shape: "diamond"
@@ -3379,13 +3395,13 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"此弓可通过&a抄写台&f铭刻法术."
+				"{gto.magic1.quests.51162B9185A45BB1.description0}"
 				""
-				"消耗魔力将箭矢转化为&a法术箭矢&f,命中目标后触发铭刻法术."
+				"{gto.magic1.quests.51162B9185A45BB1.description1}"
 				""
-				"若无箭矢,将发射零伤害法术箭；魔力不足时发射普通箭矢."
+				"{gto.magic1.quests.51162B9185A45BB1.description2}"
 				""
-				"&9&a巫师之弓&f&r还可使用特殊强化箭矢提升法术威能."
+				"{gto.magic1.quests.51162B9185A45BB1.description3}"
 			]
 			id: "51162B9185A45BB1"
 			shape: "diamond"
@@ -3405,13 +3421,13 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"&9&a光之瓶&f&r召唤环绕使用者的悬浮光源."
+				"{gto.magic1.quests.6DAA82B5F94AF9F8.description0}"
 				""
-				"&e&a湮灭之瓶&f&r以消耗魔力为代价销毁拾取物品(可设置过滤)."
+				"{gto.magic1.quests.6DAA82B5F94AF9F8.description1}"
 				""
-				"配置湮灭物品:副手持物点击瓶体,或将瓶置于&a抄写台&f后放置物品."
+				"{gto.magic1.quests.6DAA82B5F94AF9F8.description2}"
 				""
-				"需置于快捷栏生效."
+				"{gto.magic1.quests.6DAA82B5F94AF9F8.description3}"
 			]
 			id: "6DAA82B5F94AF9F8"
 			shape: "diamond"
@@ -3433,7 +3449,7 @@
 		}
 		{
 			dependencies: ["3D862A3D3F83CA26"]
-			description: ["&a降耗戒指&f可小幅提升魔力上限与恢复速度,同时降低法术施放总消耗."]
+			description: ["{gto.magic1.quests.0A1ABE9CF7740AAA.description0}"]
 			id: "0A1ABE9CF7740AAA"
 			shape: "diamond"
 			size: 0.5d
@@ -3454,7 +3470,7 @@
 		}
 		{
 			dependencies: ["3D862A3D3F83CA26"]
-			description: ["此腰带可随机赋予短期增益药水效果,效果强度存在波动."]
+			description: ["{gto.magic1.quests.088FCB5267CB7A89.description0}"]
 			id: "088FCB5267CB7A89"
 			shape: "diamond"
 			size: 0.5d
@@ -3469,9 +3485,9 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"你是否想过走到哪里都能悬浮移动？"
+				"{gto.magic1.quests.3FD702B5AB006402.description0}"
 				""
-				"这条腰带赋予你浮空能力.激活方式:在空中潜行(坠落或跳跃时均可)"
+				"{gto.magic1.quests.3FD702B5AB006402.description1}"
 			]
 			id: "3FD702B5AB006402"
 			shape: "diamond"
@@ -3487,9 +3503,9 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"&9&a魔力提升护身符&f&r可增加最大魔力值."
+				"{gto.magic1.quests.6A1C0B17B22CE50F.description0}"
 				""
-				"&e&a魔力再生护身符&f&r可提升魔力恢复速度."
+				"{gto.magic1.quests.6A1C0B17B22CE50F.description1}"
 			]
 			id: "6A1C0B17B22CE50F"
 			shape: "diamond"
@@ -3506,18 +3522,18 @@
 					type: "item"
 				}
 			]
-			title: "&a护符&f"
+			title: "{gto.magic1.quests.6A1C0B17B22CE50F.title}"
 			x: 16.25d
 			y: -1.25d
 		}
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			description: [
-				"&9施法者魔杖&r仅能铭刻单个法术,需通过&a抄写台&f进行铭文刻录."
+				"{gto.magic1.quests.111649D7E16D869F.description0}"
 				""
-				"魔杖法术必须从投射物>加速开始,且必须刻录没有其他释放方式(如触碰、自身等)的法术."
+				"{gto.magic1.quests.111649D7E16D869F.description1}"
 				""
-				"此方式可突破10个法术的上限.若想使用破坏术,直接单独刻录破坏法术即可."
+				"{gto.magic1.quests.111649D7E16D869F.description2}"
 			]
 			id: "111649D7E16D869F"
 			shape: "diamond"
@@ -3536,7 +3552,7 @@
 		}
 		{
 			dependencies: ["4E02DC8A474A4A2F"]
-			description: ["使用&b&a白雏菊&f&r将泥土转化为活土!"]
+			description: ["{gto.magic1.quests.271653DEE9363B28.description0}"]
 			id: "271653DEE9363B28"
 			tasks: [{
 				id: "148EFF5C5C6B07B2"
@@ -3552,7 +3568,7 @@
 				"597E4D997A20736D"
 				"271653DEE9363B28"
 			]
-			description: ["将&e 活石&r &e活木&r &e活土&r 粉碎后与钢粉混合 得到 &a活铁&r (钢?)"]
+			description: ["{gto.magic1.quests.425EA283AFEAF3FA.description0}"]
 			id: "425EA283AFEAF3FA"
 			tasks: [{
 				id: "61BB39CC57FD3C16"
@@ -3577,7 +3593,7 @@
 		{
 			dependencies: ["3D862A3D3F83CA26"]
 			dependency_requirement: "one_completed"
-			description: ["你可以使用 &5锯 &r来采集冰块"]
+			description: ["{gto.magic1.quests.5D49D4B0C5EA1F81.description0}"]
 			id: "5D49D4B0C5EA1F81"
 			shape: "circle"
 			tasks: [{
@@ -3593,7 +3609,7 @@
 			hide_dependency_lines: true
 			id: "16CE6D6560F6B36F"
 			size: 0.7d
-			subtitle: "有什么用呢"
+			subtitle: "{gto.magic1.quests.16CE6D6560F6B36F.subtitle}"
 			tasks: [{
 				id: "6D4FA9EEEAC68674"
 				item: "gtocore:colorful_mystical_flower"
@@ -3619,13 +3635,13 @@
 				"2A5BA479E707034B"
 			]
 			description: [
-				"&9符文&r是&d植物魔法&f中众多高阶合成配方的重要组件,需在&a符文祭坛&f上制作."
+				"{gto.magic1.quests.0B61448F01656C1D.description0}"
 				""
-				"使用符文祭坛时,首先将所需符文的材料放置其上.可通过&a右键点击&f或直接投掷物品完成.祭坛还需魔力供应,请确保连接一台接收魔力的&a魔力发射器&f."
+				"{gto.magic1.quests.0B61448F01656C1D.description1}"
 				""
-				"放置完材料后,手持法杖悬停于祭坛上方可查看合成进度.完成后将活石投入祭坛,用法杖收取符文."
+				"{gto.magic1.quests.0B61448F01656C1D.description2}"
 				""
-				"注意:&a符文祭坛&f配方中使用的符文部分作为催化剂不会被消耗.类似&a花药台&f,配方完成后空手右键点击祭坛可自动填充上次配方所需物品."
+				"{gto.magic1.quests.0B61448F01656C1D.description3}"
 			]
 			id: "0B61448F01656C1D"
 			shape: "gear"
@@ -3642,7 +3658,7 @@
 			dependencies: ["66E12F82F66FB8CE"]
 			id: "31BC72F2F45E70F3"
 			shape: "diamond"
-			subtitle: "多方块魔力池"
+			subtitle: "{gto.magic1.quests.31BC72F2F45E70F3.subtitle}"
 			tasks: [{
 				id: "6B9EEFC2E7348371"
 				item: "gtocore:mana_infuser"
@@ -3653,7 +3669,7 @@
 		}
 		{
 			dependencies: ["7B3FAF5CA4DD217C"]
-			description: ["如果你已经有光伏电站，打开UI放入一组太阳花，你就可以使用它来简易快速地获取魔力！"]
+			description: ["{gto.magic1.quests.60778D26C539B172.description0}"]
 			id: "60778D26C539B172"
 			size: 1.5d
 			tasks: [{
@@ -3668,13 +3684,13 @@
 		{
 			dependencies: ["2633770BFCC25545"]
 			description: [
-				"用于记录一个传送点进行永久传送，可用于跨维度传送(你也可以用其他办法)"
+				"{gto.magic1.quests.5D60FFFB4D2F55F3.description0}"
 				""
-				"你还可以制作折跃传送门作为一个长期可用的传送门"
+				"{gto.magic1.quests.5D60FFFB4D2F55F3.description1}"
 			]
 			id: "5D60FFFB4D2F55F3"
 			optional: true
-			subtitle: "魔法的跨维度传送"
+			subtitle: "{gto.magic1.quests.5D60FFFB4D2F55F3.subtitle}"
 			tasks: [{
 				id: "53E13F05DA3E7C65"
 				item: {
@@ -4081,10 +4097,10 @@
 				"2A5BA479E707034B"
 			]
 			description: [
-				"请注意安全。"
-				"不建议在家中启用这个仪式。"
+				"{gto.magic1.quests.13ED9023E7486BCD.description0}"
+				"{gto.magic1.quests.13ED9023E7486BCD.description1}"
 				""
-				"可以在仪式中添加果实以修改陨石的中心位置。"
+				"{gto.magic1.quests.13ED9023E7486BCD.description2}"
 				"{image:arsmeteorites:textures/gui/direction.png width:100 height:100 align:center}"
 			]
 			hide_dependency_lines: true
@@ -4104,7 +4120,7 @@
 				"1C48F2612F2FA828"
 				"1EF7664F5D8C5FF1"
 			]
-			description: ["快一些"]
+			description: ["{gto.magic1.quests.7B4B9EF58B09982A.description0}"]
 			id: "7B4B9EF58B09982A"
 			optional: true
 			shape: "diamond"
@@ -4121,7 +4137,7 @@
 				"1C48F2612F2FA828"
 				"0331107259F7B68C"
 			]
-			description: ["更快一些"]
+			description: ["{gto.magic1.quests.3B73F411A1BCBA51.description0}"]
 			id: "3B73F411A1BCBA51"
 			optional: true
 			shape: "diamond"
@@ -4139,7 +4155,7 @@
 				"2A5BA479E707034B"
 				"3D862A3D3F83CA26"
 			]
-			description: ["多方块 &5 灌注室  附魔核心&r"]
+			description: ["{gto.magic1.quests.4616B3E583B430A0.description0}"]
 			hide_dependency_lines: true
 			id: "4616B3E583B430A0"
 			shape: "diamond"
@@ -4175,11 +4191,11 @@
 		}
 		{
 			dependencies: ["16CE6D6560F6B36F"]
-			description: ["炼药锅的概率机制是一个复杂的函数，不过你只需要几次持续的配方运作就能获得溶剂"]
+			description: ["{gto.magic1.quests.2AB5A33EC30AEA86.description0}"]
 			hide_dependency_lines: true
 			icon: "gtocore:fractal_petal_solvent_bucket"
 			id: "2AB5A33EC30AEA86"
-			subtitle: "并不是0.1%"
+			subtitle: "{gto.magic1.quests.2AB5A33EC30AEA86.subtitle}"
 			tasks: [
 				{
 					id: "45D039ED5F5FAF15"
@@ -4197,7 +4213,11 @@
 		}
 		{
 			dependencies: ["45C8A2DF9C0E5473"]
-			description: ["如何你真的找不到矿脉，可以采用异构花加活石转化"]
+			description: [
+				"{gto.magic1.quests.3D6CC306F06FEF34.description0}"
+				""
+				"{gto.magic1.quests.3D6CC306F06FEF34.description1}"
+			]
 			id: "3D6CC306F06FEF34"
 			tasks: [
 				{
@@ -4208,30 +4228,35 @@
 				{
 					id: "6BA0BD15906BDFF2"
 					item: "gtocore:raw_gnome_crystal"
+					optional_task: true
 					type: "item"
 				}
 				{
 					id: "459FF8B2B3361B28"
 					item: "gtocore:raw_sylph_crystal"
+					optional_task: true
 					type: "item"
 				}
 				{
 					id: "6027756CDC966D45"
 					item: "gtocore:raw_undine_crystal"
+					optional_task: true
 					type: "item"
 				}
 				{
 					id: "1EA32F5B250C05EB"
 					item: "gtocore:raw_salamander_crystal"
+					optional_task: true
 					type: "item"
 				}
 			]
-			title: "元素魔晶"
+			title: "{gto.magic1.quests.3D6CC306F06FEF34.title}"
 			x: 8.5d
 			y: -4.5d
 		}
 		{
 			dependencies: ["3D6CC306F06FEF34"]
+			description: ["{gto.magic1.quests.171A10E6B65F087D.description0}"]
 			id: "171A10E6B65F087D"
 			tasks: [
 				{
@@ -4242,25 +4267,29 @@
 				{
 					id: "021B07B6A0321A72"
 					item: "gtocore:gnome_crystal_dust"
+					optional_task: true
 					type: "item"
 				}
 				{
 					id: "556A7861D41AC23C"
 					item: "gtocore:sylph_crystal_dust"
+					optional_task: true
 					type: "item"
 				}
 				{
 					id: "0AFB45BC07FE5647"
 					item: "gtocore:undine_crystal_dust"
+					optional_task: true
 					type: "item"
 				}
 				{
 					id: "012CDB15C03767F8"
 					item: "gtocore:salamander_crystal_dust"
+					optional_task: true
 					type: "item"
 				}
 			]
-			title: "魔晶粉"
+			title: "{gto.magic1.quests.171A10E6B65F087D.title}"
 			x: 10.0d
 			y: -4.5d
 		}
@@ -4269,7 +4298,7 @@
 				"171A10E6B65F087D"
 				"2AB5A33EC30AEA86"
 			]
-			description: ["以太蒸汽你会用到很多"]
+			description: ["{gto.magic1.quests.4E9804ED6DE64BDF.description0}"]
 			icon: "gtocore:aether_bucket"
 			id: "4E9804ED6DE64BDF"
 			tasks: [
@@ -4308,7 +4337,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "元素蒸汽们"
+			title: "{gto.magic1.quests.4E9804ED6DE64BDF.title}"
 			x: 11.0d
 			y: -3.5d
 		}
@@ -4318,9 +4347,9 @@
 				"3D862A3D3F83CA26"
 			]
 			description: [
-				"合成操纵之精华即可完成此任务"
+				"{gto.magic1.quests.2A5BA479E707034B.description0}"
 				""
-				"&o&7这并非是符文祭坛的合成材料，但它们会在下个阶段用到，所以我仍要求你在进入下个阶段前完成此任务"
+				"{gto.magic1.quests.2A5BA479E707034B.description1}"
 			]
 			hide_dependency_lines: true
 			id: "2A5BA479E707034B"
@@ -4367,7 +4396,7 @@
 					type: "item"
 				}
 			]
-			title: "各种精华们"
+			title: "{gto.magic1.quests.2A5BA479E707034B.title}"
 			x: 18.0d
 			y: -1.0d
 		}
@@ -4413,44 +4442,44 @@
 					type: "checkmark"
 				}
 			]
-			title: "&5荒野循环&r  更多的 &5 荒野供物&r"
+			title: "{gto.magic1.quests.4CD0D7F570CCE809.title}"
 			x: 15.5d
 			y: 5.5d
 		}
 		{
 			dependencies: ["502826CBF91585C1"]
-			description: ["[\"末地缺少氧气，你需要穿戴\", { \"text\": \"航天套装\", \"underlined\": \"true\",\"color\":\"yellow\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1F971C770E451FFE\" } },\"或者更高级的宇航套装才能在末地存活，否则将一直受到窒息伤害\" ]"]
+			description: ["[\"\", {\"translate\": \"gto.magic1.quests.3100458952FC0673.description0.rich_text0\"}, {\"underlined\": \"True\", \"color\": \"yellow\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1F971C770E451FFE\"}, \"translate\": \"gto.magic1.quests.3100458952FC0673.description0.rich_text1\"}, {\"translate\": \"gto.magic1.quests.3100458952FC0673.description0.rich_text2\"}]"]
 			id: "3100458952FC0673"
-			subtitle: "找到十二颗不同的眼睛打开末地之门"
+			subtitle: "{gto.magic1.quests.3100458952FC0673.subtitle}"
 			tasks: [{
 				dimension: "minecraft:the_end"
 				id: "722C0D5868FD8D65"
 				type: "dimension"
 			}]
-			title: "前往末地"
+			title: "{gto.magic1.quests.3100458952FC0673.title}"
 			x: 16.5d
 			y: -4.5d
 		}
 		{
 			description: [
-				"远古之眼（Old Eye）- 在沙漠神庙中找到。"
-				"下界之眼（Nether Eye）- 在下界要塞里找到。"
-				"寒冰之眼（Cold Eye）- 在雪屋中找到。"
-				"无赖之眼（Rogue Eye）- 在丛林神殿中找到。"
-				"漆黑之眼（Black Eye）- 从埋藏的箱子中找到。"
-				"魔力之眼（Magical Eye）- 唤魔者掉落。从林地府邸的箱子中找到。"
-				"迷失之眼（Lost Eye）- 从废弃矿洞中找到。"
-				"腐化之眼（Corrupted Eye）- 从掠夺者前哨站中找到。"
-				"凋零之眼（Wither Eye）- 凋灵掉落。"
-				"守卫者之眼（Guardian Eye）- 远古守卫者掉落。"
-				"女巫之眼（Witch Eye）- 使用原版末影之眼与巫师之瞳合成。"
-				"诅咒之眼（Cursed Eye）-  &e需要前往下界&r，在下界堡垒宝箱中找到。"
-				"异域之眼（Exotic Eye）- 使用水产物品制作。"
-				"邪恶之眼（Evil Eye）- 从大师级牧师村民手中购买。"
-				"神秘之眼（Cryptic Eye）- 在附魔时有小概率获得，也可灌注获得。"
-				"亡灵之眼（Undead Eye） - 使用亡灵物品合成，合成所需的不死灵魂需要击杀骷髅马获得。&o&7骷髅马雨天极小概率生成，或植物魔法的骷髅病毒。"
+				"{gto.magic1.quests.502826CBF91585C1.description0}"
+				"{gto.magic1.quests.502826CBF91585C1.description1}"
+				"{gto.magic1.quests.502826CBF91585C1.description2}"
+				"{gto.magic1.quests.502826CBF91585C1.description3}"
+				"{gto.magic1.quests.502826CBF91585C1.description4}"
+				"{gto.magic1.quests.502826CBF91585C1.description5}"
+				"{gto.magic1.quests.502826CBF91585C1.description6}"
+				"{gto.magic1.quests.502826CBF91585C1.description7}"
+				"{gto.magic1.quests.502826CBF91585C1.description8}"
+				"{gto.magic1.quests.502826CBF91585C1.description9}"
+				"{gto.magic1.quests.502826CBF91585C1.description10}"
+				"{gto.magic1.quests.502826CBF91585C1.description11}"
+				"{gto.magic1.quests.502826CBF91585C1.description12}"
+				"{gto.magic1.quests.502826CBF91585C1.description13}"
+				"{gto.magic1.quests.502826CBF91585C1.description14}"
+				"{gto.magic1.quests.502826CBF91585C1.description15}"
 				""
-				"以上一共&b16个&r眼睛，收集&b12个&r即可打开末地门。"
+				"{gto.magic1.quests.502826CBF91585C1.description16}"
 			]
 			id: "502826CBF91585C1"
 			min_width: 250
@@ -4462,6 +4491,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.magic1.quests.502826CBF91585C1.tasks.34780BF2AE9956AA.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -4578,10 +4610,9 @@
 						]
 					}
 				}
-				title: "任意眼睛"
 				type: "item"
 			}]
-			title: "末地：创世"
+			title: "{gto.magic1.quests.502826CBF91585C1.title}"
 			x: 15.0d
 			y: -4.5d
 		}
@@ -4589,16 +4620,16 @@
 			dependencies: ["3100458952FC0673"]
 			dependency_requirement: "one_completed"
 			description: [
-				"在末地用玻璃瓶右键获得。"
-				"右键丢到石头上，使得以落地点为中心的 9 x 9 x 5 范围内的石头变成末地石。"
-				"一个瓶装末地空气最多可以转化64个石头。"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description0}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description1}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description2}"
 				""
-				"但是如果你还无法前往末地。"
-				"你可以使用召唤之精华合成末地石。"
-				"白雏菊在末地石转换为深板岩圆石后，"
-				"会升起一小团的末地空气云团，"
-				"手持玻璃瓶可以被收集为一个瓶装末地空气。"
-				"也可以使用内部装有空玻璃瓶的发射器来收集。"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description3}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description4}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description5}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description6}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description7}"
+				"{gto.magic1.quests.6BE534E3FB9B483B.description8}"
 			]
 			id: "6BE534E3FB9B483B"
 			tasks: [{
@@ -4646,7 +4677,7 @@
 		{
 			dependencies: ["7F9379EC7D4ACF06"]
 			id: "47D9DC0A761A077C"
-			subtitle: "&7你需要天马行空般的想象力"
+			subtitle: "{gto.magic1.quests.47D9DC0A761A077C.subtitle}"
 			tasks: [{
 				id: "0045436FD323CAD3"
 				item: "gtocore:lv_mana_machine_hull"
@@ -4676,7 +4707,7 @@
 		}
 		{
 			dependencies: ["70C5A902C0D26628"]
-			description: ["可以存储经验，贴上存储总线即可连入ME网络"]
+			description: ["{gto.magic1.quests.1A738965BDCBFD19.description0}"]
 			id: "1A738965BDCBFD19"
 			tasks: [{
 				id: "64709B773759CA78"
@@ -4706,26 +4737,33 @@
 			y: 5.5d
 		}
 		{
-			description: ["恶魔南瓜头下面放两个铁栏杆可以召唤必掉烈焰粉的烈焰人"]
+			description: ["{gto.magic1.quests.34D3EA68903F3879.description0}"]
 			id: "34D3EA68903F3879"
+			rewards: [{
+				count: 4
+				id: "467D7FF4428EF77F"
+				item: "minecraft:blaze_powder"
+				type: "item"
+			}]
+			shape: "hexagon"
 			tasks: [
-				{
-					id: "1E218809AA6D8DF5"
-					item: "minecraft:blaze_powder"
-					type: "item"
-				}
 				{
 					id: "7D3F1703F2F2BB99"
 					item: "botania:fel_pumpkin"
 					type: "item"
 				}
+				{
+					id: "35A6CAC1346BE107"
+					item: "minecraft:blaze_powder"
+					type: "item"
+				}
 			]
-			x: 7.0d
-			y: 2.0d
+			x: 1.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["70C5A902C0D26628"]
-			description: ["它可以用来运输魔力或魔源，&e并可在两者间自由转换&r"]
+			description: ["{gto.magic1.quests.7DB4B6390DB628FF.description0}"]
 			id: "7DB4B6390DB628FF"
 			rewards: [{
 				id: "790703426DBDB4B5"
@@ -4733,14 +4771,44 @@
 				type: "item"
 			}]
 			tasks: [{
-				id: "79F66F0F62F7A756"
-				item: "gtocore:normal_mana_pipe"
+				id: "1233381D7E7F9C78"
+				item: {
+					Count: 1
+					id: "itemfilters:or"
+					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.magic1.quests.7DB4B6390DB628FF.tasks.1233381D7E7F9C78.name\"}"
+						}
+						items: [
+							{
+								Count: 1b
+								id: "gtocore:manasteel_mana_pipe"
+							}
+							{
+								Count: 1b
+								id: "gtocore:terrasteel_mana_pipe"
+							}
+							{
+								Count: 1b
+								id: "gtocore:elementium_mana_pipe"
+							}
+							{
+								Count: 1b
+								id: "gtocore:alfsteel_mana_pipe"
+							}
+							{
+								Count: 1b
+								id: "gtocore:gaiasteel_mana_pipe"
+							}
+						]
+					}
+				}
 				type: "item"
 			}]
 			x: 13.6d
 			y: 0.94d
 		}
 	]
-	subtitle: ["从百花园走到符文祭坛"]
-	title: "魔力导论"
+	subtitle: ["{gto.magic1.subtitle0}"]
+	title: "{gto.magic1.title}"
 }

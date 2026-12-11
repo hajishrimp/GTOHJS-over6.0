@@ -141,15 +141,15 @@
 		{
 			dependencies: ["459F5A53179FAC2A"]
 			description: [
-				"探索&e猪灵堡垒&r和&e地牢&r（如锻造厂）有概率获取下界合金锭...不过显然你不会满足"
+				"{gto.uhv.quests.25930ED6EFD93F8B.description0}"
 				""
-				"好消息是，你可以使用中子活化器来制作&6下界合金粉&r！用远古残骸直接制作的&a动能消耗&r远不是你现在所能承受的，你应当选择&e碎片&r配方"
+				"{gto.uhv.quests.25930ED6EFD93F8B.description1}"
 				""
-				"&o&7使用陨星之板能获得很多下界合金块，你也可以选择坠个大的然后慢慢挖"
+				"{gto.uhv.quests.25930ED6EFD93F8B.description2}"
 			]
 			hide_dependency_lines: true
 			id: "25930ED6EFD93F8B"
-			subtitle: "并没有原版那么简单！"
+			subtitle: "{gto.uhv.quests.25930ED6EFD93F8B.subtitle}"
 			tasks: [{
 				id: "42A72249D671B3D2"
 				item: "minecraft:netherite_ingot"
@@ -161,12 +161,12 @@
 		{
 			dependencies: ["25930ED6EFD93F8B"]
 			description: [
-				"很可惜... 你只能暂时用下界合金块去合成！"
+				"{gto.uhv.quests.6E9E73D8F464EF08.description0}"
 				""
-				"&o&7超导电磁工厂可以使用双UHV能源仓到达UEV电压来大幅降低造价"
+				"{gto.uhv.quests.6E9E73D8F464EF08.description1}"
 			]
 			id: "6E9E73D8F464EF08"
-			subtitle: "电压！电压！"
+			subtitle: "{gto.uhv.quests.6E9E73D8F464EF08.subtitle}"
 			tasks: [{
 				id: "6A8C6DC7A6DEF1E0"
 				item: "gtocore:energetic_netherite_dust"
@@ -182,7 +182,7 @@
 				"2F3D8DD85C6D4F74"
 				"1550CA9D8E6B1042"
 			]
-			description: ["啊哈，升压也不是什么麻烦事！"]
+			description: ["{gto.uhv.quests.208F73ECE425E473.description0}"]
 			id: "208F73ECE425E473"
 			shape: "hexagon"
 			tasks: [{
@@ -198,7 +198,7 @@
 			id: "4C998EF199E7C5D0"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "蓝莓甜甜圈"
+			subtitle: "{gto.uhv.quests.4C998EF199E7C5D0.subtitle}"
 			tasks: [{
 				id: "07871F425DC0612C"
 				item: "gtocore:uhv_fusion_reactor"
@@ -228,9 +228,9 @@
 		}
 		{
 			dependencies: ["3FC0E3B6916ADE1B"]
-			description: ["UEV阶段的主要材料"]
+			description: ["{gto.uhv.quests.4DC386826E075D1E.description0}"]
 			id: "4DC386826E075D1E"
-			subtitle: "无法想象的物质"
+			subtitle: "{gto.uhv.quests.4DC386826E075D1E.subtitle}"
 			tasks: [{
 				id: "263D6533BE0D4E20"
 				item: "gtocore:quantanium_ingot"
@@ -242,7 +242,7 @@
 		{
 			dependencies: ["6701A941910A618C"]
 			id: "549A7D66F1D4875F"
-			subtitle: "熟悉的五人组"
+			subtitle: "{gto.uhv.quests.549A7D66F1D4875F.subtitle}"
 			tasks: [
 				{
 					id: "33443E590AE93B56"
@@ -275,7 +275,7 @@
 		}
 		{
 			dependencies: ["4C998EF199E7C5D0"]
-			description: ["为什么它们不会衰变？！别问，问就是史蒂夫的魔法"]
+			description: ["{gto.uhv.quests.6701A941910A618C.description0}"]
 			id: "6701A941910A618C"
 			tasks: [
 				{
@@ -289,14 +289,14 @@
 					type: "item"
 				}
 			]
-			title: "超重元素"
+			title: "{gto.uhv.quests.6701A941910A618C.title}"
 			x: 3.5d
 			y: 1.0d
 		}
 		{
 			dependencies: ["4865E389CBBEA237"]
 			id: "5F1C4921713ABF99"
-			subtitle: "样板大户"
+			subtitle: "{gto.uhv.quests.5F1C4921713ABF99.subtitle}"
 			tasks: [
 				{
 					id: "7C9259CD98F0EE2C"
@@ -319,7 +319,7 @@
 					type: "item"
 				}
 			]
-			title: "激光"
+			title: "{gto.uhv.quests.5F1C4921713ABF99.title}"
 			x: 5.0d
 			y: 2.5d
 		}
@@ -345,11 +345,11 @@
 				"685542A50E6D408C"
 				"3D3CA2F41A58DF5F"
 			]
-			description: ["为什么原料这么多？！"]
+			description: ["{gto.uhv.quests.5332141C5489CF10.description0}"]
 			id: "5332141C5489CF10"
 			shape: "hexagon"
 			size: 2.0d
-			subtitle: "激光之力，小子"
+			subtitle: "{gto.uhv.quests.5332141C5489CF10.subtitle}"
 			tasks: [{
 				id: "1A6062242FE385AE"
 				item: "gtocore:optical_processing_core"
@@ -361,14 +361,14 @@
 		{
 			dependencies: ["7A1E4DBA675E67FB"]
 			description: [
-				"无损超频，但是不能用激光仓，精密配方不支持并行"
+				"{gto.uhv.quests.73B254D0B6873D89.description0}"
 				""
-				"和你的&e焊接&r和&e蚀刻&r说再见吧！"
+				"{gto.uhv.quests.73B254D0B6873D89.description1}"
 			]
 			id: "73B254D0B6873D89"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "巨构，但不完全巨构"
+			subtitle: "{gto.uhv.quests.73B254D0B6873D89.subtitle}"
 			tasks: [{
 				id: "25BA38E541FDF44A"
 				item: "gtocore:engraving_laser_plant"
@@ -393,7 +393,7 @@
 				"19CB621C2BC26F4E"
 				"73B254D0B6873D89"
 			]
-			description: ["好多透镜！"]
+			description: ["{gto.uhv.quests.6F7011B88B406976.description0}"]
 			id: "6F7011B88B406976"
 			tasks: [{
 				id: "05ACD100993A63D2"
@@ -439,7 +439,7 @@
 				"5CC47F664FB8381E"
 			]
 			id: "66010748380E4CF2"
-			subtitle: "用于贴在核心表层"
+			subtitle: "{gto.uhv.quests.66010748380E4CF2.subtitle}"
 			tasks: [{
 				id: "2DBE6EE97DAEDCDD"
 				item: "gtocore:simple_optical_soc"
@@ -450,10 +450,10 @@
 		}
 		{
 			dependencies: ["175D243F4DF14D9B"]
-			description: ["非常难的自动化"]
+			description: ["{gto.uhv.quests.5CC47F664FB8381E.description0}"]
 			icon: "gtocore:electric_equilibrium_water_bucket"
 			id: "5CC47F664FB8381E"
-			subtitle: "透镜神力"
+			subtitle: "{gto.uhv.quests.5CC47F664FB8381E.subtitle}"
 			tasks: [
 				{
 					id: "386257C058B8DC96"
@@ -488,7 +488,7 @@
 				"6122F55DD286F28B"
 			]
 			id: "1A30C325E7FD9719"
-			subtitle: "闪闪发光"
+			subtitle: "{gto.uhv.quests.1A30C325E7FD9719.subtitle}"
 			tasks: [{
 				id: "5A7EB4F29266A1B3"
 				item: "gtocore:optical_printed_circuit_board"
@@ -499,7 +499,7 @@
 		}
 		{
 			dependencies: ["4CBB58A022DAD89A"]
-			description: ["享受你的产线吧"]
+			description: ["{gto.uhv.quests.4412B0653B000D83.description0}"]
 			id: "4412B0653B000D83"
 			tasks: [{
 				id: "17DA237D18610E0E"
@@ -514,9 +514,9 @@
 				"1A30C325E7FD9719"
 				"305A4531739B5941"
 			]
-			description: ["太空组装太慢？试试更换&b动力模块&r，它可以增加配方处理并行！"]
+			description: ["{gto.uhv.quests.4D6D18B8D7B1FC4D.description0}"]
 			id: "4D6D18B8D7B1FC4D"
-			subtitle: "寄存器的存储已经不能满足我们的CPU！"
+			subtitle: "{gto.uhv.quests.4D6D18B8D7B1FC4D.subtitle}"
 			tasks: [{
 				id: "2E9DFFBDB1F35E57"
 				item: {
@@ -543,9 +543,9 @@
 		}
 		{
 			dependencies: ["6850047C2C843F02"]
-			description: ["享受你的产线吧x2"]
+			description: ["{gto.uhv.quests.685542A50E6D408C.description0}"]
 			id: "685542A50E6D408C"
-			subtitle: "谁也不知道这些原子为什么会变成足球"
+			subtitle: "{gto.uhv.quests.685542A50E6D408C.subtitle}"
 			tasks: [{
 				id: "5730A05F3877CB7B"
 				item: "gtocore:fullerene_dust"
@@ -583,7 +583,7 @@
 				item: "gtocore:optical_processor"
 				type: "item"
 			}]
-			title: "&6光&e学&6处&e理&6器"
+			title: "{gto.uhv.quests.01A84E98AC4A6A66.title}"
 			x: 2.5d
 			y: 4.5d
 		}
@@ -596,7 +596,7 @@
 				item: "gtocore:optical_assembly"
 				type: "item"
 			}]
-			title: "&6光&e学&6处&e理&6器&e集&6群"
+			title: "{gto.uhv.quests.349799BD826C2F65.title}"
 			x: 0.5d
 			y: 4.5d
 		}
@@ -609,7 +609,7 @@
 				item: "gtocore:optical_computer"
 				type: "item"
 			}]
-			title: "&6光&e学&6处&e理&6器&e超&6级&e计&6算&e机"
+			title: "{gto.uhv.quests.0DA9DF55094DF780.title}"
 			x: -1.5d
 			y: 4.5d
 		}
@@ -621,23 +621,23 @@
 				"711B491341721F3C"
 			]
 			description: [
-				"做出这个意味着你解锁了绝大多数巨构，你即将迎来一次生产力的最终飞跃！"
+				"{gto.uhv.quests.7ED709D3291D6B88.description0}"
 				""
-				"好好享受&a增幅仓&r带来的超巨大产能吧！！！"
+				"{gto.uhv.quests.7ED709D3291D6B88.description1}"
 				""
-				"&o&7做出它实际上需要你在UEV阶段有一定的进度，但是由于后面没写所以全放这了"
+				"{gto.uhv.quests.7ED709D3291D6B88.description2}"
 			]
 			id: "7ED709D3291D6B88"
 			ignore_reward_blocking: true
 			shape: "gear"
 			size: 2.0d
-			subtitle: "史诗级跃进"
+			subtitle: "{gto.uhv.quests.7ED709D3291D6B88.subtitle}"
 			tasks: [{
 				id: "534A15E31FE87439"
 				item: "gtocore:optical_mainframe"
 				type: "item"
 			}]
-			title: "&6光&e学&6处&e理&6器&e主&6机"
+			title: "{gto.uhv.quests.7ED709D3291D6B88.title}"
 			x: -3.5d
 			y: 4.5d
 		}
@@ -646,7 +646,7 @@
 			id: "7E480187CA3FE8B2"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "废料大一统"
+			subtitle: "{gto.uhv.quests.7E480187CA3FE8B2.subtitle}"
 			tasks: [{
 				id: "5698D430FC7EBA63"
 				item: "gtocore:matter_fabricator"
@@ -720,7 +720,7 @@
 				"1F5585DCC6CE74ED"
 				"5A9B478B1791A425"
 			]
-			description: ["温馨小提示，空间站能够做的配方比整体框架高一级"]
+			description: ["{gto.uhv.quests.26A8B23E6550CF57.description0}"]
 			id: "26A8B23E6550CF57"
 			tasks: [{
 				id: "005F4EE401E1959A"
@@ -752,14 +752,14 @@
 				"32EE508086DCF815"
 			]
 			description: [
-				"机器配方&e无视&r电压等级，只要功率足够即可"
+				"{gto.uhv.quests.6554762A276412A5.description0}"
 				""
-				"如果&c供能不足&r时运行会炸，范围真的很大！"
+				"{gto.uhv.quests.6554762A276412A5.description1}"
 			]
 			id: "6554762A276412A5"
 			shape: "gear"
 			size: 2.0d
-			subtitle: "比冶炼更加极端高温！"
+			subtitle: "{gto.uhv.quests.6554762A276412A5.subtitle}"
 			tasks: [{
 				id: "15D17F12EEA7457D"
 				item: "gtocore:stellar_forge"
@@ -770,10 +770,10 @@
 		}
 		{
 			dependencies: ["1612D1DEB3A7BE2D"]
-			description: ["超级恶心"]
+			description: ["{gto.uhv.quests.6CD5754937D928F6.description0}"]
 			hide_dependency_lines: true
 			id: "6CD5754937D928F6"
-			subtitle: "谁设计的？！"
+			subtitle: "{gto.uhv.quests.6CD5754937D928F6.subtitle}"
 			tasks: [{
 				id: "6DDC27623C6FE3A0"
 				item: "gtocore:hexanitrohexaaxaisowurtzitane_dust"
@@ -788,9 +788,9 @@
 				"6554762A276412A5"
 			]
 			description: [
-				"真的可以引爆，爆炸半径约12个区块，会炸开基岩"
+				"{gto.uhv.quests.3A949D4FFE70DE31.description0}"
 				""
-				"&o&7别手残在基地里点了！！！"
+				"{gto.uhv.quests.3A949D4FFE70DE31.description1}"
 			]
 			id: "3A949D4FFE70DE31"
 			tasks: [{
@@ -807,7 +807,7 @@
 				"704CF7B3EDDB19B2"
 				"5BABA7621E000F54"
 			]
-			description: ["自增产线"]
+			description: ["{gto.uhv.quests.040559A415488076.description0}"]
 			id: "040559A415488076"
 			tasks: [{
 				id: "77A091C570917C74"
@@ -819,7 +819,7 @@
 		}
 		{
 			dependencies: ["1612D1DEB3A7BE2D"]
-			description: ["第一颗需要结晶而成"]
+			description: ["{gto.uhv.quests.704CF7B3EDDB19B2.description0}"]
 			hide_dependency_lines: true
 			id: "704CF7B3EDDB19B2"
 			tasks: [{
@@ -833,13 +833,13 @@
 		{
 			dependencies: ["187C5D9C4BFCFD35"]
 			description: [
-				"你马上要将家里的所有机器都换&6巨构&r了（在做出&6光&e学&6处&e理&6器&e主&6机&r之后），而巨构们&c不需要&r整体框架。"
+				"{gto.uhv.quests.43BFED52CCE2AEF8.description0}"
 				""
-				"这也是你最后一次看到这个系列任务了，不过整体框架仍然还会在你后面的旅程中出现"
+				"{gto.uhv.quests.43BFED52CCE2AEF8.description1}"
 			]
 			id: "43BFED52CCE2AEF8"
 			shape: "diamond"
-			subtitle: "升级你的大型机器#5"
+			subtitle: "{gto.uhv.quests.43BFED52CCE2AEF8.subtitle}"
 			tasks: [{
 				id: "065A7612B2DCF2A3"
 				item: "gtocore:integral_framework_uhv"
@@ -853,7 +853,7 @@
 				"4C998EF199E7C5D0"
 				"27CD17C4B3613171"
 			]
-			description: ["[ \"又是魔法！你可能需要进行\", { \"text\": \"盖亚魂循环\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"05FC584B28D957EB\" } }]"]
+			description: ["[\"\", {\"translate\": \"gto.uhv.quests.187C5D9C4BFCFD35.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"05FC584B28D957EB\"}, \"translate\": \"gto.uhv.quests.187C5D9C4BFCFD35.description0.rich_text1\"}]"]
 			icon: "gtocore:quicksilver_bucket"
 			id: "187C5D9C4BFCFD35"
 			tasks: [
@@ -888,7 +888,7 @@
 				"26A8B23E6550CF57"
 				"5332141C5489CF10"
 			]
-			description: ["终于，部件装配它回来了！"]
+			description: ["{gto.uhv.quests.6596EAF3D5641974.description0}"]
 			hide_dependency_lines: true
 			id: "6596EAF3D5641974"
 			shape: "diamond"
@@ -902,7 +902,7 @@
 		}
 		{
 			dependencies: ["5BABA7621E000F54"]
-			description: ["冷却成热锭的效率略微高些"]
+			description: ["{gto.uhv.quests.0B30C9C692F548AA.description0}"]
 			id: "0B30C9C692F548AA"
 			optional: true
 			tasks: [{
@@ -933,7 +933,7 @@
 				"4A5C2B5AA1CCEB07"
 				"6BA9D736E067AC17"
 			]
-			description: ["在主机里放一个&d山铜&r蜂群以将&6PCB工厂&r提升至2级"]
+			description: ["{gto.uhv.quests.6122F55DD286F28B.description0}"]
 			id: "6122F55DD286F28B"
 			tasks: [{
 				id: "730E6FDE5AC96DEA"
@@ -969,11 +969,11 @@
 				"52DFF4A301A510C8"
 			]
 			description: [
-				"以安普洛为主，你可能需要注意自己的超能硅岩余量"
+				"{gto.uhv.quests.1612D1DEB3A7BE2D.description0}"
 				""
-				"来吧，既然体验过&a生&r&2物&r&a线&r，你应该也不会再对&6光&r&e学&r&6线&r产生畏惧了！"
+				"{gto.uhv.quests.1612D1DEB3A7BE2D.description1}"
 				""
-				"简而言之，就是漫长的自动化样板过程..."
+				"{gto.uhv.quests.1612D1DEB3A7BE2D.description2}"
 			]
 			id: "1612D1DEB3A7BE2D"
 			rewards: [{
@@ -986,19 +986,19 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "&4你需要天马行空般的想象力"
+			subtitle: "{gto.uhv.quests.1612D1DEB3A7BE2D.subtitle}"
 			tasks: [{
 				id: "360117F3E83B4B1A"
 				item: "gtceu:uhv_machine_hull"
 				type: "item"
 			}]
-			title: "欢迎来到&4极高压&r阶段"
+			title: "{gto.uhv.quests.1612D1DEB3A7BE2D.title}"
 			x: -3.5d
 			y: -1.0d
 		}
 		{
 			dependencies: ["6649D02EADC9CC9B"]
-			description: ["并不是之前的单晶硅的上位，只能制作特定的晶圆"]
+			description: ["{gto.uhv.quests.68091264D09902CF.description0}"]
 			id: "68091264D09902CF"
 			tasks: [{
 				id: "1DB9A2E3F61C97A0"
@@ -1011,9 +1011,9 @@
 		{
 			dependencies: ["154F80E28FA53D99"]
 			description: [
-				"摆脱冗长的稀土产线，拥抱稀土离心"
+				"{gto.uhv.quests.26F29F895D5F73D6.description0}"
 				""
-				"[ \"可以进行\", { \"text\": \"稀土\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"75569B5559E011E2\" } }, \"章节余下的处理了\"]"
+				"[\"\", {\"translate\": \"gto.uhv.quests.26F29F895D5F73D6.description1.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"75569B5559E011E2\"}, \"translate\": \"gto.uhv.quests.26F29F895D5F73D6.description1.rich_text1\"}, {\"translate\": \"gto.uhv.quests.26F29F895D5F73D6.description1.rich_text2\"}]"
 			]
 			id: "26F29F895D5F73D6"
 			shape: "diamond"
@@ -1028,7 +1028,7 @@
 		}
 		{
 			dependencies: ["05FC584B28D957EB"]
-			description: ["[ \"必须制作盖亚魂循环，请参考\", { \"text\": \"魔法线\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"05FC584B28D957EB\" } }]"]
+			description: ["[\"\", {\"translate\": \"gto.uhv.quests.5876D6BFFD8AA7F7.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"05FC584B28D957EB\"}, \"translate\": \"gto.uhv.quests.5876D6BFFD8AA7F7.description0.rich_text1\"}]"]
 			icon: "gtocore:transcending_matter_bucket"
 			id: "5876D6BFFD8AA7F7"
 			tasks: [
@@ -1087,7 +1087,7 @@
 				"1550CA9D8E6B1042"
 				"32EE508086DCF815"
 			]
-			description: ["四级数据载体"]
+			description: ["{gto.uhv.quests.08DEEC16D9580930.description0}"]
 			id: "08DEEC16D9580930"
 			shape: "hexagon"
 			tasks: [{
@@ -1107,7 +1107,7 @@
 				"08DEEC16D9580930"
 				"19B07E541BE74686"
 			]
-			description: ["你必须使用本访问仓或等级更高的访问仓才可以放入神经矩阵"]
+			description: ["{gto.uhv.quests.6E94E9CD9F8B96E0.description0}"]
 			id: "6E94E9CD9F8B96E0"
 			tasks: [{
 				id: "4B4DBCC7F22B0357"
@@ -1119,7 +1119,7 @@
 		}
 		{
 			dependencies: ["685542A50E6D408C"]
-			description: ["享受你的产线吧x10086"]
+			description: ["{gto.uhv.quests.72B8028F9A844026.description0}"]
 			hide_dependency_lines: true
 			id: "72B8028F9A844026"
 			tasks: [{
@@ -1223,6 +1223,6 @@
 			y: 14.5d
 		}
 	]
-	subtitle: ["Tier9-UHV"]
-	title: "11. 极高压(UHV)"
+	subtitle: ["{gto.uhv.subtitle0}"]
+	title: "{gto.uhv.title}"
 }

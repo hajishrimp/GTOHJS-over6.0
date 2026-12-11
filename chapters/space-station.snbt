@@ -48,43 +48,43 @@
 		{
 			dependencies: ["23E859D5CC9E4C8C"]
 			description: [
-				"空间站在太空中运行时，可以："
+				"{gto.space-station.quests.5FF554F6ADC5986B.description0}"
 				""
-				"- 为内部的机器提供&b太空工作环境&r"
-				"- 根据安装的过滤器方块的种类，为内部的机器提供&b超净环境&r "
-				"- 每秒试图向安装在外侧的&e光伏电站专用输出仓&r供给默认&b8mB蒸馏水/每仓&r（可配置）"
-				"- 为机器内的玩家提供可呼吸的空气"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description1}"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description2}"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description3}"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description4}"
 				""
-				"但是可惜，机器的运行&4并不是免费的&r，内部环境的维持需要供给&d1A EV/t的电&r&6持续消耗少量的资源&r，同时会排出废料"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description5}"
 				""
-				"每10秒，机器需要："
-				"&b15 mB 蒸馏水&r "
-				"&b10 mB 火箭燃料&r &e（只能是T1火箭燃料）&r"
-				"&b100mB 空气&r"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description6}"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description7}"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description8}"
+				"{gto.space-station.quests.5FF554F6ADC5986B.description9}"
 			]
 			icon: "minecraft:spyglass"
 			id: "5FF554F6ADC5986B"
-			subtitle: "太空版超净间"
+			subtitle: "{gto.space-station.quests.5FF554F6ADC5986B.subtitle}"
 			tasks: [{
 				id: "3F36201FCDE024CF"
 				type: "checkmark"
 			}]
-			title: "空间站机制详解"
+			title: "{gto.space-station.quests.5FF554F6ADC5986B.title}"
 			x: 8.5d
 			y: -3.0d
 		}
 		{
 			dependencies: ["23E859D5CC9E4C8C"]
 			description: [
-				"格雷公司为了照顾新入职的员工，给员工第一个地球空间站的建造提供了相当力度的补贴"
+				"{gto.space-station.quests.104B4AFDC1EB3C18.description0}"
 				""
-				"每个太空轨道上的建造都会提供&e一个成型的空间站&r，&e4个充能光伏电站&r，以及&b火箭燃料/蒸馏水/空气各80B&r"
+				"{gto.space-station.quests.104B4AFDC1EB3C18.description1}"
 				""
-				"降落时一定要小心！不然&c降落仓会直接砸坏轨道空间站&r"
+				"{gto.space-station.quests.104B4AFDC1EB3C18.description2}"
 				""
-				"启动前向安装的光伏电站提供一些&b蒸馏水&r可以保证空间站电力的自给"
+				"{gto.space-station.quests.104B4AFDC1EB3C18.description3}"
 				""
-				"至于空间站里的机器的用电...自己带点&e电池箱&r或者使用&e火箭引擎小机器&r发电吧"
+				"{gto.space-station.quests.104B4AFDC1EB3C18.description4}"
 			]
 			icon: "gtceu:gravitation_engine_unit"
 			id: "104B4AFDC1EB3C18"
@@ -92,7 +92,7 @@
 				id: "02FBA902E5C75E50"
 				type: "checkmark"
 			}]
-			title: "空间站建造提示"
+			title: "{gto.space-station.quests.104B4AFDC1EB3C18.title}"
 			x: 2.0d
 			y: -8.5d
 		}
@@ -102,34 +102,34 @@
 				"0BFFC7241DFB6A9C"
 			]
 			description: [
-				"&o为了能在太空展开大规模的科研生产，&3公司&r&o研发了崭新的&6工业空间站&r&o。其内部空间是原来的数倍，同时带有&e拓展舱&r&o。然而，实际使用的员工却哀嚎连天——它需要制作许多为太空特制的新材料！"
+				"{gto.space-station.quests.58EC0AFA9742164A.description0}"
 				""
-				"&e你需要在太空中另找一片位置，将这个空间站放下去"
+				"{gto.space-station.quests.58EC0AFA9742164A.description1}"
 				""
-				"内部的空间足以放置&9IV时代&r的&e工业大机器&r"
+				"{gto.space-station.quests.58EC0AFA9742164A.description2}"
 				""
-				"同时每个空间站舱段还能&6与其他舱段相连&r来扩展整个空间站的空间与功能"
+				"{gto.space-station.quests.58EC0AFA9742164A.description3}"
 				""
-				"除此之外，利用太空提供的特殊环境，在这里你还能建造一些舱室，来&6进行一些地面上不可能的材料处理&r"
+				"{gto.space-station.quests.58EC0AFA9742164A.description4}"
 				""
 				"{@pagebreak}"
-				"工业空间站的舱段分为三种：&c核心舱&r，&e模块舱&r，&a衔接舱&r"
+				"{gto.space-station.quests.58EC0AFA9742164A.description5}"
 				""
-				"&c核心舱&r、&e模块舱&r只能和&a衔接舱&r相连"
+				"{gto.space-station.quests.58EC0AFA9742164A.description6}"
 				""
-				"而&a衔接舱&r可以与&e模块舱&r，以及&a衔接舱&r同类相连"
+				"{gto.space-station.quests.58EC0AFA9742164A.description7}"
 			]
 			icon_scale: 0.9d
 			id: "58EC0AFA9742164A"
 			shape: "gear"
 			size: 1.25d
-			subtitle: "太空超净间ProMax"
+			subtitle: "{gto.space-station.quests.58EC0AFA9742164A.subtitle}"
 			tasks: [{
 				id: "7B1733047E7C39F8"
 				item: "gtocore:large_expandable_space_station_core_module"
 				type: "item"
 			}]
-			title: "工业空间站"
+			title: "{gto.space-station.quests.58EC0AFA9742164A.title}"
 			x: 6.5d
 			y: -6.5d
 		}
@@ -157,7 +157,7 @@
 		}
 		{
 			dependencies: ["58EC0AFA9742164A"]
-			description: ["专门用于放置大机器的仓室，拥有可变长度"]
+			description: ["{gto.space-station.quests.55369274AB0561DF.description0}"]
 			id: "55369274AB0561DF"
 			tasks: [{
 				id: "0092B1441C3AD7A0"
@@ -169,7 +169,7 @@
 		}
 		{
 			dependencies: ["58EC0AFA9742164A"]
-			description: ["用于给其他仓室提供环境，同时也可以维护和清理在空间站中的机器"]
+			description: ["{gto.space-station.quests.732F3F1921B2464F.description0}"]
 			id: "732F3F1921B2464F"
 			tasks: [{
 				id: "5BA359A8BE922BBF"
@@ -231,32 +231,32 @@
 		{
 			dependencies: ["310210D2AD9515E3"]
 			description: [
-				"漂浮在&6太空&r中，&d几乎为零的重力环境&r能改善一些加工条件，使得某些高级材料的制作成为可能"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description0}"
 				""
-				"不但如此，&e光伏电站&r在&6太空&r能得到最高的发电量"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description1}"
 				""
-				"&l但是&r，将机器裸露在太空中是一个危险的决定，严苛的工作环境让绝大多数机器都无法正常的工作"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description2}"
 				""
-				"&7能够承受住太空恶劣环境的机器均有机器提示标出&r"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description3}"
 				""
-				"因此，你需要为机器建造一个&6真正的房子&r来让机器得以正常工作"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description4}"
 				""
-				"[\"你现在可以去\",{ \"text\": \"穹宇居所\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"23E859D5CC9E4C8C\" } },\"章节看看了\"]"
+				"[\"\", {\"translate\": \"gto.space-station.quests.23E859D5CC9E4C8C.description5.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"23E859D5CC9E4C8C\"}, \"translate\": \"gto.space-station.quests.23E859D5CC9E4C8C.description5.rich_text1\"}, {\"translate\": \"gto.space-station.quests.23E859D5CC9E4C8C.description5.rich_text2\"}]"
 				""
-				"&e注意，地球空间站所需的材料相比其他空间站更便宜，你可以通过emi来查看具体需要的材料"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description6}"
 				"{@pagebreak}"
-				"&d你的第一个空间站（地球）所需材料列表&r"
-				"&8（可在EMI查看每个星球建造空间站所需材料清单）&r"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description7}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description8}"
 				""
-				"空间站 * 1"
-				"洁净不锈钢外壳 *64"
-				"铝合金8090蒙皮机械方块 * 64"
-				"加强钛机械外壳 * 32"
-				"铝合金7050支撑机械方块 * 16"
-				"压力容器机械方块 * 16"
-				"过滤器机械方块 * 16"
-				"不锈钢-GC4框架 * 16"
-				"航天器密封机械方块 * 16"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description9}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description10}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description11}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description12}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description13}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description14}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description15}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description16}"
+				"{gto.space-station.quests.23E859D5CC9E4C8C.description17}"
 			]
 			icon: "gtocore:space_probe_mk1"
 			id: "23E859D5CC9E4C8C"
@@ -267,13 +267,13 @@
 			}]
 			shape: "gear"
 			size: 1.5d
-			subtitle: "地轨道长期驻留"
+			subtitle: "{gto.space-station.quests.23E859D5CC9E4C8C.subtitle}"
 			tasks: [
 				{
 					dimension: "ad_astra:earth_orbit"
 					icon: "gtocore:space_probe_mk1"
 					id: "775042A87953835E"
-					title: "造访轨道空间站"
+					title: "{gto.space-station.quests.23E859D5CC9E4C8C.tasks.775042A87953835E.title}"
 					type: "dimension"
 				}
 				{
@@ -286,13 +286,13 @@
 					type: "item"
 				}
 			]
-			title: "我们需要一个在太空中的房子"
+			title: "{gto.space-station.quests.23E859D5CC9E4C8C.title}"
 			x: 5.0d
 			y: -6.0d
 		}
 		{
 			dependencies: ["58EC0AFA9742164A"]
-			description: ["根据所在空间站星球的不同会产出不同的宇宙尘埃"]
+			description: ["{gto.space-station.quests.711B491341721F3C.description0}"]
 			id: "711B491341721F3C"
 			tasks: [{
 				id: "7029F635AFE5C75D"
@@ -304,7 +304,11 @@
 		}
 		{
 			dependencies: ["7D639CBD69B7AA61"]
-			description: ["终于，你可以在空间站中使用激光仓了"]
+			description: [
+				"{gto.space-station.quests.7CE4581B262B540F.description0}"
+				""
+				"{gto.space-station.quests.7CE4581B262B540F.description1}"
+			]
 			icon_scale: 0.9d
 			id: "7CE4581B262B540F"
 			shape: "gear"
@@ -319,7 +323,7 @@
 		}
 		{
 			dependencies: ["58EC0AFA9742164A"]
-			description: ["连接地面与太空"]
+			description: ["{gto.space-station.quests.2B1C70663401671D.description0}"]
 			icon_scale: 0.9d
 			id: "2B1C70663401671D"
 			shape: "gear"
@@ -348,7 +352,7 @@
 				"154F80E28FA53D99"
 				"7D639CBD69B7AA61"
 			]
-			description: ["让你的机器可以放在空间站之外"]
+			description: ["{gto.space-station.quests.61810C6EBDC37278.description0}"]
 			id: "61810C6EBDC37278"
 			tasks: [{
 				id: "2289286E7098F2C4"
@@ -370,6 +374,6 @@
 			y: -9.0d
 		}
 	]
-	subtitle: ["Aerospace Industry"]
-	title: "穹宇居所"
+	subtitle: ["{gto.space-station.subtitle0}"]
+	title: "{gto.space-station.title}"
 }

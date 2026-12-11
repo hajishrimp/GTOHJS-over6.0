@@ -85,8 +85,8 @@ history unless the user explicitly requests a separate engineering summary.
   Use the newest changelog section as GitHub Release notes and mark a published
   release as Latest using a full release and explicit `--latest`.
 - The public installation guide is tracked so release tooling and GitHub
-  Actions can include it. The controlled self-hosted workflow uses local
-  official dependencies, Java 21 and the Gradle wrapper, and publishes only
-  the plugin package.
+  Actions can include it. The hosted release workflow stages the verified
+  GTOHJS production JAR and publishes only the plugin package; third-party
+  dependency JARs are never uploaded.
   After successful packaging it removes the runner's generated `build/libs`
   directory. Preserve the release ZIP, packaged JAR and source `libs` dependencies.

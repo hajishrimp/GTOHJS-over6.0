@@ -14,12 +14,7 @@ permissions:
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    # Dependency JARs are not stored in the public repository. Use a controlled
-    # runner with the official dev33 pack dependencies mounted and variables set.
-    runs-on: [self-hosted, linux, x64]
-    env:
-      GTOHJS_DEV33_MODS: ${{ vars.GTOHJS_DEV33_MODS }}
-      GTOHJS_DEV33_REFERENCE: ${{ vars.GTOHJS_DEV33_REFERENCE }}
+    runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -37,19 +32,14 @@ jobs:
           test -n "$RELEASE_VERSION"
           python3 release/prepare_release.py --version "$RELEASE_VERSION"
 
-      - name: Check controlled dependency inputs
+      - name: Stage verified production JAR
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          test -n "$GTOHJS_DEV33_MODS"
-          test -n "$GTOHJS_DEV33_REFERENCE"
-          test -d "$GTOHJS_DEV33_MODS"
-          test -d "$GTOHJS_DEV33_REFERENCE"
-
-      - name: Build dev33 production JAR
-        run: |
-          ./gradlew clean build remapDev33Production \
-            -Pdev33ModsDir="$GTOHJS_DEV33_MODS" \
-            -Pdev33ReferenceDir="$GTOHJS_DEV33_REFERENCE" \
-            --console=plain
+          jar="release/gtohjs-${RELEASE_VERSION}.jar"
+          test -f "$jar"
+          mkdir -p build/production-libs
+          cp "$jar" "build/production-libs/$(basename "$jar")"
 
       - name: Package release and extract notes
         env:

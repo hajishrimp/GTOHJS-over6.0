@@ -1436,7 +1436,7 @@
 				item: "gtceu:lanthanum_dust"
 				type: "item"
 			}]
-			title: "镧系"
+			title: "{gto.periodic-table.quests.4E2E062F797BE2B2.title}"
 			x: -3.5d
 			y: 3.5d
 		}
@@ -1449,11 +1449,11 @@
 				item: "gtceu:actinium_dust"
 				type: "item"
 			}]
-			title: "锕系"
+			title: "{gto.periodic-table.quests.1A1FA534CC0A8261.title}"
 			x: -3.5d
 			y: 5.0d
 		}
 	]
-	subtitle: ["Periodic Table"]
-	title: "元素周期表"
+	subtitle: ["{gto.periodic-table.subtitle0}"]
+	title: "{gto.periodic-table.title}"
 }

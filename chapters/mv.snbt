@@ -127,9 +127,9 @@
 				"3AB04E11D8CC168A"
 			]
 			description: [
-				"集成电路的最终版本"
+				"{gto.mv.quests.49E5CC5873FA226F.description0}"
 				""
-				"你已经敲开了高压时代的大门！"
+				"{gto.mv.quests.49E5CC5873FA226F.description1}"
 			]
 			id: "49E5CC5873FA226F"
 			rewards: [
@@ -148,23 +148,23 @@
 			]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "Knock Knock"
+			subtitle: "{gto.mv.quests.49E5CC5873FA226F.subtitle}"
 			tasks: [{
 				id: "7CA1E0668E8547F0"
 				item: "gtceu:advanced_integrated_circuit"
 				type: "item"
 			}]
-			title: "&6进阶集成电路"
+			title: "{gto.mv.quests.49E5CC5873FA226F.title}"
 			x: 7.5d
 			y: -2.5d
 		}
 		{
 			dependencies: ["2065B305595F56DA"]
-			description: ["36片具有优秀电学性能的基板，对于&6进阶集成电路&r是必需的"]
+			description: ["{gto.mv.quests.523744767F99B892.description0}"]
 			id: "523744767F99B892"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "切片"
+			subtitle: "{gto.mv.quests.523744767F99B892.subtitle}"
 			tasks: [{
 				count: 36L
 				id: "61E8B59540619190"
@@ -180,7 +180,7 @@
 				"46354D0766391D92"
 			]
 			id: "5F2F920BA347AAEA"
-			subtitle: "高温反应"
+			subtitle: "{gto.mv.quests.5F2F920BA347AAEA.subtitle}"
 			tasks: [{
 				count: 10L
 				id: "2FB7CCF9E6F31D87"
@@ -192,12 +192,12 @@
 		}
 		{
 			dependencies: ["3899164922A734D8"]
-			description: ["陶瓷线的重要机器！加装附属模块后支持&e并行&r"]
+			description: ["{gto.mv.quests.012118C898D7889A.description0}"]
 			hide_dependency_lines: true
 			id: "012118C898D7889A"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "高温化学反应"
+			subtitle: "{gto.mv.quests.012118C898D7889A.subtitle}"
 			tasks: [{
 				id: "1FB8BB728DECD147"
 				item: "gtocore:reaction_furnace"
@@ -208,45 +208,45 @@
 		}
 		{
 			dependencies: ["1CD5736520A719FA"]
-			description: ["&6优质集成电路&r是高一级的&e集成电路&r"]
+			description: ["{gto.mv.quests.68B33BDC00047C3D.description0}"]
 			id: "68B33BDC00047C3D"
 			shape: "hexagon"
 			size: 1.0d
-			subtitle: "集成电路#2"
+			subtitle: "{gto.mv.quests.68B33BDC00047C3D.subtitle}"
 			tasks: [{
 				id: "32D88A02DD84AF3C"
 				item: "gtceu:good_integrated_circuit"
 				type: "item"
 			}]
-			title: "&6优质集成电路"
+			title: "{gto.mv.quests.68B33BDC00047C3D.title}"
 			x: 4.5d
 			y: -2.5d
 		}
 		{
 			dependencies: ["435B3B39AB0B1FE6"]
 			description: [
-				"你开始制作更高级的电路序列——&e集成电路&r"
+				"{gto.mv.quests.1CD5736520A719FA.description0}"
 				""
-				"从该序列开始，LV电路不再需要ULV电路合成，而是基于刻蚀成的芯片&e直接合成&r"
+				"{gto.mv.quests.1CD5736520A719FA.description1}"
 				""
-				"&6基础集成电路&r是最初级的&e集成电路&r"
+				"{gto.mv.quests.1CD5736520A719FA.description2}"
 			]
 			id: "1CD5736520A719FA"
 			shape: "hexagon"
 			size: 1.0d
-			subtitle: "集成电路#1"
+			subtitle: "{gto.mv.quests.1CD5736520A719FA.subtitle}"
 			tasks: [{
 				id: "0423DB65A085D2FF"
 				item: "gtceu:basic_integrated_circuit"
 				type: "item"
 			}]
-			title: "&6基础集成电路"
+			title: "{gto.mv.quests.1CD5736520A719FA.title}"
 			x: 2.5d
 			y: -2.5d
 		}
 		{
 			dependencies: ["42609CF844783863"]
-			description: ["集成电路序列的核心芯片"]
+			description: ["{gto.mv.quests.435B3B39AB0B1FE6.description0}"]
 			id: "435B3B39AB0B1FE6"
 			shape: "hexagon"
 			tasks: [{
@@ -260,11 +260,11 @@
 		{
 			dependencies: ["408A65D622CE709B"]
 			description: [
-				"现代计算机均基于冯·诺依曼架构，所以要构成最小计算机系统，RAM芯片是必需的组件"
+				"{gto.mv.quests.4E83FB9B249D911F.description0}"
 				""
-				"这也预示着之后的大量&6高级主机&r与&6计算机&r都需要它作为组件参与合成"
+				"{gto.mv.quests.4E83FB9B249D911F.description1}"
 				""
-				"做得再多也不嫌多"
+				"{gto.mv.quests.4E83FB9B249D911F.description2}"
 			]
 			id: "4E83FB9B249D911F"
 			shape: "hexagon"
@@ -285,7 +285,7 @@
 			id: "0EE9737781747575"
 			shape: "gear"
 			size: 1.5d
-			subtitle: "一切芯片的起点"
+			subtitle: "{gto.mv.quests.0EE9737781747575.subtitle}"
 			tasks: [{
 				id: "53B48D7A1B295F52"
 				item: "gtceu:silicon_wafer"
@@ -301,9 +301,9 @@
 				"76DC4303228D42CE"
 			]
 			description: [
-				"哼哈……"
+				"{gto.mv.quests.52C68358D6E375AD.description0}"
 				""
-				"你会不断地……不断地……用到它……"
+				"{gto.mv.quests.52C68358D6E375AD.description1}"
 			]
 			id: "52C68358D6E375AD"
 			shape: "hexagon"
@@ -313,16 +313,16 @@
 				item: "gtceu:silicon_boule"
 				type: "item"
 			}]
-			title: "养晶一时，用晶千日"
+			title: "{gto.mv.quests.52C68358D6E375AD.title}"
 			x: -3.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["3899164922A734D8"]
 			description: [
-				"普通的&6硅粉&r纯度不足以制造单晶硅，你需要&6电子级硅粉&r"
+				"{gto.mv.quests.477F07A3B00F360E.description0}"
 				""
-				"单单为了它而搭建一条专门的产线是非常有必要的"
+				"{gto.mv.quests.477F07A3B00F360E.description1}"
 			]
 			hide_dependency_lines: true
 			id: "477F07A3B00F360E"
@@ -337,7 +337,7 @@
 		}
 		{
 			dependencies: ["7E061DC16432D549"]
-			description: ["经典配方，不用多说，你也应该搭建至少一条小产线"]
+			description: ["{gto.mv.quests.7C30575AACA9FE5B.description0}"]
 			hide_dependency_lines: true
 			icon: "gtceu:polyvinyl_chloride_bucket"
 			id: "7C30575AACA9FE5B"
@@ -359,11 +359,11 @@
 		{
 			dependencies: ["21457B1122F97F88"]
 			description: [
-				"高压时代的基础金属材料"
+				"{gto.mv.quests.26484E626E859718.description0}"
 				""
-				"用量非常巨大，需要提前进行囤积式生产！"
+				"{gto.mv.quests.26484E626E859718.description1}"
 				""
-				"&o&7别忘了双仓升压机制，这次你需要给电力高炉安装两个MV能源仓来升压到HV"
+				"{gto.mv.quests.26484E626E859718.description2}"
 			]
 			id: "26484E626E859718"
 			rewards: [{
@@ -384,7 +384,7 @@
 		}
 		{
 			dependencies: ["752E02060595192D"]
-			description: ["有了&6进阶切割机&r你才能切割&6硅块&r、&6单晶硅&r和&6晶圆&r"]
+			description: ["{gto.mv.quests.643FB27409911116.description0}"]
 			id: "643FB27409911116"
 			shape: "hexagon"
 			tasks: [{
@@ -398,13 +398,13 @@
 		{
 			dependencies: ["307586CBEE0B955E"]
 			description: [
-				"制造涡轮转子、锯片、工具的优良材料"
+				"{gto.mv.quests.752E02060595192D.description0}"
 				""
-				"重要的是你可以开始建立&eAE存储系统&r！"
+				"{gto.mv.quests.752E02060595192D.description1}"
 			]
 			hide_dependency_lines: true
 			id: "752E02060595192D"
-			subtitle: "超坚硬、超耐磨"
+			subtitle: "{gto.mv.quests.752E02060595192D.subtitle}"
 			tasks: [{
 				id: "5C31E2800C48643C"
 				item: "gtceu:vanadium_steel_ingot"
@@ -416,14 +416,14 @@
 		{
 			dependencies: ["08476EE4F11A0F2E"]
 			description: [
-				"&6进阶搅拌机&r能制作更复杂的合金粉末，&6进阶浸洗机&r用来冷却热锭"
+				"{gto.mv.quests.307586CBEE0B955E.description0}"
 				""
-				"这些合金对推进你的格雷事业大有用处！"
+				"{gto.mv.quests.307586CBEE0B955E.description1}"
 			]
 			id: "307586CBEE0B955E"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "中压时代最重要的单方块机器#2"
+			subtitle: "{gto.mv.quests.307586CBEE0B955E.subtitle}"
 			tasks: [
 				{
 					id: "1B03D7EA5E337756"
@@ -436,23 +436,23 @@
 					type: "item"
 				}
 			]
-			title: "搅拌、烧炼、冷却"
+			title: "{gto.mv.quests.307586CBEE0B955E.title}"
 			x: -10.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["08476EE4F11A0F2E"]
 			description: [
-				"复仇者，再次集结！"
+				"{gto.mv.quests.3899164922A734D8.description0}"
 				""
-				"中压时代开始，各种造价昂贵的&6多方块机器&r开始担当主角"
+				"{gto.mv.quests.3899164922A734D8.description1}"
 				""
-				"它们能够&e大幅节省你的零件造价&r、&e生产大量资源&r或&e提供极高的生产速度&r！"
+				"{gto.mv.quests.3899164922A734D8.description2}"
 			]
 			id: "3899164922A734D8"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "中压时代最重要的单方块机器#1"
+			subtitle: "{gto.mv.quests.3899164922A734D8.subtitle}"
 			tasks: [{
 				id: "51B2C5A7D15F4C56"
 				item: "gtceu:mv_assembler"
@@ -515,9 +515,9 @@
 				"2D899AFE07E20FEF"
 			]
 			description: [
-				"许多配方有&e线圈等级&r的要求。有了&6坎塔尔合金线圈&r你才能烧制出&6硅锭&r"
+				"{gto.mv.quests.58FBD21AFE9272CA.description0}"
 				""
-				"&6液态铜&r是无法通过提取机提取的，如果你还没有&6液化炉&r，是时候造一台了"
+				"{gto.mv.quests.58FBD21AFE9272CA.description1}"
 			]
 			id: "58FBD21AFE9272CA"
 			shape: "hexagon"
@@ -534,7 +534,7 @@
 				"58FBD21AFE9272CA"
 				"4353D16B457D84CF"
 			]
-			description: ["硅是非常重要的单质之一，你需要它制作各种晶圆，同时它也正式开启了AE章节"]
+			description: ["{gto.mv.quests.464BDF98D4BF7B90.description0}"]
 			id: "464BDF98D4BF7B90"
 			shape: "hexagon"
 			size: 1.0d
@@ -573,26 +573,31 @@
 		{
 			dependencies: ["3899164922A734D8"]
 			description: [
-				"单方块机器的强力增幅器，相当于给单方块机器&e降能耗&r的同时提供了&e额外的并行和速度&r"
+				"{gto.mv.quests.0D63E5A54480E693.description0}"
 				""
-				"非常昂贵，需要上千个&b铝锭&r。拿出你所有的底蕴来招待它!"
+				"{gto.mv.quests.0D63E5A54480E693.description1}"
 				""
-				"不过如果现在做，你可能只能承担&7LV&r级别的整体框架，建议在&6HV&r阶段解锁&bMV&r整体框架后开始大量制作"
+				"{gto.mv.quests.0D63E5A54480E693.description2}"
 				""
-				"强烈建议将基地中的单方块机器都替换成通用工厂，享受&6并行&r，&6能源仓&r与&6加速仓&r带来的产能提升！"
+				"{gto.mv.quests.0D63E5A54480E693.description3}"
 				""
-				"====="
+				"{gto.mv.quests.0D63E5A54480E693.description4}"
 				""
-				"&b机制介绍&r：部分多方块机器包含&l&6整体框架&r&r，它会限制你所能运行的&e配方等级&r，其会取能源仓提供的电压和整体框架电压的&c最小值&r"
+				"{gto.mv.quests.0D63E5A54480E693.description5}"
 				""
-				"通用工厂在其中还更为特殊，你还需要保证主机中放入的&6小机器&r的电压与&6能源仓&r提供的电压&a相等&r"
+				"{gto.mv.quests.0D63E5A54480E693.description6}"
 			]
 			hide_dependency_lines: true
 			icon: "gtocore:processing_plant"
 			id: "0D63E5A54480E693"
+			rewards: [{
+				id: "356695F2D8A0565C"
+				item: "gtocore:lv_accelerate_hatch"
+				type: "item"
+			}]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "百分之一亿的贵得要死#2"
+			subtitle: "{gto.mv.quests.0D63E5A54480E693.subtitle}"
 			tasks: [
 				{
 					id: "78ADD5B93F9604AA"
@@ -608,7 +613,7 @@
 							value: "gtocore:integral_framework_.+"
 						}
 					}
-					title: "任意整体框架"
+					title: "{gto.mv.quests.0D63E5A54480E693.tasks.39A0B7833083A893.title}"
 					type: "item"
 				}
 			]
@@ -617,7 +622,7 @@
 		}
 		{
 			dependencies: ["49E5CC5873FA226F"]
-			description: ["有了进阶电路组装机，你可以制造处理器序列电路了"]
+			description: ["{gto.mv.quests.7F60E015B1042C2B.description0}"]
 			id: "7F60E015B1042C2B"
 			shape: "hexagon"
 			size: 1.5d
@@ -632,18 +637,18 @@
 		{
 			dependencies: ["1B8CED7CD486A455"]
 			description: [
-				"顾名思义，用来结晶的机器，&6单晶硅&r便是一种单质晶体"
+				"{gto.mv.quests.5ACCABFAB15E0A59.description0}"
 				""
-				"当熔融的单质硅凝固时，硅原子以金刚石晶格排列成晶核，其晶核长成晶面取向相同的晶粒，形成单晶硅。"
+				"{gto.mv.quests.5ACCABFAB15E0A59.description1}"
 				""
-				"这个过程一般称为&e拉晶&r"
+				"{gto.mv.quests.5ACCABFAB15E0A59.description2}"
 				""
-				"晶体形成一般需要&6晶种&r和&6纯净饱和溶液&r，有时还需要&6保护气&r"
+				"{gto.mv.quests.5ACCABFAB15E0A59.description3}"
 			]
 			id: "5ACCABFAB15E0A59"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "结更大的晶体"
+			subtitle: "{gto.mv.quests.5ACCABFAB15E0A59.subtitle}"
 			tasks: [{
 				id: "0EC2739259814526"
 				item: "gtocore:crystallization_chamber"
@@ -658,7 +663,7 @@
 				"643FB27409911116"
 			]
 			id: "76DC4303228D42CE"
-			subtitle: "眼看它长成参天大树"
+			subtitle: "{gto.mv.quests.76DC4303228D42CE.subtitle}"
 			tasks: [{
 				id: "5C0E76AFEA8C24D1"
 				item: "gtocore:silicon_crystal_seed"
@@ -669,7 +674,7 @@
 		}
 		{
 			dependencies: ["3899164922A734D8"]
-			description: ["无限作物"]
+			description: ["{gto.mv.quests.1E1822CC34DF9B83.description0}"]
 			hide_dependency_lines: true
 			id: "1E1822CC34DF9B83"
 			shape: "hexagon"
@@ -685,17 +690,17 @@
 		{
 			dependencies: ["3899164922A734D8"]
 			description: [
-				"批量部件制作，比普通组装省25%材料。&6部件装配机外壳&r影响可以可以制作的&e部件等级&r。"
+				"{gto.mv.quests.0A833C1D2C10C697.description0}"
 				""
-				"想办法自动化执行部装配方！"
+				"{gto.mv.quests.0A833C1D2C10C697.description1}"
 				""
-				"不过&6部件装配机外壳&r在此阶段&c过于昂贵&r，可以考虑到达&6HV&r阶段&e提升生产力&r之后再进行制作"
+				"{gto.mv.quests.0A833C1D2C10C697.description2}"
 			]
 			hide_dependency_lines: true
 			id: "0A833C1D2C10C697"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "百分之一亿的贵得要死#1"
+			subtitle: "{gto.mv.quests.0A833C1D2C10C697.subtitle}"
 			tasks: [{
 				id: "3D6BB5BE60671BBD"
 				item: "gtocore:component_assembler"
@@ -706,7 +711,7 @@
 		}
 		{
 			dependencies: ["3AE17830D68026A0"]
-			description: ["处理器序列的核心芯片"]
+			description: ["{gto.mv.quests.06287EDA3BA48E4F.description0}"]
 			id: "06287EDA3BA48E4F"
 			tasks: [{
 				id: "38F51AEDAA55C5AF"
@@ -719,9 +724,9 @@
 		{
 			dependencies: ["523744767F99B892"]
 			description: [
-				"制作微型处理器系列需要用到的基板，所有微型处理器都会用到它"
+				"{gto.mv.quests.2A3CD751D7C2AEBA.description0}"
 				""
-				"HV开始用量非常大，准备一条产线总不是坏事"
+				"{gto.mv.quests.2A3CD751D7C2AEBA.description1}"
 			]
 			hide_dependency_lines: true
 			id: "2A3CD751D7C2AEBA"
@@ -741,17 +746,17 @@
 				"2A3CD751D7C2AEBA"
 			]
 			description: [
-				"更便宜的&6LV电路&r和&6MV电路&r"
+				"{gto.mv.quests.61A40570FE41BC2D.description0}"
 				""
-				"更高级的&6HV电路&r组装需要&6超净间&r"
+				"{gto.mv.quests.61A40570FE41BC2D.description1}"
 				""
-				"====="
+				"{gto.mv.quests.61A40570FE41BC2D.description2}"
 				""
-				"&d微型处理器&r是你接触到的&b第一种&r&e处理器电路&r"
+				"{gto.mv.quests.61A40570FE41BC2D.description3}"
 				""
-				"从&bHV&r开始，每个阶段的电路板都固定为&a4个&r电路，分别为&6处理器&r，&6处理器集群&r，&6处理器超级计算机&r和&6处理器主机&r"
+				"{gto.mv.quests.61A40570FE41BC2D.description4}"
 				""
-				"处理器主机通常是一个阶段中最重要的目标之一，它将为你打开下一个阶段的大门"
+				"{gto.mv.quests.61A40570FE41BC2D.description5}"
 			]
 			id: "61A40570FE41BC2D"
 			shape: "hexagon"
@@ -768,7 +773,7 @@
 					type: "item"
 				}
 			]
-			title: "&e微型处理器"
+			title: "{gto.mv.quests.61A40570FE41BC2D.title}"
 			x: 7.5d
 			y: 1.5d
 		}
@@ -778,11 +783,11 @@
 				"5956E4E095324029"
 			]
 			description: [
-				"无限矿石"
+				"{gto.mv.quests.60779EE5AA0761BD.description0}"
 				""
-				"你可以用它来挖掘基岩矿脉，在实体矿脉中相对稀少的矿石在基岩矿脉中占比将&6大大增加&r（如金矿石）"
+				"{gto.mv.quests.60779EE5AA0761BD.description1}"
 				""
-				"可以查看探矿仪的EMI来查询矿脉信息（基岩矿脉与实体矿脉共享）"
+				"{gto.mv.quests.60779EE5AA0761BD.description2}"
 			]
 			hide_dependency_lines: true
 			id: "60779EE5AA0761BD"
@@ -804,11 +809,11 @@
 		{
 			dependencies: ["752E02060595192D"]
 			description: [
-				"无限石油"
+				"{gto.mv.quests.171118E236848A2E.description0}"
 				""
-				"你可以用它来挖掘基岩流体，包括但不限于石油，原油，天然气，稀有气体等"
+				"{gto.mv.quests.171118E236848A2E.description1}"
 				""
-				"可以查看探矿仪的EMI来查询基岩流体信息"
+				"{gto.mv.quests.171118E236848A2E.description2}"
 			]
 			hide_dependency_lines: true
 			id: "171118E236848A2E"
@@ -829,7 +834,7 @@
 		}
 		{
 			dependencies: ["3899164922A734D8"]
-			description: ["生产生物资源"]
+			description: ["{gto.mv.quests.3FF65E29AB2F64EE.description0}"]
 			hide_dependency_lines: true
 			id: "3FF65E29AB2F64EE"
 			shape: "hexagon"
@@ -867,7 +872,7 @@
 						value: "gtceu:capacitors"
 					}
 				}
-				title: "电容"
+				title: "{gto.mv.quests.66FE671D7F2BFDD7.tasks.4E286369A1435709.title}"
 				type: "item"
 			}]
 			x: 6.0d
@@ -913,7 +918,7 @@
 		{
 			dependencies: ["5F2F920BA347AAEA"]
 			id: "2422B7ED59D31DBB"
-			subtitle: "压制成型"
+			subtitle: "{gto.mv.quests.2422B7ED59D31DBB.subtitle}"
 			tasks: [{
 				id: "662C1D64B5622D16"
 				item: "gtocore:alumina_ceramic_rough_blank"
@@ -929,14 +934,14 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"现阶段你可以临时起一台&6电力高炉&r"
+				"{gto.mv.quests.153B10D3845F65F0.description0}"
 				""
-				"等到下一阶段，我们有更专业的机器替代高炉"
+				"{gto.mv.quests.153B10D3845F65F0.description1}"
 				""
-				"&7是什么呢？是什么呢？好难猜呢……&r"
+				"{gto.mv.quests.153B10D3845F65F0.description2}"
 			]
 			id: "153B10D3845F65F0"
-			subtitle: "烧结"
+			subtitle: "{gto.mv.quests.153B10D3845F65F0.subtitle}"
 			tasks: [{
 				id: "291FF5603997142D"
 				item: "gtocore:alumina_ceramic_block"
@@ -948,7 +953,7 @@
 		{
 			dependencies: ["153B10D3845F65F0"]
 			id: "2065B305595F56DA"
-			subtitle: "切块"
+			subtitle: "{gto.mv.quests.2065B305595F56DA.subtitle}"
 			tasks: [{
 				count: 9L
 				id: "591854199029A3A5"
@@ -961,11 +966,11 @@
 		{
 			dependencies: ["3D1E66868544975F"]
 			description: [
-				"陶瓷材料，是用天然或合成化合物经过成形和高温烧结制成的一类无机非金属材料。具有高熔点、高硬度、高耐磨性、耐氧化等优点。"
+				"{gto.mv.quests.46354D0766391D92.description0}"
 				""
-				"在现阶段，它能作为不错的&e集成电路基板&r为我们所用"
+				"{gto.mv.quests.46354D0766391D92.description1}"
 				""
-				"为了烧制一炉最简单的&e氧化铝陶瓷&r，你需要制备一些&6氢氧化铝粉&r，不过仅仅一炉是不够你发展太远的，你应该尽早搭建起&e陶瓷产线&r"
+				"{gto.mv.quests.46354D0766391D92.description2}"
 			]
 			hide_dependency_lines: true
 			id: "46354D0766391D92"
@@ -982,7 +987,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["&6润滑油&r对提升切割速度至关重要，也是后续大型发电机组持续运转所必需的供应液体"]
+			description: ["{gto.mv.quests.555F4F7869ADAE13.description0}"]
 			hide_dependency_lines: true
 			icon: "gtceu:lubricant_bucket"
 			id: "555F4F7869ADAE13"
@@ -1004,16 +1009,16 @@
 		{
 			dependencies: ["3D1E66868544975F"]
 			description: [
-				"由于电压等级不够高，MV压模机依然不能处理该电压级别的金属&6铝&r"
+				"{gto.mv.quests.24E0E3D10308B17D.description0}"
 				""
-				"实用性大不如&6液化炉&r和&6流体固化器&r"
+				"{gto.mv.quests.24E0E3D10308B17D.description1}"
 				""
-				"&e下个阶段也许会迎来它的春天？&r"
+				"{gto.mv.quests.24E0E3D10308B17D.description2}"
 			]
 			hide_dependency_lines: true
 			id: "24E0E3D10308B17D"
 			shape: "diamond"
-			subtitle: "它的春天尚未到来"
+			subtitle: "{gto.mv.quests.24E0E3D10308B17D.subtitle}"
 			tasks: [{
 				id: "4F6B3E6E3E1442EE"
 				item: "gtceu:mv_extruder"
@@ -1027,7 +1032,7 @@
 				"3D1E66868544975F"
 				"6BB3386725B228D5"
 			]
-			description: ["鉴于它们的效率，热力发电机与蒸汽轮机或许不再是最优选择"]
+			description: ["{gto.mv.quests.4D0710E1E75F0C59.description0}"]
 			icon: "gtceu:mv_gas_turbine"
 			id: "4D0710E1E75F0C59"
 			optional: true
@@ -1071,13 +1076,13 @@
 					type: "item"
 				}
 			]
-			title: "中压时代的电力来源"
+			title: "{gto.mv.quests.4D0710E1E75F0C59.title}"
 			x: -13.0d
 			y: 5.25d
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["中压时代唯一的蓄电方式"]
+			description: ["{gto.mv.quests.49B8588D38683C71.description0}"]
 			hide_dependency_lines: true
 			id: "49B8588D38683C71"
 			shape: "diamond"
@@ -1091,7 +1096,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["比低压机器更高效的机器"]
+			description: ["{gto.mv.quests.447F113C4C105195.description0}"]
 			hide_dependency_lines: true
 			id: "447F113C4C105195"
 			shape: "diamond"
@@ -1109,9 +1114,9 @@
 				"6BB3386725B228D5"
 			]
 			description: [
-				"&6进阶电解机&r解锁了更多获取铝、硅、锂、氟等重要单质的配方"
+				"{gto.mv.quests.2B4C8EDEF659A21B.description0}"
 				""
-				"用它来大量获取&6铝&r和&6硅粉&r吧"
+				"{gto.mv.quests.2B4C8EDEF659A21B.description1}"
 			]
 			id: "2B4C8EDEF659A21B"
 			shape: "hexagon"
@@ -1127,9 +1132,9 @@
 		{
 			dependencies: ["0EE9737781747575"]
 			description: [
-				"MV阶段刻蚀芯片所需的透镜都能使用某些光谱带宽极窄的天然宝石制成"
+				"{gto.mv.quests.37D79F05430D559B.description0}"
 				""
-				"至于更高级的芯片大多都需要通过&e染料浸洗&r以得到窄带宽的透镜"
+				"{gto.mv.quests.37D79F05430D559B.description1}"
 			]
 			id: "37D79F05430D559B"
 			shape: "hexagon"
@@ -1144,7 +1149,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["比低压机器更高效的机器"]
+			description: ["{gto.mv.quests.5C7D1845F91043DC.description0}"]
 			hide_dependency_lines: true
 			id: "5C7D1845F91043DC"
 			shape: "diamond"
@@ -1159,9 +1164,9 @@
 		{
 			dependencies: ["08476EE4F11A0F2E"]
 			description: [
-				"[ \"如\", { \"text\": \"上一章节\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"4FC3EC9C6C25633F\" } }, \"所述，它拥有更高的净化能力和净化范围\" ]"
+				"[\"\", {\"translate\": \"gto.mv.quests.7E448FB79A010162.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"4FC3EC9C6C25633F\"}, \"translate\": \"gto.mv.quests.7E448FB79A010162.description0.rich_text1\"}, {\"translate\": \"gto.mv.quests.7E448FB79A010162.description0.rich_text2\"}]"
 				""
-				"下一阶段或许可以&e完全自动化掏灰&r？"
+				"{gto.mv.quests.7E448FB79A010162.description1}"
 			]
 			id: "7E448FB79A010162"
 			shape: "diamond"
@@ -1176,7 +1181,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["比低压机器更高效的机器"]
+			description: ["{gto.mv.quests.495BD5C6C0CB69DF.description0}"]
 			hide_dependency_lines: true
 			id: "495BD5C6C0CB69DF"
 			shape: "diamond"
@@ -1190,7 +1195,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["比低压机器更高效的机器"]
+			description: ["{gto.mv.quests.4A1E1FDEF6F9FFED.description0}"]
 			hide_dependency_lines: true
 			id: "4A1E1FDEF6F9FFED"
 			shape: "diamond"
@@ -1205,9 +1210,9 @@
 		{
 			dependencies: ["3D1E66868544975F"]
 			description: [
-				"比低压机器更高效的机器"
+				"{gto.mv.quests.51179D5DAF67715A.description0}"
 				""
-				"可以辊轧&6双层板&r和&6致密板&r"
+				"{gto.mv.quests.51179D5DAF67715A.description1}"
 			]
 			hide_dependency_lines: true
 			id: "51179D5DAF67715A"
@@ -1222,7 +1227,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["比低压机器更高效的机器"]
+			description: ["{gto.mv.quests.42F3629A1149D58D.description0}"]
 			hide_dependency_lines: true
 			id: "42F3629A1149D58D"
 			shape: "diamond"
@@ -1236,7 +1241,7 @@
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
-			description: ["比低压机器更高效的机器"]
+			description: ["{gto.mv.quests.18ECBDF3C6975985.description0}"]
 			hide_dependency_lines: true
 			id: "18ECBDF3C6975985"
 			shape: "diamond"
@@ -1301,20 +1306,20 @@
 				item: "gtocore:energetic_alloy_ingot"
 				type: "item"
 			}]
-			title: "MV超导"
+			title: "{gto.mv.quests.1DBBBBC4F368466E.title}"
 			x: -13.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["6015D5CC0A0B4C19"]
 			description: [
-				"在&b中压&r阶段你可以开始使用&e无线能源&r减轻你的布线负担！"
+				"{gto.mv.quests.2386117F9423A54E.description0}"
 				""
-				"不过&6无线能源仓&r需要等到&6HV&r阶段才会解锁，你目前可以使用&6无线能源接收器&r给电池箱和小机器供能"
+				"{gto.mv.quests.2386117F9423A54E.description1}"
 				""
-				"[ \"前往\", { \"text\": \"无线电网\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"20B8E68273D7D0DE\" } }, \"章节查看如何搭建你的无线电网系统\" ]"
+				"[\"\", {\"translate\": \"gto.mv.quests.2386117F9423A54E.description2.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"20B8E68273D7D0DE\"}, \"translate\": \"gto.mv.quests.2386117F9423A54E.description2.rich_text1\"}, {\"translate\": \"gto.mv.quests.2386117F9423A54E.description2.rich_text2\"}]"
 				""
-				"&o&m&7可惜不是无限能源时代"
+				"{gto.mv.quests.2386117F9423A54E.description3}"
 			]
 			hide_dependency_lines: true
 			icon: "gtocore:mv_wireless_input_hatch"
@@ -1323,7 +1328,7 @@
 			size: 1.5d
 			tasks: [{
 				id: "777717888F8ED4EC"
-				title: "&d无线能源时代"
+				title: "{gto.mv.quests.2386117F9423A54E.tasks.777717888F8ED4EC.title}"
 				type: "checkmark"
 			}]
 			x: -6.75d
@@ -1346,13 +1351,13 @@
 		{
 			dependencies: ["0D63E5A54480E693"]
 			description: [
-				"将能提供真空的小机器贴着接口放即可"
+				"{gto.mv.quests.3C7271A1D09BEE0F.description0}"
 				""
-				"&o&7你问如何给多方块机器提供热量？你前面一定已经用过了"
+				"{gto.mv.quests.3C7271A1D09BEE0F.description1}"
 			]
 			id: "3C7271A1D09BEE0F"
 			optional: true
-			subtitle: "也许你有抽真空的需求..."
+			subtitle: "{gto.mv.quests.3C7271A1D09BEE0F.subtitle}"
 			tasks: [{
 				id: "045F4920EB8B05C0"
 				item: "gtocore:vacuum_interface"
@@ -1364,13 +1369,13 @@
 		{
 			dependencies: ["68EFF1609132BDD4"]
 			description: [
-				"欢迎来到&b中压&r阶段！"
+				"{gto.mv.quests.3D1E66868544975F.description0}"
 				""
-				"也许你在之前的阶段都是手动搬运材料进行&e“手工作坊式”&r合成"
+				"{gto.mv.quests.3D1E66868544975F.description1}"
 				""
-				"进入中压时代，你将必须开始搭建几条必要的&e产线&r，否则你不久后会为了反复制备某一大批量需要的材料而&c非常头疼&r"
+				"{gto.mv.quests.3D1E66868544975F.description2}"
 				""
-				"&6进阶集成电路&r是你这个阶段的最终目标"
+				"{gto.mv.quests.3D1E66868544975F.description3}"
 			]
 			id: "3D1E66868544975F"
 			rewards: [{
@@ -1383,13 +1388,13 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "&b你需要天马行空般的想象力"
+			subtitle: "{gto.mv.quests.3D1E66868544975F.subtitle}"
 			tasks: [{
 				id: "314B51C49770F63A"
 				item: "gtceu:mv_machine_hull"
 				type: "item"
 			}]
-			title: "欢迎来到&b中压&r阶段"
+			title: "{gto.mv.quests.3D1E66868544975F.title}"
 			x: -13.0d
 			y: 3.0d
 		}
@@ -1439,7 +1444,7 @@
 				id: "7318916A5F9542BC"
 				type: "checkmark"
 			}]
-			title: "MV部件补助&a（简单）&r"
+			title: "{gto.mv.quests.7DBC3868363B971B.title}"
 			x: -11.5d
 			y: 0.0d
 		}
@@ -1477,7 +1482,7 @@
 				id: "70616588724AAA76"
 				type: "checkmark"
 			}]
-			title: "芯片补助&a（简单）&r"
+			title: "{gto.mv.quests.06AD4784071F6B2F.title}"
 			x: 9.5d
 			y: -2.5d
 		}
@@ -1501,7 +1506,7 @@
 				id: "606BB40B2A7B1A9C"
 				type: "checkmark"
 			}]
-			title: "不锈钢补助&a（简单）&r"
+			title: "{gto.mv.quests.49C87F47E2920611.title}"
 			x: 9.5d
 			y: 4.5d
 		}
@@ -1510,7 +1515,7 @@
 				"3D1E66868544975F"
 				"6BB3386725B228D5"
 			]
-			description: ["同样的，在正式开始制造&bMV&r阶段的机器前，我建议你大量制作马达等部件"]
+			description: ["{gto.mv.quests.08476EE4F11A0F2E.description0}"]
 			id: "08476EE4F11A0F2E"
 			rewards: [{
 				count: 4
@@ -1540,20 +1545,20 @@
 					type: "item"
 				}
 			]
-			title: "&bMV&r部件"
+			title: "{gto.mv.quests.08476EE4F11A0F2E.title}"
 			x: -11.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["5956E4E095324029"]
-			description: ["不是所有标明电压的物品都可以在对应电压内制作，&bMV&r力场发生器就是一个例子，它需要你在&6HV&r阶段制作&6真空冷冻机&r之后才能够制作"]
+			description: ["{gto.mv.quests.4964E72FD76A39C9.description0}"]
 			icon: "gtceu:mv_field_generator"
 			id: "4964E72FD76A39C9"
 			tasks: [{
 				id: "0A3FD6F0ED4BBE21"
 				type: "checkmark"
 			}]
-			title: "&bMV&r力场发生器...?"
+			title: "{gto.mv.quests.4964E72FD76A39C9.title}"
 			x: -10.0d
 			y: -3.0d
 		}
@@ -1562,7 +1567,7 @@
 				"056EC4E6FAF614B7"
 				"0EE9737781747575"
 			]
-			description: ["后面还要用到大量的塑料，我再送你一点"]
+			description: ["{gto.mv.quests.20D2FDD034D5A14E.description0}"]
 			hide_until_deps_visible: true
 			icon: "gtceu:polyethylene_plate"
 			id: "20D2FDD034D5A14E"
@@ -1578,7 +1583,7 @@
 				id: "46F011A8ED2E1B32"
 				type: "checkmark"
 			}]
-			title: "塑料补助再续&a（简单）&r"
+			title: "{gto.mv.quests.20D2FDD034D5A14E.title}"
 			x: -1.5d
 			y: 3.0d
 		}
@@ -1613,7 +1618,7 @@
 				id: "7AD25A3645D842A5"
 				type: "checkmark"
 			}]
-			title: "MV部件补助&e（普通）&r"
+			title: "{gto.mv.quests.1181BA1C31DA3FC8.title}"
 			x: -11.5d
 			y: 0.5d
 		}
@@ -1637,7 +1642,7 @@
 				id: "60E9B303EF57F684"
 				type: "checkmark"
 			}]
-			title: "不锈钢补助&e（普通）&r"
+			title: "{gto.mv.quests.25EF18650F2C069E.title}"
 			x: 9.0d
 			y: 4.5d
 		}
@@ -1646,7 +1651,7 @@
 				"49E5CC5873FA226F"
 				"18E057F31DDC4065"
 			]
-			description: ["从HV开始，普通不再有额外补助。用自己的双手创造一切吧！"]
+			description: ["{gto.mv.quests.2E8860AF6354FFE3.description0}"]
 			hide_until_deps_visible: true
 			icon: "gtceu:advanced_integrated_circuit"
 			id: "2E8860AF6354FFE3"
@@ -1676,19 +1681,19 @@
 				id: "1E9B0223527CC5A1"
 				type: "checkmark"
 			}]
-			title: "芯片补助&e（普通）&r"
+			title: "{gto.mv.quests.2E8860AF6354FFE3.title}"
 			x: 9.0d
 			y: -2.5d
 		}
 		{
 			dependencies: ["0EE9737781747575"]
-			description: ["有些昂贵...值得吗？"]
+			description: ["{gto.mv.quests.7FD151D808A41D6C.description0}"]
 			hide_dependency_lines: true
 			id: "7FD151D808A41D6C"
 			optional: true
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "免费能源"
+			subtitle: "{gto.mv.quests.7FD151D808A41D6C.subtitle}"
 			tasks: [{
 				id: "62AE2C2CABA01A4C"
 				item: "gtocore:energetic_photovoltaic_power_station"
@@ -1700,7 +1705,7 @@
 		{
 			dependencies: ["464BDF98D4BF7B90"]
 			dependency_requirement: "one_completed"
-			description: ["[\"AE之路真正的开始，别忘了去\",{ \"text\": \"应用能源\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"44B2AB98840349D2\" } },\"章节看看你现在能做什么\"]"]
+			description: ["[\"\", {\"translate\": \"gto.mv.quests.3B64850282F3FF1F.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"44B2AB98840349D2\"}, \"translate\": \"gto.mv.quests.3B64850282F3FF1F.description0.rich_text1\"}, {\"translate\": \"gto.mv.quests.3B64850282F3FF1F.description0.rich_text2\"}]"]
 			id: "3B64850282F3FF1F"
 			shape: "square"
 			tasks: [
@@ -1725,20 +1730,20 @@
 					type: "item"
 				}
 			]
-			title: "AE电路板"
+			title: "{gto.mv.quests.3B64850282F3FF1F.title}"
 			x: -5.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["3D1E66868544975F"]
 			description: [
-				"挖矿还是太麻烦了，有没有一种能够无中生有产出材料的方式呢？"
+				"{gto.mv.quests.12A2E4A2905D84DE.description0}"
 				""
-				"有的兄弟有的，GTO保留了从各种石头粉中离心产出所需材料的配方"
+				"{gto.mv.quests.12A2E4A2905D84DE.description1}"
 				""
-				"简单举一个例子，&6闪长岩粉&r&e离心&r可以产出黏土粉，而&6黏土粉&r再经一步&e电解&r则会产出这个阶段大量需要的&b铝&r和&b硅&r"
+				"{gto.mv.quests.12A2E4A2905D84DE.description2}"
 				""
-				"虽然产出慢了一点，但只要挂机一会，就会有大量的材料可以用啦"
+				"{gto.mv.quests.12A2E4A2905D84DE.description3}"
 			]
 			hide_dependency_lines: true
 			icon: "gtceu:diorite_dust"
@@ -1757,7 +1762,7 @@
 					type: "item"
 				}
 			]
-			title: "无中生有"
+			title: "{gto.mv.quests.12A2E4A2905D84DE.title}"
 			x: -10.0d
 			y: 7.5d
 		}
@@ -1767,11 +1772,11 @@
 				"056EC4E6FAF614B7"
 			]
 			description: [
-				"[ \"其具体用途请前往\", { \"text\": \"HV阶段同名任务\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"19B006CEA837B6B4\" } }, \"查看\" ]"
+				"[\"\", {\"translate\": \"gto.mv.quests.37AA29B1A84241FA.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"19B006CEA837B6B4\"}, \"translate\": \"gto.mv.quests.37AA29B1A84241FA.description0.rich_text1\"}, {\"translate\": \"gto.mv.quests.37AA29B1A84241FA.description0.rich_text2\"}]"
 				""
-				"简单难度下，虚拟物品的解锁条件提前"
+				"{gto.mv.quests.37AA29B1A84241FA.description1}"
 				""
-				"请无视HV阶段的解锁条件"
+				"{gto.mv.quests.37AA29B1A84241FA.description2}"
 			]
 			hide_dependency_lines: true
 			hide_until_deps_visible: true
@@ -1784,7 +1789,7 @@
 			tasks: [
 				{
 					id: "6359CBCDF29670D9"
-					item: "gtocore:virtual_item_supply_machine"
+					item: "gtocore:virtual_ingredient_provider"
 					type: "item"
 				}
 				{
@@ -1800,7 +1805,7 @@
 					type: "item"
 				}
 			]
-			title: "&e可编程仓室&r&a（简单）&r"
+			title: "{gto.mv.quests.37AA29B1A84241FA.title}"
 			x: -6.5d
 			y: 7.5d
 		}
@@ -1810,9 +1815,9 @@
 				"056EC4E6FAF614B7"
 			]
 			description: [
-				"简单模式陶瓷无需压制成型"
+				"{gto.mv.quests.2F425A6C60A19728.description0}"
 				""
-				"&o&7史蒂夫的手可以解决一切"
+				"{gto.mv.quests.2F425A6C60A19728.description1}"
 			]
 			hide_until_deps_visible: true
 			icon: "gtocore:isostatic_press"
@@ -1822,11 +1827,11 @@
 				id: "14199E779BE81B61"
 				type: "checkmark"
 			}]
-			title: "大力出奇迹&a（简单）&r"
+			title: "{gto.mv.quests.2F425A6C60A19728.title}"
 			x: 0.0d
 			y: -5.5d
 		}
 	]
-	subtitle: ["Tier2-MV"]
-	title: "4. 中压(MV)"
+	subtitle: ["{gto.mv.subtitle0}"]
+	title: "{gto.mv.title}"
 }

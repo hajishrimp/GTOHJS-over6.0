@@ -146,7 +146,7 @@
 			rotation: 0.0d
 			width: 1.1d
 			x: -5.0d
-			y: 11.5d
+			y: 12.0d
 		}
 		{
 			color: 16711935
@@ -1009,7 +1009,7 @@
 			rotation: 0.0d
 			width: 1.0d
 			x: -5.7d
-			y: 11.5d
+			y: 12.0d
 		}
 		{
 			height: 1.1d
@@ -1017,7 +1017,7 @@
 			rotation: 0.0d
 			width: 1.1d
 			x: -5.0d
-			y: 11.5d
+			y: 12.0d
 		}
 		{
 			color: 4265213
@@ -1183,6 +1183,32 @@
 			x: 7.5d
 			y: 19.0d
 		}
+		{
+			height: 1.0d
+			image: "gtocore:item/circuit/suprachronal_hv"
+			rotation: 0.0d
+			width: 1.0d
+			x: -5.5d
+			y: 11.0d
+		}
+		{
+			color: 4265213
+			height: 1.1d
+			image: "ftbquests:block/barrier"
+			order: 1
+			rotation: 0.0d
+			width: 1.1d
+			x: -5.0d
+			y: 11.0d
+		}
+		{
+			height: 1.1d
+			image: "gtocore:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_top"
+			rotation: 0.0d
+			width: 1.1d
+			x: -5.0d
+			y: 11.0d
+		}
 	]
 	order_index: 0
 	quest_links: [
@@ -1225,17 +1251,17 @@
 				"2D899AFE07E20FEF"
 			]
 			description: [
-				"[\"你终于可以制作\",{ \"text\": \"应用能源(AE2)\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"5FCFE3D6B36CC409\" } },\"的敲门砖——\",{\"color\":\"gold\",\"text\":\"能源接收器\"},\"了！\"]"
+				"[\"\", {\"translate\": \"gto.ae.quests.5FCFE3D6B36CC409.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"5FCFE3D6B36CC409\"}, \"translate\": \"gto.ae.quests.5FCFE3D6B36CC409.description0.rich_text1\"}, {\"translate\": \"gto.ae.quests.5FCFE3D6B36CC409.description0.rich_text2\"}, {\"color\": \"gold\", \"translate\": \"gto.ae.quests.5FCFE3D6B36CC409.description0.rich_text3\"}, {\"translate\": \"gto.ae.quests.5FCFE3D6B36CC409.description0.rich_text4\"}]"
 				""
-				"&o&b不过先别太激动&r&o&7——可惜的是，在LV时代你能做的AE物品其实就只有这玩意儿（还有其他几个小玩意）……"
+				"{gto.ae.quests.5FCFE3D6B36CC409.description1}"
 				""
-				"&o&7想要真正在AE上大展拳脚？还是得等到MV才行。"
+				"{gto.ae.quests.5FCFE3D6B36CC409.description2}"
 				""
-				"AE机器和ME网络都需要AE能量才能工作，使用&6能源接收器&r将GT的电能转化为AE能量"
+				"{gto.ae.quests.5FCFE3D6B36CC409.description3}"
 				""
-				"GTO的AE默认&a无限频道&r，无需&6ME控制器&r，只需要确保为当前网络提供足够的能量即可"
+				"{gto.ae.quests.5FCFE3D6B36CC409.description4}"
 				""
-				"&o&7如果你还不会AE，请尽快寻找教程快速入门。本包无需精通AE，但至少需要了解如何下单。"
+				"{gto.ae.quests.5FCFE3D6B36CC409.description5}"
 			]
 			icon: "ae2:energy_acceptor"
 			id: "5FCFE3D6B36CC409"
@@ -1247,13 +1273,13 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "没有频道的AE真好"
+			subtitle: "{gto.ae.quests.5FCFE3D6B36CC409.subtitle}"
 			tasks: [{
 				id: "603914C7BECB258E"
 				item: "ae2:energy_acceptor"
 				type: "item"
 			}]
-			title: "应用能源起步"
+			title: "{gto.ae.quests.5FCFE3D6B36CC409.title}"
 			x: -9.0d
 			y: 1.5d
 		}
@@ -1265,16 +1291,16 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"放入&6存储元件&r，ME网络几乎可以存储任何东西"
+				"{gto.ae.quests.041ABD90CDDE00AA.description0}"
 				""
-				"&e避免将大量带有NBT的物品存入网络&r，虽然存储元件没有种类限制了，但依然会造成不可避免的&4性能延迟&r"
+				"{gto.ae.quests.041ABD90CDDE00AA.description1}"
 			]
 			icon: "ae2:drive"
 			id: "041ABD90CDDE00AA"
 			min_required_dependencies: 2
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "你的网络存储~扩容区"
+			subtitle: "{gto.ae.quests.041ABD90CDDE00AA.subtitle}"
 			tasks: [{
 				id: "7D61B797BE889A30"
 				item: "ae2:drive"
@@ -1288,10 +1314,10 @@
 				"23D906A09C3631CB"
 				"04581C43F7B0BBCE"
 			]
-			description: ["无线传输&c当前维度的&r网络，只能一对一连接！"]
+			description: ["{gto.ae.quests.083934744ECD19FB.description0}"]
 			icon: "expatternprovider:wireless_connect"
 			id: "083934744ECD19FB"
-			subtitle: "Wifi到处飞"
+			subtitle: "{gto.ae.quests.083934744ECD19FB.subtitle}"
 			tasks: [
 				{
 					id: "7DFB1FD2AE281C46"
@@ -1304,16 +1330,16 @@
 					type: "item"
 				}
 			]
-			title: "无线连接"
+			title: "{gto.ae.quests.083934744ECD19FB.title}"
 			x: -19.0d
 			y: 9.5d
 		}
 		{
 			dependencies: ["23D906A09C3631CB"]
-			description: ["将&6无线终端&r塞入ME无线网络访问点的&e右上角槽位&r可以让无线终端远程访问ME网络，不过你应该更喜欢&6量子桥卡&r"]
+			description: ["{gto.ae.quests.58E3D6A420B632B1.description0}"]
 			icon: "ae2:wireless_access_point"
 			id: "58E3D6A420B632B1"
-			subtitle: "终于可以随时随地访问了"
+			subtitle: "{gto.ae.quests.58E3D6A420B632B1.subtitle}"
 			tasks: [
 				{
 					id: "46F75529DA44230A"
@@ -1326,16 +1352,16 @@
 					type: "item"
 				}
 			]
-			title: " 无线终端的访问入口"
+			title: "{gto.ae.quests.58E3D6A420B632B1.title}"
 			x: -21.0d
 			y: 11.5d
 		}
 		{
 			dependencies: ["4736D9B3A2EE6AD8"]
 			description: [
-				"可以用来搬运ME接口和ME样板供应器，同时保存内部配置和样板"
+				"{gto.ae.quests.61EC63B70D435744.description0}"
 				""
-				"&7对准并Shift右击&r"
+				"{gto.ae.quests.61EC63B70D435744.description1}"
 			]
 			hide_dependency_lines: true
 			id: "61EC63B70D435744"
@@ -1350,7 +1376,7 @@
 				}
 				type: "item"
 			}]
-			title: "可以搬运的AE"
+			title: "{gto.ae.quests.61EC63B70D435744.title}"
 			x: -13.0d
 			y: 1.5d
 		}
@@ -1361,17 +1387,17 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"使用&6催生器&r加速母岩生成。催生器的顶面和底面可用于输入能量，周围四个面&e紧贴母岩&r来加速石英芽生长"
+				"{gto.ae.quests.3ACFA6C39D38154C.description0}"
 				""
-				"同样也可以用来加速其他通过随机刻生长的作物"
+				"{gto.ae.quests.3ACFA6C39D38154C.description1}"
 				""
-				"&o&7使用破坏面板和存储总线做个子网络实现自动采集&r"
+				"{gto.ae.quests.3ACFA6C39D38154C.description2}"
 				""
-				"&o&8直接挖赛特斯石英矿脉可能来的更快"
+				"{gto.ae.quests.3ACFA6C39D38154C.description3}"
 			]
 			icon: "ae2:flawless_budding_quartz"
 			id: "3ACFA6C39D38154C"
-			subtitle: "无限的赛特斯石英水晶"
+			subtitle: "{gto.ae.quests.3ACFA6C39D38154C.subtitle}"
 			tasks: [
 				{
 					id: "7FED0425A7ED8BEF"
@@ -1384,6 +1410,9 @@
 						Count: 1
 						id: "itemfilters:or"
 						tag: {
+							display: {
+								Name: "{\"translate\": \"gto.ae.quests.3ACFA6C39D38154C.tasks.148D4082FB8FEE2B.name\"}"
+							}
 							items: [
 								{
 									Count: 1b
@@ -1405,11 +1434,10 @@
 						}
 					}
 					optional_task: true
-					title: "任意赛特斯石英母岩"
 					type: "item"
 				}
 			]
-			title: "原版的赛特斯石英水晶获取方式"
+			title: "{gto.ae.quests.3ACFA6C39D38154C.title}"
 			x: -13.0d
 			y: 13.5d
 		}
@@ -1419,13 +1447,13 @@
 				"592D975F3146151E"
 			]
 			description: [
-				"将贴着的方块的内容物主动抽取至ME网络，没有过滤时默认全部抽取"
+				"{gto.ae.quests.727CCA6FB49E142D.description0}"
 				""
-				"经修改，单次抽取上限非常高"
+				"{gto.ae.quests.727CCA6FB49E142D.description1}"
 			]
 			icon: "ae2:import_bus"
 			id: "727CCA6FB49E142D"
-			subtitle: "ME网络的交互节点"
+			subtitle: "{gto.ae.quests.727CCA6FB49E142D.subtitle}"
 			tasks: [{
 				id: "4F140DF629F92614"
 				item: "ae2:import_bus"
@@ -1436,13 +1464,13 @@
 		}
 		{
 			description: [
-				"在外探索看到一个巨坑，挖掉外层的陨石（不要丢），挖掉神秘方块即可获得"
+				"{gto.ae.quests.50158929D20CC96E.description0}"
 				""
-				"[\"如果你不知道该怎么寻找，不妨试试\",{ \"text\": \"指南针\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"5511502A8AECF505\" } }]"
+				"[\"\", {\"translate\": \"gto.ae.quests.50158929D20CC96E.description1.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"5511502A8AECF505\"}, \"translate\": \"gto.ae.quests.50158929D20CC96E.description1.rich_text1\"}]"
 			]
 			icon: "ae2:mysterious_cube"
 			id: "50158929D20CC96E"
-			subtitle: "小小的压印模板铸造宏大的自动化网络"
+			subtitle: "{gto.ae.quests.50158929D20CC96E.subtitle}"
 			tasks: [
 				{
 					id: "286AAF8C56D2017C"
@@ -1465,20 +1493,20 @@
 					type: "item"
 				}
 			]
-			title: "外星科技"
+			title: "{gto.ae.quests.50158929D20CC96E.title}"
 			x: -13.0d
 			y: 3.5d
 		}
 		{
 			dependencies: ["22C6DDA438A429F9"]
-			description: ["&6可切换显示元件&r是&6显示元件&r的高级版本，可实现&e选择性显示&r网络的内容物，同时带有&e可切换启用&r功能"]
+			description: ["{gto.ae.quests.0831B736EDA76FB7.description0}"]
 			icon: {
 				Count: 1
 				id: "ae2_toggleable_view_cell:toggleable_view_cell"
 				tag: { }
 			}
 			id: "0831B736EDA76FB7"
-			subtitle: "清爽的界面"
+			subtitle: "{gto.ae.quests.0831B736EDA76FB7.subtitle}"
 			tasks: [{
 				id: "464B9A986910402E"
 				item: {
@@ -1488,7 +1516,7 @@
 				}
 				type: "item"
 			}]
-			title: "用来隐藏一些你不想看到的玩意"
+			title: "{gto.ae.quests.0831B736EDA76FB7.title}"
 			x: 2.5d
 			y: 16.5d
 		}
@@ -1496,13 +1524,13 @@
 			dependencies: ["034D579A41F2ED3D"]
 			hide_dependency_lines: true
 			id: "79701B57BFDAE266"
-			subtitle: "好家伙！"
+			subtitle: "{gto.ae.quests.79701B57BFDAE266.subtitle}"
 			tasks: [{
 				id: "16185C4241976E8C"
 				item: "ae2netanalyser:network_analyser"
 				type: "item"
 			}]
-			title: "检查网络的工具"
+			title: "{gto.ae.quests.79701B57BFDAE266.title}"
 			x: -15.0d
 			y: 1.5d
 		}
@@ -1512,24 +1540,24 @@
 				"6A8869A6275ECA3E"
 			]
 			description: [
-				"&eCredit:MC百科&r"
+				"{gto.ae.quests.2AA0714363BA85CB.description0}"
 				""
-				"每个&6装配矩阵样板核心&r都可以容纳&236&r个&6合成样板&r，相当于&24&r个&6ME样板供应器&r或&21&r个&6ME扩展样板供应器&r"
-				"每个&6装配矩阵合成核心&r都可以同时执行&28&r个&6合成任务&r，大约相当于&216&r个&6分子装配室&r或&21&r个&6扩展分子装配室&r"
-				"每个&6装配矩阵速度核心&r都可以提供类似于加速卡的效果，&e最多生效5个&r"
+				"{gto.ae.quests.2AA0714363BA85CB.description1}"
+				"{gto.ae.quests.2AA0714363BA85CB.description2}"
+				"{gto.ae.quests.2AA0714363BA85CB.description3}"
 				""
-				"外层："
-				"&6装配矩阵框架&r ：用于搭建装配矩阵的每一条棱，框定了装配矩阵的大小，默认外径最大为 7×7×7"
-				"&6装配矩阵墙壁/装配矩阵玻璃&r ：用于搭建装配矩阵的每一个面，将面上填满即可"
+				"{gto.ae.quests.2AA0714363BA85CB.description4}"
+				"{gto.ae.quests.2AA0714363BA85CB.description5}"
+				"{gto.ae.quests.2AA0714363BA85CB.description6}"
 				""
-				"内部："
-				"&6装配矩阵样板核心&r ：&c至少安装1个&r，用于为装配矩阵提供样板容量，每个可以容纳36个合成样板"
-				"&6装配矩阵合成核心&r ：&c至少安装1个&r，用于让装配矩阵进行合成，每个可以同时执行8个合成任务"
-				"&6装配矩阵速度核心&r ： &c最多生效5个&r，用于为装配矩阵加速"
+				"{gto.ae.quests.2AA0714363BA85CB.description7}"
+				"{gto.ae.quests.2AA0714363BA85CB.description8}"
+				"{gto.ae.quests.2AA0714363BA85CB.description9}"
+				"{gto.ae.quests.2AA0714363BA85CB.description10}"
 			]
 			icon: "expatternprovider:assembler_matrix_pattern"
 			id: "2AA0714363BA85CB"
-			subtitle: "分子装配室是你吗？"
+			subtitle: "{gto.ae.quests.2AA0714363BA85CB.subtitle}"
 			tasks: [
 				{
 					id: "46386A405B2E415F"
@@ -1557,7 +1585,7 @@
 					type: "item"
 				}
 			]
-			title: "装配矩阵"
+			title: "{gto.ae.quests.2AA0714363BA85CB.title}"
 			x: -3.0d
 			y: 1.5d
 		}
@@ -1566,10 +1594,10 @@
 				"65F8F5D59B949D3B"
 				"2F6C81E3B10365E8"
 			]
-			description: ["不存在总成版本"]
+			description: ["{gto.ae.quests.2DAEB70539AACE1A.description0}"]
 			icon: "gtceu:me_input_bus"
 			id: "2DAEB70539AACE1A"
-			subtitle: "好用，爱用，多用"
+			subtitle: "{gto.ae.quests.2DAEB70539AACE1A.subtitle}"
 			tasks: [
 				{
 					id: "1EB5F3B4B79F7730"
@@ -1582,7 +1610,7 @@
 					type: "item"
 				}
 			]
-			title: "ME输入总线和ME输入仓"
+			title: "{gto.ae.quests.2DAEB70539AACE1A.title}"
 			x: -7.0d
 			y: 9.5d
 		}
@@ -1592,23 +1620,23 @@
 				"7E1C35C2DE805E6B"
 			]
 			description: [
-				"支持&l&e样板之间的完全隔离&r&r，妈妈再也不用担心我化反串配方了！"
+				"{gto.ae.quests.0BC456B4331C09F5.description0}"
 				""
-				"有特殊的优化，配方处理性能比普通的仓更好："
+				"{gto.ae.quests.0BC456B4331C09F5.description1}"
 				""
-				"- 优化的发配机制，按发配数量自动翻倍内部样板，实现一次性全部发完，大幅降低发配的性能消耗"
-				"- 优化的配方处理机制，使用原生类型，没有二次转换"
-				"- 缓存样板对应的配方，下次查找时直接调用这个配方，而不是重新搜索"
+				"{gto.ae.quests.0BC456B4331C09F5.description2}"
+				"{gto.ae.quests.0BC456B4331C09F5.description3}"
+				"{gto.ae.quests.0BC456B4331C09F5.description4}"
 				""
-				"若无特殊说明，样板总成可以独立于机器设置配方类型，从而实现一台机器运行多种配方类型的配方"
+				"{gto.ae.quests.0BC456B4331C09F5.description5}"
 				""
-				"另外，样板总成被破坏后能够保留其内部所有样板！"
+				"{gto.ae.quests.0BC456B4331C09F5.description6}"
 				""
-				"注意样板总成和其他的输入仓室之间默认&e开启隔离&r，你需要&6喷漆罐&r来手动解除隔离"
+				"{gto.ae.quests.0BC456B4331C09F5.description7}"
 			]
 			icon: "gtceu:me_pattern_buffer"
 			id: "0BC456B4331C09F5"
-			subtitle: "更好的下单"
+			subtitle: "{gto.ae.quests.0BC456B4331C09F5.subtitle}"
 			tasks: [{
 				id: "68D37A606413E9A9"
 				item: "gtceu:me_pattern_buffer"
@@ -1622,11 +1650,11 @@
 				"76512605B551599A"
 				"0A9501C9027AC03D"
 			]
-			description: ["和纠缠方块类似，可以代理一个流体或物品容器，相当于隔空操作方块进行物流！"]
+			description: ["{gto.ae.quests.5F522D73AF5F1B2F.description0}"]
 			icon: "gtocore:tesseract_generator"
 			id: "5F522D73AF5F1B2F"
 			optional: true
-			subtitle: "比镜像更好"
+			subtitle: "{gto.ae.quests.5F522D73AF5F1B2F.subtitle}"
 			tasks: [
 				{
 					id: "0BDCC9DBE42F86B1"
@@ -1646,26 +1674,26 @@
 					type: "item"
 				}
 			]
-			title: "超立方效应的应用"
+			title: "{gto.ae.quests.5F522D73AF5F1B2F.title}"
 			x: -19.0d
 			y: 19.5d
 		}
 		{
 			dependencies: ["7C9277B717E90328"]
 			description: [
-				"&6机器控制覆盖版&r和&6发信器&r互相配合，利用&e红石信号&r做到ME网络&b特定&r物品或流体的&e库存维持&r（各种ME仓室也原生支持红石控制，你也可以直接让发信器控制ME仓室）"
+				"{gto.ae.quests.44487970FC3FBAED.description0}"
 				""
-				"比如和&e大化反&r搭配就可以自动合成&e硫酸&r等常用的化工材料，这样下单合成就不必因产能问题成为合成瓶颈"
+				"{gto.ae.quests.44487970FC3FBAED.description1}"
 				""
-				"&6ME请求器&r也可以做到这点，但其属于自动下单，会占用到&eCPU&r进行合成"
+				"{gto.ae.quests.44487970FC3FBAED.description2}"
 				""
-				"&o&7也许你还知道可以用触发总线与发信器配合，但我们不建议你这么做。触发总线的频繁开关会导致频繁重建网络拓扑，大量使用会导致TPS大幅下降"
+				"{gto.ae.quests.44487970FC3FBAED.description3}"
 			]
 			icon: "gtceu:large_chemical_reactor"
 			id: "44487970FC3FBAED"
 			shape: "pentagon"
 			size: 1.2d
-			subtitle: "不要总使用样板下单，你的时间很宝贵"
+			subtitle: "{gto.ae.quests.44487970FC3FBAED.subtitle}"
 			tasks: [
 				{
 					id: "7272315A9193DDF3"
@@ -1684,7 +1712,7 @@
 					type: "item"
 				}
 			]
-			title: "如何使用ME网络进行简单的缓存"
+			title: "{gto.ae.quests.44487970FC3FBAED.title}"
 			x: -13.0d
 			y: 19.5d
 		}
@@ -1694,9 +1722,9 @@
 				"2F6C81E3B10365E8"
 			]
 			description: [
-				"将多方块机器的产物直接输出到ME网络！"
+				"{gto.ae.quests.69DF9DE9F7176FD0.description0}"
 				""
-				"该类仓可以让机器使用异步输出，让配方输出完全不占用TPS"
+				"{gto.ae.quests.69DF9DE9F7176FD0.description1}"
 			]
 			id: "69DF9DE9F7176FD0"
 			tasks: [
@@ -1711,7 +1739,7 @@
 					type: "item"
 				}
 			]
-			title: "ME输出总线和ME输出仓"
+			title: "{gto.ae.quests.69DF9DE9F7176FD0.title}"
 			x: -7.0d
 			y: 7.5d
 		}
@@ -1722,12 +1750,12 @@
 				"2AA0714363BA85CB"
 			]
 			description: [
-				"自动按发配数量翻倍样板，因此无需并行单元"
-				"直接消耗输入，提取输出到机器，没有模拟合成工序"
+				"{gto.ae.quests.05833AD0EAA634A7.description0}"
+				"{gto.ae.quests.05833AD0EAA634A7.description1}"
 			]
 			icon: "gtocore:super_molecular_assembler"
 			id: "05833AD0EAA634A7"
-			subtitle: "比装配矩阵更快，性能更好"
+			subtitle: "{gto.ae.quests.05833AD0EAA634A7.subtitle}"
 			tasks: [
 				{
 					id: "3D6458617F862FBE"
@@ -1750,22 +1778,22 @@
 				"7E1C35C2DE805E6B"
 			]
 			description: [
-				"&6ME驱动器&r的多方块版本，格雷公司™主脑的唯一数据中心，由于你晋升到了&dLuV&r阶段，公司为你开放了制作这台&4终&r&9极&r&e存&r&a储&r&d器&r的权限以满足你的所需"
+				"{gto.ae.quests.430034AB98D8453B.description0}"
 				""
-				"不同级别的&6存储核心&r能存储的数据量也不同。&6存储核心&r可以&e混搭&r安装"
+				"{gto.ae.quests.430034AB98D8453B.description1}"
 				""
-				"通过&6ME存储访问仓&r连接ME网络"
+				"{gto.ae.quests.430034AB98D8453B.description2}"
 				""
-				"存储器UI中的索引调整为&e[机器]&r时，存储空间与&6存储器主机&r绑定，拆除主机后会发现其上带着标记存储空间的nbt；"
+				"{gto.ae.quests.430034AB98D8453B.description3}"
 				""
-				"存储器UI中的索引调整为&e[玩家]&r时，存储空间与&6玩家&r绑定，且由同一玩家放下的存储器会共享存储空间。"
+				"{gto.ae.quests.430034AB98D8453B.description4}"
 				""
-				"&7&m记得供电&r"
+				"{gto.ae.quests.430034AB98D8453B.description5}"
 			]
 			hide_dependent_lines: true
 			icon: "gtocore:me_storage"
 			id: "430034AB98D8453B"
-			subtitle: "格雷科技™信息园数据中心"
+			subtitle: "{gto.ae.quests.430034AB98D8453B.subtitle}"
 			tasks: [
 				{
 					id: "116B0FBE8F914A59"
@@ -1785,7 +1813,7 @@
 				}
 			]
 			x: -5.0d
-			y: 11.5d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -1793,9 +1821,9 @@
 				"7DD3E20C1AF38823"
 			]
 			description: [
-				"不会消耗催化剂的耐久"
+				"{gto.ae.quests.6F43BA73FE817566.description0}"
 				""
-				"这个总成还支持你把催化剂直接作为&b虚拟物品&r编入&6样板&r中（终于！）"
+				"{gto.ae.quests.6F43BA73FE817566.description1}"
 			]
 			id: "6F43BA73FE817566"
 			tasks: [{
@@ -1811,7 +1839,7 @@
 				"0BC456B4331C09F5"
 				"256F90AFB461107E"
 			]
-			description: ["三种样板总成都有其对应的升级器"]
+			description: ["{gto.ae.quests.62402E1DBC9CF1B4.description0}"]
 			icon: "gtocore:me_extend_pattern_buffer"
 			id: "62402E1DBC9CF1B4"
 			tasks: [
@@ -1836,7 +1864,7 @@
 				"1612D1DEB3A7BE2D"
 			]
 			id: "669DBEFFDD7B3496"
-			subtitle: "样板总成再次升级！"
+			subtitle: "{gto.ae.quests.669DBEFFDD7B3496.subtitle}"
 			tasks: [{
 				id: "2F54086EC6BEF54D"
 				item: "gtocore:me_extend_pattern_buffer_ultra"
@@ -1850,39 +1878,38 @@
 				"43974ABFAE99587B"
 				"056EC4E6FAF614B7"
 				"073CEA22FD3EF535"
-				"3237EF5DBFF07740"
 				"2D899AFE07E20FEF"
 			]
 			description: [
-				"只在简单模式可用！"
+				"{gto.ae.quests.47506298B1BD1780.description0}"
 				""
-				"放入样板并连接ME网络以自动发配合成原料，继承了普通样板总成的所有优化特性"
+				"{gto.ae.quests.47506298B1BD1780.description1}"
 			]
 			hide_until_deps_visible: true
 			id: "47506298B1BD1780"
 			optional: true
-			subtitle: "超前期的样板总成"
+			subtitle: "{gto.ae.quests.47506298B1BD1780.subtitle}"
 			tasks: [{
 				id: "0E7F69BEAF6D4D5D"
 				item: "gtocore:me_simple_pattern_buffer"
 				type: "item"
 			}]
-			title: "ME简单样板总成&a（简单）&r"
+			title: "{gto.ae.quests.47506298B1BD1780.title}"
 			x: -5.0d
 			y: -0.5d
 		}
 		{
 			description: [
-				"&6赛特斯石英水晶&r有多种来源，最简便的方法就是直接熔炼&6赛特斯石英矿&r，不过这会损失一些副产物"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description0}"
 				""
-				"你也可以选择其他方法："
+				"{gto.ae.quests.0A68C0CFACCB6C07.description1}"
 				""
-				"· &6世界交互&r"
-				"· &6筛选纯净赛特斯石英矿&r"
-				"· &6高压釜&r"
-				"· &6聚爆&r"
-				"· &6村民交易&r"
-				"· &6物质重组&r"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description2}"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description3}"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description4}"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description5}"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description6}"
+				"{gto.ae.quests.0A68C0CFACCB6C07.description7}"
 			]
 			id: "0A68C0CFACCB6C07"
 			shape: "hexagon"
@@ -1904,7 +1931,7 @@
 			id: "034D579A41F2ED3D"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "AE的科技起步"
+			subtitle: "{gto.ae.quests.034D579A41F2ED3D.subtitle}"
 			tasks: [
 				{
 					id: "24CFB5461290BB0A"
@@ -1927,7 +1954,7 @@
 		}
 		{
 			dependencies: ["28C9BF5C59F5F723"]
-			description: ["这个机器不能压印模板，你需要使用激光蚀刻机"]
+			description: ["{gto.ae.quests.2695890B68ED84DE.description0}"]
 			hide_until_deps_visible: true
 			id: "2695890B68ED84DE"
 			optional: true
@@ -1936,13 +1963,13 @@
 				item: "ae2:inscriber"
 				type: "item"
 			}]
-			title: "压印器（&e普通&r \\& &d专家&r）"
+			title: "{gto.ae.quests.2695890B68ED84DE.title}"
 			x: -13.0d
 			y: 5.5d
 		}
 		{
 			dependencies: ["5FCFE3D6B36CC409"]
-			description: ["火力发电机，只不过发出的是AE能量，你基本用不到它——毕竟你都有能源接收器了！"]
+			description: ["{gto.ae.quests.5A61876797165680.description0}"]
 			id: "5A61876797165680"
 			optional: true
 			tasks: [{
@@ -1958,7 +1985,7 @@
 				"62583BF8F3AAE290"
 				"21C0E1FEC1347A3A"
 			]
-			description: ["ME网络使用的线缆，如果你不是专家模式，只使用这种线缆就足够了"]
+			description: ["{gto.ae.quests.0E9F8C57145D61AB.description0}"]
 			id: "0E9F8C57145D61AB"
 			shape: "hexagon"
 			size: 1.5d
@@ -1972,7 +1999,7 @@
 		}
 		{
 			dependencies: ["0A71F8193A3A39AE"]
-			description: ["它传输AE能量，但不传输AE频道，常用于隔开两个网络"]
+			description: ["{gto.ae.quests.62583BF8F3AAE290.description0}"]
 			id: "62583BF8F3AAE290"
 			tasks: [{
 				id: "38CA37F28FCBC3FC"
@@ -1985,12 +2012,12 @@
 		{
 			dependencies: ["2E9889C32059C956"]
 			description: [
-				"你会需要很多福鲁伊克斯水晶来搭建你的ME网络，和赛特斯水晶（粉）类似，同样有多种来源："
+				"{gto.ae.quests.21C0E1FEC1347A3A.description0}"
 				""
-				"· &6世界交互&r，将&e下界石英&r、&e红石粉&r、&e充能赛特斯石英水晶&r丢进水中。纯种的AE人喜欢用纯AE实现自动化！"
-				"· &6电弧发生器&r，&e一步产出&r，强力推荐"
-				"· &6村民交易&r，由于有&e简易村民&r模组的存在，你也可以用&e自动村民交易&r的方式获取，但单方块产能存在限制，只适合少量获取"
-				"· &6聚爆&r，搅一搅，爆一爆！谁让你无意中处理出了太多无用的&e炸药&r和&e粉末&r呢！"
+				"{gto.ae.quests.21C0E1FEC1347A3A.description1}"
+				"{gto.ae.quests.21C0E1FEC1347A3A.description2}"
+				"{gto.ae.quests.21C0E1FEC1347A3A.description3}"
+				"{gto.ae.quests.21C0E1FEC1347A3A.description4}"
 			]
 			id: "21C0E1FEC1347A3A"
 			shape: "hexagon"
@@ -2006,9 +2033,9 @@
 		{
 			dependencies: ["0A68C0CFACCB6C07"]
 			description: [
-				"&6赛特斯石英粉&r同样有很多来源，你可以选择不处理石英矿，直接将&e粗赛特斯石英&r投入&e熔炉&r并&e磨粉&r是不错的选择"
+				"{gto.ae.quests.0A71F8193A3A39AE.description0}"
 				""
-				"当然，如果你搭建了一套矿物处理产线，就可以从远古世界挖掘到的&e赛特斯石英矿&r/&e石英岩矿&r处理出大量&6赛特斯石英粉&r"
+				"{gto.ae.quests.0A71F8193A3A39AE.description1}"
 			]
 			id: "0A71F8193A3A39AE"
 			tasks: [{
@@ -2036,7 +2063,7 @@
 				"10F52803BCD77DA0"
 				"2DAEB70539AACE1A"
 			]
-			description: ["和普通输出总成类似，能够同时输出物品和流体"]
+			description: ["{gto.ae.quests.498909CBDFB62BF6.description0}"]
 			id: "498909CBDFB62BF6"
 			tasks: [{
 				id: "37F194EF5817C03F"
@@ -2049,9 +2076,9 @@
 		{
 			dependencies: ["2DAEB70539AACE1A"]
 			description: [
-				"开启自动拉取会直接拉取网络前16的物品，流体，建议做个子网络进行自动拉取"
+				"{gto.ae.quests.3630926A272B730B.description0}"
 				""
-				"不存在总成版本"
+				"{gto.ae.quests.3630926A272B730B.description1}"
 			]
 			id: "3630926A272B730B"
 			tasks: [
@@ -2066,7 +2093,7 @@
 					type: "item"
 				}
 			]
-			title: "ME库存输入总线和ME库存输入仓"
+			title: "{gto.ae.quests.3630926A272B730B.title}"
 			x: -5.0d
 			y: 9.5d
 		}
@@ -2079,7 +2106,7 @@
 			id: "592D975F3146151E"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "AE的工业起步"
+			subtitle: "{gto.ae.quests.592D975F3146151E.subtitle}"
 			tasks: [
 				{
 					id: "2EB31741E39CA278"
@@ -2098,13 +2125,13 @@
 		{
 			dependencies: ["592D975F3146151E"]
 			description: [
-				"可以自动接收其他相邻方块主动传输过来的物品并送入ME网络"
+				"{gto.ae.quests.00382B6C74390B0A.description0}"
 				""
-				"也可以从ME网络中获取物品暂时存储在自身，等待相邻方块抽取"
+				"{gto.ae.quests.00382B6C74390B0A.description1}"
 				""
-				"有和&6存储总线&r搭配的进阶用法，会将链接的ME网络模拟成一个&e存储容器&r，可用于过滤和构建子网"
+				"{gto.ae.quests.00382B6C74390B0A.description2}"
 				""
-				"&o&7不会主动输出"
+				"{gto.ae.quests.00382B6C74390B0A.description3}"
 			]
 			id: "00382B6C74390B0A"
 			tasks: [{
@@ -2118,11 +2145,11 @@
 		{
 			dependencies: ["00382B6C74390B0A"]
 			description: [
-				"字面意义，会将ME网络中&e无处可去的&r物品存入贴着的方块，也可以读取贴着的方块的内容物显示在ME网络中"
+				"{gto.ae.quests.00A99DAC629CF95C.description0}"
 				""
-				"有和&6ME接口&r搭配的进阶用法，贴着ME接口放置可将ME接口所在的ME网络视为一个&e存储容器&r，可用于过滤和构建子网"
+				"{gto.ae.quests.00A99DAC629CF95C.description1}"
 				""
-				"&o&7直接使用它并不能抽取已经在其他存储容器（如驱动器）中的物品"
+				"{gto.ae.quests.00A99DAC629CF95C.description2}"
 			]
 			hide_dependency_lines: true
 			id: "00A99DAC629CF95C"
@@ -2151,13 +2178,13 @@
 		{
 			dependencies: ["21C0E1FEC1347A3A"]
 			description: [
-				"&6P2P通道&r是一种模拟面对面传输的面板，可以通过&eP2P通道调谐&r来传输不同种类的信号，并且需要进行输入输出端的绑定才能正常使用"
+				"{gto.ae.quests.61687F9B43530E36.description0}"
 				""
-				"手持&6内存卡&r&e潜行+右键&r点击一个P2P通道可将其设置为&b输入端&r并生成一个频道，同时内存卡也会存储这个频道"
+				"{gto.ae.quests.61687F9B43530E36.description1}"
 				""
-				"然后，用&e同一张&r内存卡右键点击其他P2P通道，即可将其他P2P通道设置为&b输出端&r并绑定进同一个频道中"
+				"{gto.ae.quests.61687F9B43530E36.description2}"
 				""
-				"[\"\",{\"text\": \"本包不兼容样板P2P通道。作为替代，你可以使用\",\"italic\": true,\"color\":\"gray\"},{ \"text\": \"超立方体发生器\", \"underlined\": \"true\",\"italic\": true,\"color\":\"gray\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"5F522D73AF5F1B2F\" } },{\"text\": \"来模拟样板P2P通道的行为\",\"italic\": true,\"color\":\"gray\"}]"
+				"[\"\", {\"italic\": true, \"color\": \"gray\", \"translate\": \"gto.ae.quests.61687F9B43530E36.description3.rich_text0\"}, {\"underlined\": \"True\", \"italic\": true, \"color\": \"gray\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"5F522D73AF5F1B2F\"}, \"translate\": \"gto.ae.quests.61687F9B43530E36.description3.rich_text1\"}, {\"italic\": true, \"color\": \"gray\", \"translate\": \"gto.ae.quests.61687F9B43530E36.description3.rich_text2\"}]"
 			]
 			id: "61687F9B43530E36"
 			tasks: [{
@@ -2187,10 +2214,11 @@
 		}
 		{
 			dependencies: [
-				"041ABD90CDDE00AA"
 				"0E9F8C57145D61AB"
+				"041ABD90CDDE00AA"
 			]
-			description: ["可以快速将元件的内容导入ME网络，或将ME网络的内容导入元件"]
+			description: ["{gto.ae.quests.514BAD02F6BB76B8.description0}"]
+			hide_dependency_lines: true
 			id: "514BAD02F6BB76B8"
 			tasks: [{
 				id: "0F6CA931F28F1791"
@@ -2219,9 +2247,9 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"有了它你才可以开始自动合成"
+				"{gto.ae.quests.43974ABFAE99587B.description0}"
 				""
-				"样板供应器有很多阻挡模式，大部分时候开启&e“非同一样板时阻止插入”&r即可"
+				"{gto.ae.quests.43974ABFAE99587B.description1}"
 			]
 			hide_dependent_lines: true
 			id: "43974ABFAE99587B"
@@ -2239,13 +2267,13 @@
 					type: "item"
 				}
 			]
-			subtitle: "自动合成起步"
+			subtitle: "{gto.ae.quests.43974ABFAE99587B.subtitle}"
 			tasks: [{
 				id: "7A86F105A3662E4F"
 				item: "ae2:pattern_provider"
 				type: "item"
 			}]
-			title: "自动合成系统的第一块拼图"
+			title: "{gto.ae.quests.43974ABFAE99587B.title}"
 			x: -7.0d
 			y: 5.5d
 		}
@@ -2306,7 +2334,7 @@
 				type: "item"
 			}]
 			x: -7.0d
-			y: 11.5d
+			y: 12.0d
 		}
 		{
 			dependencies: ["727CCA6FB49E142D"]
@@ -2385,10 +2413,10 @@
 		{
 			dependencies: ["1A927F14106DFC5C"]
 			description: [
-				"顾名思义，插入该升级后，将模糊匹配选定物品，比如:"
+				"{gto.ae.quests.784D0AAD623DC7AF.description0}"
 				""
-				"- 标记原木则会匹配所有原木"
-				"- 忽略选定物品的NBT值"
+				"{gto.ae.quests.784D0AAD623DC7AF.description1}"
+				"{gto.ae.quests.784D0AAD623DC7AF.description2}"
 			]
 			id: "784D0AAD623DC7AF"
 			tasks: [{
@@ -2401,7 +2429,7 @@
 		}
 		{
 			dependencies: ["1A927F14106DFC5C"]
-			description: ["顾名思义，加速机器运作，但需要耗费更多能量"]
+			description: ["{gto.ae.quests.65F8F5D59B949D3B.description0}"]
 			hide_dependent_lines: true
 			id: "65F8F5D59B949D3B"
 			tasks: [{
@@ -2414,7 +2442,7 @@
 		}
 		{
 			dependencies: ["1A927F14106DFC5C"]
-			description: ["顾名思义，这个升级卡用于将所选定物品加以反向选择，以实现黑名单过滤"]
+			description: ["{gto.ae.quests.159A7D6B46917C32.description0}"]
 			id: "159A7D6B46917C32"
 			tasks: [{
 				id: "56BC89D321439C4D"
@@ -2437,7 +2465,7 @@
 		}
 		{
 			dependencies: ["1A927F14106DFC5C"]
-			description: ["它能够提升工具存储能源的上限，用在无线连接器上能够减少10%的基础能量消耗"]
+			description: ["{gto.ae.quests.0EA5BC60AAA6C63D.description0}"]
 			id: "0EA5BC60AAA6C63D"
 			tasks: [{
 				id: "51316F180BE11234"
@@ -2450,11 +2478,11 @@
 		{
 			dependencies: ["1A927F14106DFC5C"]
 			description: [
-				"自动将&e选定物品&r从玩家物品栏&e导入&rME网络"
+				"{gto.ae.quests.4A30B42072223191.description0}"
 				""
-				"需要在&e终端左侧&r配置白名单进行选定"
+				"{gto.ae.quests.4A30B42072223191.description1}"
 				""
-				"&6典型应用场景：&r将挖矿得到的矿石自动通过无线终端存储到ME网络"
+				"{gto.ae.quests.4A30B42072223191.description2}"
 			]
 			id: "4A30B42072223191"
 			tasks: [{
@@ -2468,11 +2496,11 @@
 		{
 			dependencies: ["1A927F14106DFC5C"]
 			description: [
-				"从ME网络抽取&6选定物品&r并&e自动补充&r玩家物品栏"
+				"{gto.ae.quests.1383C0B018C35627.description0}"
 				""
-				"需要在&e终端左侧&r配置白名单进行选定"
+				"{gto.ae.quests.1383C0B018C35627.description1}"
 				""
-				"&6典型应用场景：&r在建造基地、多方块机器时，自动补充选定物品"
+				"{gto.ae.quests.1383C0B018C35627.description2}"
 			]
 			id: "1383C0B018C35627"
 			tasks: [{
@@ -2486,9 +2514,9 @@
 		{
 			dependencies: ["034D579A41F2ED3D"]
 			description: [
-				"大化反的好朋友，被动产线的控制器，强烈建议与&6机器覆盖版&r搭配使用，&7而不是触发总线"
+				"{gto.ae.quests.7C9277B717E90328.description0}"
 				""
-				"发信器UI经过修改，c和f分别代表向上和向下取整，按住Shift即可从加减调整数量变成乘除调整数量。对下单UI同样有效"
+				"{gto.ae.quests.7C9277B717E90328.description1}"
 			]
 			hide_dependency_lines: true
 			id: "7C9277B717E90328"
@@ -2751,7 +2779,7 @@
 			id: "791D9065B1BE3B36"
 			tasks: [{
 				id: "4B4728A85FBD1A48"
-				item: "arseng:source_cell_housing"
+				item: "ars_nouveau:source_cell_housing"
 				type: "item"
 			}]
 			x: 1.5d
@@ -2775,7 +2803,7 @@
 			id: "73EA6D7DC100BFF0"
 			tasks: [{
 				id: "0605FBFEF70B670B"
-				item: "appbot:mana_cell_housing"
+				item: "botania:mana_cell_housing"
 				type: "item"
 			}]
 			x: 1.5d
@@ -2938,7 +2966,7 @@
 				id: "4F52008BFD200046"
 				item: {
 					Count: 1
-					id: "arseng:source_storage_cell_1k"
+					id: "ars_nouveau:source_storage_cell_1k"
 					tag: { }
 				}
 				type: "item"
@@ -2953,7 +2981,7 @@
 				id: "5DAED532F44713E7"
 				item: {
 					Count: 1
-					id: "arseng:source_storage_cell_4k"
+					id: "ars_nouveau:source_storage_cell_4k"
 					tag: { }
 				}
 				type: "item"
@@ -2968,7 +2996,7 @@
 				id: "7EF5DBD695D82111"
 				item: {
 					Count: 1
-					id: "arseng:source_storage_cell_16k"
+					id: "ars_nouveau:source_storage_cell_16k"
 					tag: { }
 				}
 				type: "item"
@@ -2983,7 +3011,7 @@
 				id: "559A5AD50B7F6DA6"
 				item: {
 					Count: 1
-					id: "arseng:source_storage_cell_64k"
+					id: "ars_nouveau:source_storage_cell_64k"
 					tag: { }
 				}
 				type: "item"
@@ -2998,7 +3026,7 @@
 				id: "66C61C01C73F452B"
 				item: {
 					Count: 1
-					id: "arseng:source_storage_cell_256k"
+					id: "ars_nouveau:source_storage_cell_256k"
 					tag: { }
 				}
 				type: "item"
@@ -3013,7 +3041,7 @@
 				id: "4A3E373DFBC14F72"
 				item: {
 					Count: 1
-					id: "appbot:mana_storage_cell_1k"
+					id: "botania:mana_storage_cell_1k"
 					tag: { }
 				}
 				type: "item"
@@ -3028,7 +3056,7 @@
 				id: "1A74EDC47AD33210"
 				item: {
 					Count: 1
-					id: "appbot:mana_storage_cell_4k"
+					id: "botania:mana_storage_cell_4k"
 					tag: { }
 				}
 				type: "item"
@@ -3043,7 +3071,7 @@
 				id: "55A920ABAEB62668"
 				item: {
 					Count: 1
-					id: "appbot:mana_storage_cell_16k"
+					id: "botania:mana_storage_cell_16k"
 					tag: { }
 				}
 				type: "item"
@@ -3058,7 +3086,7 @@
 				id: "47E18B92294F1739"
 				item: {
 					Count: 1
-					id: "appbot:mana_storage_cell_64k"
+					id: "botania:mana_storage_cell_64k"
 					tag: { }
 				}
 				type: "item"
@@ -3073,7 +3101,7 @@
 				id: "03DA73CFBB5D694B"
 				item: {
 					Count: 1
-					id: "appbot:mana_storage_cell_256k"
+					id: "botania:mana_storage_cell_256k"
 					tag: { }
 				}
 				type: "item"
@@ -3254,9 +3282,9 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"有了它你才可以开始自动合成"
+				"{gto.ae.quests.2F42DE3FEC2C35F9.description0}"
 				""
-				"现在合成存储器与并行单元的底层代码已经被大幅度修改，性能&4极为强悍&r，放心使用即可"
+				"{gto.ae.quests.2F42DE3FEC2C35F9.description1}"
 			]
 			hide_dependency_lines: true
 			icon: "ae2:crafting_unit"
@@ -3279,6 +3307,9 @@
 						Count: 1
 						id: "itemfilters:or"
 						tag: {
+							display: {
+								Name: "{\"translate\": \"gto.ae.quests.2F42DE3FEC2C35F9.tasks.681AE973B937A288.name\"}"
+							}
 							items: [
 								{
 									Count: 1b
@@ -3303,11 +3334,10 @@
 							]
 						}
 					}
-					title: "任意合成存储器"
 					type: "item"
 				}
 			]
-			title: "自动合成系统的第二块拼图"
+			title: "{gto.ae.quests.2F42DE3FEC2C35F9.title}"
 			x: 1.5d
 			y: 10.5d
 		}
@@ -3326,9 +3356,12 @@
 			dependencies: [
 				"2C7608B4F5962E55"
 				"6A8869A6275ECA3E"
+				"056EC4E6FAF614B7"
 			]
-			description: ["没有什么实际用处，只作为合成材料使用"]
+			dependency_requirement: "one_completed"
+			description: ["{gto.ae.quests.23D906A09C3631CB.description0}"]
 			id: "23D906A09C3631CB"
+			min_required_dependencies: 2
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -3393,9 +3426,9 @@
 		{
 			dependencies: ["034D579A41F2ED3D"]
 			description: [
-				"AE模组经过GTOCore大量修改，字节限制与原版稍有不同，&e无类型数量限制，也无类型字节占用&r"
+				"{gto.ae.quests.6E6AA64B96E291BC.description0}"
 				""
-				"字节的计算与原版相同，即可存储物品/流体数量为字节数*8"
+				"{gto.ae.quests.6E6AA64B96E291BC.description1}"
 			]
 			hide_dependency_lines: true
 			id: "6E6AA64B96E291BC"
@@ -3439,7 +3472,7 @@
 			id: "0B36C7D7D1594CB7"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "AE学——照亮世界！"
+			subtitle: "{gto.ae.quests.0B36C7D7D1594CB7.subtitle}"
 			tasks: [
 				{
 					id: "7250B0B4598DEFB4"
@@ -3491,9 +3524,9 @@
 		{
 			dependencies: ["00A99DAC629CF95C"]
 			description: [
-				"多用于矿物处理产线设计、热锭的自动输出"
+				"{gto.ae.quests.04E9F0144F4C96C2.description0}"
 				""
-				"&7&o配合库存输入总线搭建子网有奇效&r"
+				"{gto.ae.quests.04E9F0144F4C96C2.description1}"
 			]
 			id: "04E9F0144F4C96C2"
 			tasks: [{
@@ -3510,12 +3543,12 @@
 				"592D975F3146151E"
 			]
 			description: [
-				"将ME网络中的物品主动输出至贴着的方块，没有过滤时不输出任何东西"
+				"{gto.ae.quests.189F402C87C4AB3A.description0}"
 				""
-				"经修改，单次输出上限非常高"
+				"{gto.ae.quests.189F402C87C4AB3A.description1}"
 			]
 			id: "189F402C87C4AB3A"
-			subtitle: "ME网络的交互节点"
+			subtitle: "{gto.ae.quests.189F402C87C4AB3A.subtitle}"
 			tasks: [{
 				id: "7DF9C99788918728"
 				item: "ae2:export_bus"
@@ -3560,11 +3593,11 @@
 		{
 			dependencies: ["145E176D0807D81C"]
 			description: [
-				"用于编写样板，在样板编码终端页面中呼出EMI时，可通过配方右下角的&b加号&r来直接填充样板。"
+				"{gto.ae.quests.5B0FFF99CBA89289.description0}"
 				""
-				"&e多方块&r同样也可以通过加号填充样板，并且可以编写不同形态。"
+				"{gto.ae.quests.5B0FFF99CBA89289.description1}"
 				""
-				"&o&7不要傻傻的手写样板哦"
+				"{gto.ae.quests.5B0FFF99CBA89289.description2}"
 			]
 			id: "5B0FFF99CBA89289"
 			tasks: [{
@@ -3589,7 +3622,7 @@
 		{
 			dependencies: ["0B36C7D7D1594CB7"]
 			id: "032C0D887FDC913A"
-			subtitle: "访问网络"
+			subtitle: "{gto.ae.quests.032C0D887FDC913A.subtitle}"
 			tasks: [{
 				id: "2A28033AF08CAA8A"
 				item: "ae2:terminal"
@@ -3601,9 +3634,9 @@
 		{
 			dependencies: ["0B36C7D7D1594CB7"]
 			description: [
-				"用于管理所有连接至ME网络的样板供应器和样板总成"
+				"{gto.ae.quests.1DB79F4A3D08D7FB.description0}"
 				""
-				"建议直接使用隔壁扩展版本的"
+				"{gto.ae.quests.1DB79F4A3D08D7FB.description1}"
 			]
 			id: "1DB79F4A3D08D7FB"
 			tasks: [{
@@ -3621,13 +3654,13 @@
 				"032C0D887FDC913A"
 			]
 			description: [
-				"ME终端的无线版本，可以让你随时随地访问终端"
+				"{gto.ae.quests.1B54495D4256F384.description0}"
 				""
-				"插上量子桥卡和量子缠绕奇点后可以无限制访问，&6奇点&r所对应的量子环需要与你的网络保持连接"
+				"{gto.ae.quests.1B54495D4256F384.description1}"
 			]
 			hide_dependency_lines: true
 			id: "1B54495D4256F384"
-			subtitle: "掌上网络"
+			subtitle: "{gto.ae.quests.1B54495D4256F384.subtitle}"
 			tasks: [{
 				id: "39A0B6F1D305A617"
 				item: "ae2:wireless_terminal"
@@ -3643,14 +3676,14 @@
 				"23D906A09C3631CB"
 			]
 			description: [
-				"无线合成终端多了一个设置按钮，进入可以看到5个选框，功能依次是："
+				"{gto.ae.quests.7B47DD1ACCAA3B03.description0}"
 				""
-				"- 中键点击实体方块可以直接取用ME网络中对应的方块"
-				"- 中键点击实体方块如果缺失且可以合成则自动打开合成页面"
-				"- 自动将AE物品补充至背包并且在物品栏显示库存"
+				"{gto.ae.quests.7B47DD1ACCAA3B03.description1}"
+				"{gto.ae.quests.7B47DD1ACCAA3B03.description2}"
+				"{gto.ae.quests.7B47DD1ACCAA3B03.description3}"
 				""
-				"- 磁铁开关（安装了磁卡的情况下）"
-				"- 是否直接将掉落物存入ME网络"
+				"{gto.ae.quests.7B47DD1ACCAA3B03.description4}"
+				"{gto.ae.quests.7B47DD1ACCAA3B03.description5}"
 			]
 			hide_dependency_lines: true
 			id: "7B47DD1ACCAA3B03"
@@ -3672,7 +3705,7 @@
 				"23D906A09C3631CB"
 				"65E52B0DB278156A"
 			]
-			description: ["样板管理终端的无线版本"]
+			description: ["{gto.ae.quests.28A04212D6B5D51F.description0}"]
 			hide_dependency_lines: true
 			id: "28A04212D6B5D51F"
 			tasks: [{
@@ -3712,11 +3745,11 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"将两个无线终端拼合在一起获得"
+				"{gto.ae.quests.594929B55FA2E37E.description0}"
 				""
-				"通用终端可以继续拼接其余的无线终端"
+				"{gto.ae.quests.594929B55FA2E37E.description1}"
 				""
-				"开启GTOCore设置中的&b“AE 终端页面切换样式重做”&r选项后，“切换到下一个终端”按钮将变为展开一个候选终端列表，玩家需要手动选择跳转的终端"
+				"{gto.ae.quests.594929B55FA2E37E.description2}"
 			]
 			hide_dependency_lines: true
 			id: "594929B55FA2E37E"
@@ -3737,7 +3770,7 @@
 				"23D906A09C3631CB"
 				"65E52B0DB278156A"
 			]
-			description: ["2合1终端的无线版本"]
+			description: ["{gto.ae.quests.31BA74442F9E953E.description0}"]
 			hide_dependency_lines: true
 			id: "31BA74442F9E953E"
 			tasks: [{
@@ -3751,17 +3784,17 @@
 		{
 			dependencies: ["63BF782D57A7243C"]
 			description: [
-				"2合1终端整合了样板管理和样板编码的功能，能够批量编码一系列同种类的样板，支持一键填充配方！"
+				"{gto.ae.quests.79B00A56EED55DBD.description0}"
 				""
-				"- 同时显示两个终端显示的所有面板"
+				"{gto.ae.quests.79B00A56EED55DBD.description1}"
 				""
-				"- 对着样板撰写面板中的物品中键可以重命名样板物品（方便装配线的样板编写）"
+				"{gto.ae.quests.79B00A56EED55DBD.description2}"
 				""
-				"- 可以快速将样板填充入样板供应器和样板总成（点击样板管理终端面板的左侧按钮开启此功能）"
+				"{gto.ae.quests.79B00A56EED55DBD.description3}"
 				""
-				"- 在EMI中查看压缩机，压膜机，车床等有批量编码需求的配方可以使用Alt+左键打开批量编码页面"
+				"{gto.ae.quests.79B00A56EED55DBD.description4}"
 				""
-				"- &6拖曳任意面板的右下角可调整其大小&r"
+				"{gto.ae.quests.79B00A56EED55DBD.description5}"
 			]
 			id: "79B00A56EED55DBD"
 			tasks: [{
@@ -3902,7 +3935,7 @@
 				"00A99DAC629CF95C"
 				"36064A8DE0784528"
 			]
-			description: ["我们有&6电弧发生器&r，真的还需要这玩意吗？"]
+			description: ["{gto.ae.quests.5A896F97DEB741EB.description0}"]
 			id: "5A896F97DEB741EB"
 			optional: true
 			tasks: [{
@@ -3914,7 +3947,7 @@
 			y: 19.5d
 		}
 		{
-			description: ["我们有&6电弧发生器&r，真的还需要这玩意吗？"]
+			description: ["{gto.ae.quests.36064A8DE0784528.description0}"]
 			id: "36064A8DE0784528"
 			optional: true
 			tasks: [{
@@ -4005,9 +4038,9 @@
 		{
 			dependencies: ["68EFF1609132BDD4"]
 			description: [
-				"使用列出的方块互相拼接，可以拼出一个或多个自定义的监控墙，供实时观察基地内情况"
+				"{gto.ae.quests.00B868BD06F99B86.description0}"
 				""
-				"&a搭建一面监控器墙!&r"
+				"{gto.ae.quests.00B868BD06F99B86.description1}"
 			]
 			icon: "gtocore:basic_monitor"
 			id: "00B868BD06F99B86"
@@ -4043,7 +4076,7 @@
 				"1EED90EE9774CD7A"
 				"0C85F6611B7A1FCE"
 			]
-			description: ["和样板总成配合使用，与样板总成绑定后被视作同一个方块，下单发配的时候会同时发配到总成和镜像中"]
+			description: ["{gto.ae.quests.17CEA439C0110AFA.description0}"]
 			id: "17CEA439C0110AFA"
 			tasks: [{
 				id: "20A3954946CB5C6E"
@@ -4098,11 +4131,11 @@
 		}
 		{
 			description: [
-				"用于合成&6奇点&r和小批量合成&6物质球&r，也可以当作&e垃圾桶&r用"
+				"{gto.ae.quests.15CB5076FDDCAE6F.description0}"
 				""
-				"合成物品时需要在上方放入一个&6ME存储组件&r（等级任意），且其容量需要大于合成所需要的容量"
+				"{gto.ae.quests.15CB5076FDDCAE6F.description1}"
 				""
-				"&e如果不放入ME存储组件则所有模式都是销毁模式"
+				"{gto.ae.quests.15CB5076FDDCAE6F.description2}"
 			]
 			hide_dependency_lines: true
 			id: "15CB5076FDDCAE6F"
@@ -4129,17 +4162,17 @@
 		}
 		{
 			dependencies: ["570652D76CB788E9"]
-			description: ["可以放置在&6量子网桥&r和&6无线终端&r中进行跨维度通信"]
+			description: ["{gto.ae.quests.176C374E1C0EA92F.description0}"]
 			hide_dependent_lines: true
 			id: "176C374E1C0EA92F"
-			subtitle: "&l[-(ħ^2/2m)∇^2 + V(r,t)]ψ(r,t) = iħψ_t(r,t)"
+			subtitle: "{gto.ae.quests.176C374E1C0EA92F.subtitle}"
 			tasks: [{
 				count: 2L
 				id: "12D8D8792CFD04AC"
 				item: "ae2:quantum_entangled_singularity"
 				type: "item"
 			}]
-			title: "跨维度传输"
+			title: "{gto.ae.quests.176C374E1C0EA92F.title}"
 			x: -17.0d
 			y: 17.5d
 		}
@@ -4148,7 +4181,7 @@
 				"23D906A09C3631CB"
 				"5627B38033AF2674"
 			]
-			description: ["给无线终端装上&6量子桥卡&r，然后将一对&6量子缠绕态奇点&r的一个放在&6无线终端&r中，一个放在链接ME网络的&6量子网桥&r中，即可让无线终端&e无视距离，跨维度通信&rME网络"]
+			description: ["{gto.ae.quests.30C9B64B6E6DA245.description0}"]
 			id: "30C9B64B6E6DA245"
 			tasks: [{
 				id: "64AB8C1DC3350ABD"
@@ -4179,11 +4212,11 @@
 		{
 			dependencies: ["09AC98B47AF82011"]
 			description: [
-				"&6显示元件&r可实现&e选择性显示&r网络的内容物"
+				"{gto.ae.quests.22C6DDA438A429F9.description0}"
 				""
-				"使用&6元件工作台&r进行标记，配合&6模糊卡&r、&6反相卡&r可以标记显示或屏蔽一类物品"
+				"{gto.ae.quests.22C6DDA438A429F9.description1}"
 				""
-				"&ae.g. 标记&r&6虚拟物品提供器&r&a+模糊卡+反相卡=屏蔽全部的虚拟物品&r"
+				"{gto.ae.quests.22C6DDA438A429F9.description2}"
 			]
 			icon: "ae2:view_cell"
 			id: "22C6DDA438A429F9"
@@ -4211,7 +4244,7 @@
 		}
 		{
 			dependencies: ["018F46EE6AE97EFD"]
-			description: ["分子装配室的高级版本"]
+			description: ["{gto.ae.quests.2018E88DF43B3A9B.description0}"]
 			id: "2018E88DF43B3A9B"
 			tasks: [{
 				id: "60436E1B759F42D1"
@@ -4244,10 +4277,10 @@
 						value: "ae2:paint_balls"
 					}
 				}
-				title: "任意染色球"
+				title: "{gto.ae.quests.7C3F36E275D3F828.tasks.68DDCB90BB057097.title}"
 				type: "item"
 			}]
-			title: "染色球"
+			title: "{gto.ae.quests.7C3F36E275D3F828.title}"
 			x: -21.0d
 			y: 15.5d
 		}
@@ -4261,6 +4294,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.ae.quests.393B722AB2CA65BF.tasks.56CC5B28019585D4.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -4325,10 +4361,9 @@
 						]
 					}
 				}
-				title: "任意光通染色球"
 				type: "item"
 			}]
-			title: "光通染色球"
+			title: "{gto.ae.quests.393B722AB2CA65BF.title}"
 			x: -23.0d
 			y: 15.5d
 		}
@@ -4339,18 +4374,18 @@
 				"61D19307E3E7118B"
 			]
 			description: [
-				"这个多方块机器是格雷公司™最强大的主脑（合成CPU），最多支持481个&6合成存储核心&r，可安装&6并行控制仓&r提高CPU并行数，&6存储核心&r可以&e混搭&r安装"
+				"{gto.ae.quests.5F7635CC667AD219.description0}"
 				""
-				"虽然控制器方块只需要&9IV&r电路和&dEV&r组装机，但是&6高能机械方块&r在&9IV&r阶段才能制作"
+				"{gto.ae.quests.5F7635CC667AD219.description1}"
 				""
-				"&e存储容量&r = 已安装的&6合成存储核心&r容量之和"
-				"&e并行数&r = 并行控制仓的并行数 * 已安装&6合成存储核心&r个数"
-				"&e线程数&r = 2^结构玻璃等级"
+				"{gto.ae.quests.5F7635CC667AD219.description2}"
+				"{gto.ae.quests.5F7635CC667AD219.description3}"
+				"{gto.ae.quests.5F7635CC667AD219.description4}"
 			]
 			icon: "gtocore:me_cpu"
 			id: "5F7635CC667AD219"
 			min_width: 225
-			subtitle: "格雷科技™信息园算力中心"
+			subtitle: "{gto.ae.quests.5F7635CC667AD219.subtitle}"
 			tasks: [
 				{
 					id: "36AA8548A657EF32"
@@ -4372,34 +4407,34 @@
 				"3B64850282F3FF1F"
 			]
 			description: [
-				"配合&6样板供应器&r进行自动化合成，虽然在&bMV&r阶段你就可以制造它，但你至少需要达到&6HV&r阶段才可以建立自动合成系统"
+				"{gto.ae.quests.018F46EE6AE97EFD.description0}"
 				""
-				"它也是&6大型蒸汽电路组装机&r的原材料之一"
+				"{gto.ae.quests.018F46EE6AE97EFD.description1}"
 			]
 			icon: "ae2:molecular_assembler"
 			id: "018F46EE6AE97EFD"
-			subtitle: "记得插加速卡"
+			subtitle: "{gto.ae.quests.018F46EE6AE97EFD.subtitle}"
 			tasks: [{
 				id: "349538FDCDF76AE2"
 				item: "ae2:molecular_assembler"
 				type: "item"
 			}]
-			title: "原版合成配方的工作方块"
+			title: "{gto.ae.quests.018F46EE6AE97EFD.title}"
 			x: -7.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["21C0E1FEC1347A3A"]
 			description: [
-				"用于修复&6赛特斯石英母岩&r（包括&6赛特斯石英块&r），每次修复都会使母岩等级&e提升一级&r"
+				"{gto.ae.quests.4048DC145B875748.description0}"
 				""
-				"可以将母岩修复至最高“有暇”的等级。再往上修复需要通过&6化学浸洗机&r修复"
+				"{gto.ae.quests.4048DC145B875748.description1}"
 				""
-				"在底部输入能量，顶部放置母岩，中间塞入&6充能赛特斯石英水晶&r即可修复"
+				"{gto.ae.quests.4048DC145B875748.description2}"
 				""
-				"母岩在生长赛特斯石英晶体的过程中有概率退化，最终变为赛特斯石英块。&b无瑕的&r赛特斯石英母岩不会退化"
+				"{gto.ae.quests.4048DC145B875748.description3}"
 				""
-				"&o&8直接挖赛特斯石英矿脉可能来的更快"
+				"{gto.ae.quests.4048DC145B875748.description4}"
 			]
 			id: "4048DC145B875748"
 			tasks: [{
@@ -4417,9 +4452,9 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"有了它你才可以开始自动合成"
+				"{gto.ae.quests.5F96077A62E88635.description0}"
 				""
-				"下单UI经过修改，c和f分别代表向上和向下取整，按住Shift即可从加减调整数量变成乘除调整数量。对发信器UI同样有效"
+				"{gto.ae.quests.5F96077A62E88635.description1}"
 			]
 			id: "5F96077A62E88635"
 			rewards: [
@@ -4441,20 +4476,20 @@
 				item: "ae2:blank_pattern"
 				type: "item"
 			}]
-			title: "自动合成系统的第三块拼图"
+			title: "{gto.ae.quests.5F96077A62E88635.title}"
 			x: -7.0d
 			y: 3.5d
 		}
 		{
 			dependencies: ["5F96077A62E88635"]
 			description: [
-				"&6订单&r是一种用来完成一次&e“伪合成请求”&r的&6编码样板&r，你可以用它来直接请求合成&b一台或多台多方块机器的所有方块&r，或自定义一个你想要的&e“套餐”&r，比如&b一座建筑的所有建筑材料&r！"
+				"{gto.ae.quests.3A3CCF0B1FF4EEA3.description0}"
 				""
-				"&o&7多方块页面的填充配方已经内置了订单，快去试试吧"
+				"{gto.ae.quests.3A3CCF0B1FF4EEA3.description1}"
 			]
 			hide_dependency_lines: true
 			id: "3A3CCF0B1FF4EEA3"
-			subtitle: "妙妙工具系列#1"
+			subtitle: "{gto.ae.quests.3A3CCF0B1FF4EEA3.subtitle}"
 			tasks: [{
 				id: "128D257B54C10CAA"
 				item: {
@@ -4470,14 +4505,14 @@
 		{
 			dependencies: ["5F96077A62E88635"]
 			description: [
-				"你是否遇到了下列问题："
+				"{gto.ae.quests.79CA845FB37A8FDC.description0}"
 				""
-				"你想要优先消耗更便宜的电路（比如磁共振电路），但基地里的样板早已成一团乱麻，即使使用&6样板修改器PRO&r修改样板也仍使你疲倦不堪！"
+				"{gto.ae.quests.79CA845FB37A8FDC.description1}"
 				""
-				"这个动态样板修改器能够在ME合成系统每次发配样板原料时&6动态修改&r其样板内容，从而让&e特定原料能够优先消耗&r！"
+				"{gto.ae.quests.79CA845FB37A8FDC.description2}"
 			]
 			id: "79CA845FB37A8FDC"
-			subtitle: "妙妙工具系列#3"
+			subtitle: "{gto.ae.quests.79CA845FB37A8FDC.subtitle}"
 			tasks: [{
 				id: "5C34096627947ED2"
 				item: "gtocore:pattern_content_access_terminal"
@@ -4487,14 +4522,17 @@
 			y: 3.5d
 		}
 		{
-			dependencies: ["083934744ECD19FB"]
+			dependencies: [
+				"083934744ECD19FB"
+				"6A8869A6275ECA3E"
+			]
 			description: [
-				"真正的无线ME网络，能够&e跨维度传输&r"
+				"{gto.ae.quests.44D98ACF7C6D783F.description0}"
 				""
-				"后续你取得的ME仓室大多都内置它的功能，你可以将线缆接到任意ME仓室上从而接出网络"
+				"{gto.ae.quests.44D98ACF7C6D783F.description1}"
 			]
 			id: "44D98ACF7C6D783F"
-			subtitle: "妙妙工具系列#2"
+			subtitle: "{gto.ae.quests.44D98ACF7C6D783F.subtitle}"
 			tasks: [{
 				id: "409C5B77E11B2F73"
 				item: "gtocore:me_wireless_connection_machine"
@@ -4510,7 +4548,7 @@
 				"0B8E06206D29E420"
 			]
 			description: [
-				"摆放两个如下所示的&6量子网桥&r，将一对&6量子缠绕态奇点&r放入其中，两个量子网桥就可以跨维度相连"
+				"{gto.ae.quests.5627B38033AF2674.description0}"
 				"{image:ae2:textures/quantum_ring.png width:100 height:100 align:center}"
 			]
 			hide_dependent_lines: true
@@ -4521,20 +4559,20 @@
 				id: "11FAB9B0FC585C92"
 				type: "checkmark"
 			}]
-			title: "搭建量子网桥"
+			title: "{gto.ae.quests.5627B38033AF2674.title}"
 			x: -19.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["72C6B40B38D542BF"]
 			description: [
-				"你可以用这个工具染色任意的&6输入/输出仓室&r，包括&6样板总成&r！"
+				"{gto.ae.quests.1BDAC7D9FED887B2.description0}"
 				""
-				"&e染同色&r的输入仓室内部&e互通&r。若你染色输入和输出仓室，则输入和输出仓室将会被绑定。"
+				"{gto.ae.quests.1BDAC7D9FED887B2.description1}"
 				""
-				"同色仓室与无色/异色仓室之间会被&e隔离&r。"
+				"{gto.ae.quests.1BDAC7D9FED887B2.description2}"
 				""
-				"&o&7再说明两种情况：1）如果输入染色，输出不染色，仍然能够正常输出；2）在染色的输入仓室中打开仓室隔离仍然会隔离其他同色仓室"
+				"{gto.ae.quests.1BDAC7D9FED887B2.description3}"
 			]
 			id: "1BDAC7D9FED887B2"
 			tasks: [{
@@ -4546,10 +4584,10 @@
 						value: "spray_can$"
 					}
 				}
-				title: "任意喷漆罐"
+				title: "{gto.ae.quests.1BDAC7D9FED887B2.tasks.62987E1C58AE6780.title}"
 				type: "item"
 			}]
-			title: "喷漆罐"
+			title: "{gto.ae.quests.1BDAC7D9FED887B2.title}"
 			x: -19.0d
 			y: 1.5d
 		}
@@ -4559,32 +4597,32 @@
 				"5FCFE3D6B36CC409"
 			]
 			description: [
-				"在简单模式下，部分任务指引不适用，如&6驱动器&r，&6空白样板&r，&6样板供应器&r，&6合成单元&r，&6分子装配室&r等。请&e无视它们在LV、MV的前置要求&r"
+				"{gto.ae.quests.073CEA22FD3EF535.description0}"
 				""
-				"&e在蒸汽时代，你已经可以使用AE开始自动化&r"
+				"{gto.ae.quests.073CEA22FD3EF535.description1}"
 				""
-				"&o&7也请忽略下“应用能源起步”任务里面电压限制相关内容啦，笔者暂时技术力不够，没办法把这个任务藏起来"
+				"{gto.ae.quests.073CEA22FD3EF535.description2}"
 			]
 			hide_until_deps_visible: true
 			icon: "ae2:wireless_terminal"
 			id: "073CEA22FD3EF535"
 			optional: true
 			shape: "pentagon"
-			subtitle: "简单模式下，AE配方未经魔改！"
+			subtitle: "{gto.ae.quests.073CEA22FD3EF535.subtitle}"
 			tasks: [{
 				id: "134FCC3297599FBD"
 				type: "checkmark"
 			}]
-			title: "无AE魔改&a（简单）&r"
+			title: "{gto.ae.quests.073CEA22FD3EF535.title}"
 			x: -7.0d
 			y: -0.5d
 		}
 		{
 			dependencies: ["034D579A41F2ED3D"]
 			description: [
-				"用于复制粘贴各种接口的配置"
+				"{gto.ae.quests.246AB02BB7F4129D.description0}"
 				""
-				"还可以用来复制样板供应器内的样板到另一个样板供应器里，但物品栏中要有足够数量的空白样板"
+				"{gto.ae.quests.246AB02BB7F4129D.description1}"
 			]
 			hide_dependency_lines: true
 			id: "246AB02BB7F4129D"
@@ -4632,20 +4670,20 @@
 					type: "item"
 				}
 			]
-			title: "AE电路板"
+			title: "{gto.ae.quests.44B2AB98840349D2.title}"
 			x: -11.0d
 			y: 3.5d
 		}
 		{
 			dependencies: ["7797EB75FF74F43F"]
 			description: [
-				"如果你需要大量的AE能源，可以看看这台多方块"
+				"{gto.ae.quests.4BDC9F94B41543AD.description0}"
 				""
-				"不过它的寿命可能有点短，你在UV就可以取得创造能源元件，无需给ME网络传输电量了！"
+				"{gto.ae.quests.4BDC9F94B41543AD.description1}"
 			]
 			icon: "gtocore:me_energy_substation"
 			id: "4BDC9F94B41543AD"
-			subtitle: "格雷科技™信息园能源中心"
+			subtitle: "{gto.ae.quests.4BDC9F94B41543AD.subtitle}"
 			tasks: [
 				{
 					id: "4B5233E69F928F7B"
@@ -4666,7 +4704,7 @@
 				"263C0A85D433CD20"
 				"7787A8BEBD46D860"
 			]
-			description: ["解除消声仓前必须空三格的限制，且将灰烬自动收集进ME网络"]
+			description: ["{gto.ae.quests.2037EF8B9FF46636.description0}"]
 			id: "2037EF8B9FF46636"
 			tasks: [{
 				id: "2F3E4FAB40DB738B"
@@ -4681,7 +4719,7 @@
 				"11536C3252358B1F"
 				"430034AB98D8453B"
 			]
-			description: ["存储器专供版本，将物品从ME存储器导入或导出"]
+			description: ["{gto.ae.quests.032F201D040AADE2.description0}"]
 			icon: "gtocore:me_io_storage_access_hatch"
 			id: "032F201D040AADE2"
 			tasks: [
@@ -4718,9 +4756,9 @@
 		}
 		{
 			description: [
-				"Shift+右键可以获取任何方块的原始名称，右键属于AE的方块可以直接打开重命名页面"
+				"{gto.ae.quests.4F7982A57F4830CB.description0}"
 				""
-				"&o&7主要用于给样板供应器改名"
+				"{gto.ae.quests.4F7982A57F4830CB.description1}"
 			]
 			id: "4F7982A57F4830CB"
 			tasks: [{
@@ -4729,6 +4767,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.ae.quests.4F7982A57F4830CB.tasks.3FA2774189387023.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -4747,7 +4788,6 @@
 						]
 					}
 				}
-				title: "任意石英切割刀"
 				type: "item"
 			}]
 			x: -23.0d
@@ -4755,7 +4795,7 @@
 		}
 		{
 			dependencies: ["1DB79F4A3D08D7FB"]
-			description: ["用于管理所有连接至ME网络的样板供应器和样板总成，附带搜索和定位功能"]
+			description: ["{gto.ae.quests.63BF782D57A7243C.description0}"]
 			id: "63BF782D57A7243C"
 			tasks: [{
 				id: "4256A974F77E8DE3"
@@ -4771,7 +4811,7 @@
 				"23D906A09C3631CB"
 				"65E52B0DB278156A"
 			]
-			description: ["样板管理终端的无线版本"]
+			description: ["{gto.ae.quests.1C3EFBC3AA258CE1.description0}"]
 			hide_dependency_lines: true
 			id: "1C3EFBC3AA258CE1"
 			tasks: [{
@@ -4806,7 +4846,7 @@
 		}
 		{
 			dependencies: ["034D579A41F2ED3D"]
-			description: ["因为AE已经无限频道了，这个东西只是一个装饰品"]
+			description: ["{gto.ae.quests.3697EDE91C2FFC6F.description0}"]
 			hide_until_deps_visible: true
 			icon: "ae2:controller"
 			id: "3697EDE91C2FFC6F"
@@ -4821,7 +4861,7 @@
 		}
 		{
 			dependencies: ["0B36C7D7D1594CB7"]
-			description: ["用于管理各类ME输入和输出仓室，附带流量监控、搜索和定位功能"]
+			description: ["{gto.ae.quests.1E28BA38DEEB17A9.description0}"]
 			hide_dependency_lines: true
 			icon: "ae2:facility_terminal"
 			id: "1E28BA38DEEB17A9"
@@ -4838,7 +4878,7 @@
 				"11A36F8DB547DF3D"
 				"0B36C7D7D1594CB7"
 			]
-			description: ["管理连接至ME网络的ME请求器，附带搜索功能"]
+			description: ["{gto.ae.quests.11542CB33270FB67.description0}"]
 			icon: "merequester:requester_terminal"
 			id: "11542CB33270FB67"
 			tasks: [{
@@ -4855,11 +4895,11 @@
 				"592D975F3146151E"
 			]
 			description: [
-				"&6ME成型面板&r会将正在输入ME网络的物品以方块的形式摆放到面前"
+				"{gto.ae.quests.577D9717F21B11FC.description0}"
 				""
-				"&6ME破坏面板&r会将面前的方块破坏并输入到ME网络"
+				"{gto.ae.quests.577D9717F21B11FC.description1}"
 				""
-				"&o&7一个经典应用场合是在方块转换室中达成自动化"
+				"{gto.ae.quests.577D9717F21B11FC.description2}"
 			]
 			hide_dependency_lines: true
 			id: "577D9717F21B11FC"
@@ -4893,15 +4933,17 @@
 		{
 			dependencies: ["44D98ACF7C6D783F"]
 			description: [
-				"0.5.6-alpha解除了专家的频道限制，但仍然保留了源子节点"
+				"{gto.ae.quests.09C8F1CDF0E553A3.description0}"
 				""
-				"每个无线网络中都必须拥有&c恰好一个源节点&r和&b无限数量的子节点&r，源节点只能通过&6ME无线连接机&r设置"
+				"{gto.ae.quests.09C8F1CDF0E553A3.description1}"
 				""
-				"具体来说："
+				"{gto.ae.quests.09C8F1CDF0E553A3.description2}"
 				""
-				"1. 首先摆放一个单独的&6无线连接机&r（这个无线连接机不要接任何东西），进入GUI"
-				"2. &e新建无线网络&r，然后在下方区域选择对应的无线网络，点击切换节点类型设置为&a源节点&r"
-				"3. 将你需要的机器都连上网络即可，别忘了你可以收藏某个网络来简化连接过程"
+				"{gto.ae.quests.09C8F1CDF0E553A3.description3}"
+				""
+				"{gto.ae.quests.09C8F1CDF0E553A3.description4}"
+				""
+				"{gto.ae.quests.09C8F1CDF0E553A3.description5}"
 			]
 			hide_until_deps_visible: true
 			icon: "ae2:network_tool"
@@ -4911,7 +4953,7 @@
 				id: "028CE8EF13600EED"
 				type: "checkmark"
 			}]
-			title: "源节点和子节点"
+			title: "{gto.ae.quests.09C8F1CDF0E553A3.title}"
 			x: -21.0d
 			y: 7.5d
 		}
@@ -4962,12 +5004,12 @@
 			y: 19.5d
 		}
 		{
-			description: ["0.5.5新加入的仓室"]
+			description: ["{gto.ae.quests.40FDBD03A41EFE43.description0}"]
 			id: "40FDBD03A41EFE43"
 			shape: "circle"
 			tasks: [{
 				id: "41F5FE50219072EF"
-				title: "新加入的仓室→"
+				title: "{gto.ae.quests.40FDBD03A41EFE43.tasks.41F5FE50219072EF.title}"
 				type: "checkmark"
 			}]
 			x: 3.5d
@@ -4986,7 +5028,7 @@
 				type: "stat"
 				value: 1
 			}]
-			title: " "
+			title: "{gto.ae.quests.035EA7506BF7CD3F.title}"
 			x: -11.0d
 			y: 3.5d
 		}
@@ -5010,7 +5052,29 @@
 			x: -1.0d
 			y: 19.5d
 		}
+		{
+			dependencies: ["041ABD90CDDE00AA"]
+			id: "41851FB3BEB2D12D"
+			tasks: [{
+				id: "7E3070AF04F95D56"
+				item: "gtocore:me_disk_box"
+				type: "item"
+			}]
+			x: -7.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["41851FB3BEB2D12D"]
+			id: "149FA66A60148544"
+			tasks: [{
+				id: "1E91777F506FE30E"
+				item: "gtocore:me_disk_storage"
+				type: "item"
+			}]
+			x: -5.0d
+			y: 11.0d
+		}
 	]
-	subtitle: ["Applied Energistics 2"]
-	title: "应用能源"
+	subtitle: ["{gto.ae.subtitle0}"]
+	title: "{gto.ae.title}"
 }

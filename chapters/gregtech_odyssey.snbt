@@ -60,19 +60,19 @@
 	quests: [
 		{
 			description: [
-				"&a看到有这么多章节，不知道从何入手？"
+				"{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description0}"
 				""
-				"&a以下是推荐阅读优先级："
+				"{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description1}"
 				""
-				"[\"\",{\"color\":\"yellow\",\"text\":\"⭐在砍下第一棵树前建议前往\"},{ \"text\": \"提示\", \"underlined\": \"true\",\"color\":\"aqua\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"79646E8E449D8A1A\"} },{\"color\":\"yellow\",\"text\":\"章节查看提示，花几分钟阅读一下对你的游玩之旅大有帮助\"}]"
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description2.rich_text0\"}, {\"underlined\": \"True\", \"color\": \"aqua\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"79646E8E449D8A1A\"}, \"translate\": \"gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description2.rich_text1\"}, {\"color\": \"yellow\", \"translate\": \"gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description2.rich_text2\"}]"
 				""
-				"&e⭐沿着&b主线&r&e推进科技"
+				"{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description3}"
 				""
-				"&b应用能源&r以及&b魔法线（魔力导论\\&英雄之路）&r是两个比较重要的支线，你可以等主线需要它们，或想提升体验时查看"
+				"{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description4}"
 				""
-				"其他支线如神化、化工、矿物处理、食物等，按任务需求或个人兴趣穿插阅读即可"
+				"{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description5}"
 				""
-				"&o&7Tips：带有下划线的文本大多为超链接，可直接点击跳转"
+				"{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.description6}"
 			]
 			icon: "minecraft:writable_book"
 			id: "19EFE14C82DDAB67"
@@ -84,10 +84,10 @@
 			}]
 			shape: "pentagon"
 			size: 2.0d
-			subtitle: "我无法拒绝..."
+			subtitle: "{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.subtitle}"
 			tasks: [{
 				id: "3CF217CF2033FBD3"
-				title: "查看提示"
+				title: "{gto.gregtech_odyssey.quests.19EFE14C82DDAB67.tasks.3CF217CF2033FBD3.title}"
 				type: "checkmark"
 			}]
 			x: -2.0d
@@ -95,25 +95,25 @@
 		}
 		{
 			description: [
-				"GTO的所有生物根据难度对怪物进行了血量和攻击力强化"
+				"{gto.gregtech_odyssey.quests.6517DDBE8132FA9B.description0}"
 				""
-				"同时还给中立生物添加了仇恨机制，如果你在动物旁边进食同类的肉，会引来动物攻击你"
+				"{gto.gregtech_odyssey.quests.6517DDBE8132FA9B.description1}"
 				""
-				"注意安全"
+				"{gto.gregtech_odyssey.quests.6517DDBE8132FA9B.description2}"
 			]
 			icon: "botania:cosmetic_questgiver_mark"
 			id: "6517DDBE8132FA9B"
 			rewards: [{
 				id: "79AB51C0ECD720BB"
 				item: "botania:cosmetic_wicked_eyepatch"
-				title: "愿中二之魂燃烧你的战意"
+				title: "{gto.gregtech_odyssey.quests.6517DDBE8132FA9B.rewards.79AB51C0ECD720BB.title}"
 				type: "item"
 			}]
 			shape: "pentagon"
 			size: 2.0d
 			tasks: [{
 				id: "54D0ADDA55F547EA"
-				title: "关于生存"
+				title: "{gto.gregtech_odyssey.quests.6517DDBE8132FA9B.tasks.54D0ADDA55F547EA.title}"
 				type: "checkmark"
 			}]
 			x: -1.0d
@@ -121,22 +121,22 @@
 		}
 		{
 			description: [
-				"-  &6&l 齿轮形边框：里程碑&r&r"
-				"    如果你到达此处，说明你迈出了关键的一步"
-				"-  &6&l 六边形边框：主线任务&r&r"
-				"    你必须一路跟循才能达成里程碑式的发展"
-				"-  &6&l 菱形边框：QoL/产能任务&r&r"
-				"    这些任务虽然与主线无关，但对你的体验有极大帮助"
-				"-  &6&l 圆形边框：普通任务&r&r"
-				"    没什么好说的"
-				"-  &6&l 五边形边框：提示&r&r"
-				"    如果你遇到困难，记得看看它们"
-				"-  &6&l 八边形边框：补助&r&r"
-				"    根据难度赠送的额外奖励"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description0}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description1}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description2}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description3}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description4}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description5}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description6}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description7}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description8}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description9}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description10}"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description11}"
 				""
-				"此外，还有部分任务为可选任务，你可以根据自己的需求完成"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description12}"
 				""
-				"你应该还会注意到有些任务还有额外的装饰框，通常他们代表了一些特殊的含义，不要错过这些任务"
+				"{gto.gregtech_odyssey.quests.131CFAF95CFC993E.description13}"
 			]
 			icon: "ftbquests:book"
 			id: "131CFAF95CFC993E"
@@ -147,10 +147,10 @@
 			}]
 			shape: "pentagon"
 			size: 2.0d
-			subtitle: "如果你注意观察，你会发现任务的边框形状不尽相同"
+			subtitle: "{gto.gregtech_odyssey.quests.131CFAF95CFC993E.subtitle}"
 			tasks: [{
 				id: "2EE14E4430DFFAB1"
-				title: "关于任务线"
+				title: "{gto.gregtech_odyssey.quests.131CFAF95CFC993E.tasks.2EE14E4430DFFAB1.title}"
 				type: "checkmark"
 			}]
 			x: 4.0d
@@ -158,7 +158,7 @@
 		}
 		{
 			dependencies: ["3BC9246D8FD4B649"]
-			description: ["开发中"]
+			description: ["{gto.gregtech_odyssey.quests.5C4137F64F9ADA50.description0}"]
 			icon: "gtceu:portable_debug_scanner"
 			id: "5C4137F64F9ADA50"
 			invisible: true
@@ -171,10 +171,10 @@
 			}]
 			shape: "pentagon"
 			size: 2.0d
-			subtitle: "电压等级对应的主要内容"
+			subtitle: "{gto.gregtech_odyssey.quests.5C4137F64F9ADA50.subtitle}"
 			tasks: [{
 				id: "2E7AE829275616F9"
-				title: "关于内容"
+				title: "{gto.gregtech_odyssey.quests.5C4137F64F9ADA50.tasks.2E7AE829275616F9.title}"
 				type: "checkmark"
 			}]
 			x: 6.0d
@@ -190,25 +190,25 @@
 				"6B26B74068A2EF29"
 			]
 			description: [
-				"欢迎来到&n&cGregTech:Odyssey&r&r！"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description0}"
 				""
-				"也许可能你从未了解过格雷科技系列，也有可能是格雷科技的资深老登，任务书将深入浅出地引导你体验所有的里程碑阶段。"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description1}"
 				""
-				"本整合包较原版格雷科技系列有流程上的&2较大改动&r，所以跟着任务书走不妨是一个不错的选择。"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description2}"
 				""
-				"&7不过，任务线不保证你能获得最好的流程体验，随着进程发展，你会学着如何设计并优化自己的产线，这是格雷系列最核心的乐趣。&r"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description3}"
 				"{@pagebreak}"
-				"所以最开始该干什么呢？做出燧石工具，找到一片靠近水源的地方作为早期发展的基地"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description4}"
 				""
-				"按 &e[Tab]&r 可以随时随地打开任务书，从主线的石器时代开始一步步跟随任务推进科技"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description5}"
 				""
-				"&7&o&m以及有一些隐藏彩蛋任务&r"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description6}"
 				""
-				"&4切勿&r熬夜爆肝，身体是革命的本钱！！"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description7}"
 				""
-				"&9&o我们的旅程是星辰大海&r&r"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description8}"
 				""
-				"&7&o如果你现在所处主线，发现完成不了此任务，说明你还没有完成入职培训！点击本窗口左上角的锁链图标去向入职页面。"
+				"{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.description9}"
 			]
 			hide_dependency_lines: false
 			icon: "minecraft:grass_block"
@@ -242,39 +242,39 @@
 			]
 			shape: "hexagon"
 			size: 3.0d
-			subtitle: "To Greg, or not GTO..."
+			subtitle: "{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.subtitle}"
 			tasks: [{
 				id: "0BEDFF9D52A0D34C"
-				title: "Hello World！"
+				title: "{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.tasks.0BEDFF9D52A0D34C.title}"
 				type: "checkmark"
 			}]
-			title: "Hello World"
+			title: "{gto.gregtech_odyssey.quests.3BC9246D8FD4B649.title}"
 			x: 1.5d
 			y: -1.5d
 		}
 		{
 			description: [
-				"The initial &6English/Russian&r version of FTB Quests has been largely machine-translated from &6Chinese&r using &bLLMs&r,  and it &ecannot be guaranteed to be accurate&r."
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description0}"
 				""
-				"If you find any parts &eunclear or poorly translated&r, please feel free to let us know via &6Discord&r or a &6GitHub issue&r—we totally get it, and we're sorry for any messy bits!"
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description1}"
 				""
-				"We greatly appreciate anyone willing to help us improve the translation and make it better!"
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description2}"
 				""
-				"[ \"\", {\"text\":\"Github: \", \"color\":\"yellow\"}, { \"text\": \"https://github.com/GregTech-Odyssey/GregTech-Odyssey\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"open_url\", \"value\": \"https://github.com/GregTech-Odyssey/GregTech-Odyssey\" } }]"
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description3.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"open_url\", \"value\": \"https://github.com/GregTech-Odyssey/GregTech-Odyssey\"}, \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description3.rich_text1\"}]"
 				""
-				"[ \"\", {\"text\":\"Discord: \", \"color\":\"yellow\"}, { \"text\": \"https://discord.gg/PxruFSbtCn\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"open_url\", \"value\": \"https://discord.gg/PxruFSbtCn\" } }]"
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description4.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"open_url\", \"value\": \"https://discord.gg/PxruFSbtCn\"}, \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description4.rich_text1\"}]"
 				"{@pagebreak}"
-				"We plan to complete the &elocalization translation work&r for other languages (English, Russian, etc.), but due to time and capacity constraints, &eit is difficult for us to finish all the translations&r. "
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description5}"
 				""
-				"Therefore, we have created a &6project&r on the translation collaboration platform and &einvited everyone to join in the translation&r:"
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description6}"
 				""
-				"[ \"\", {\"text\":\"English / en_us: \", \"color\":\"yellow\"}, { \"text\": \"Overview - GregTech-Odyssey(en) - ParaTranz\", \"underlined\":\"true\", \"clickEvent\": { \"action\": \"open_url\", \"value\": \"https://paratranz.cn/projects/16320\" } }]"
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description7.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"open_url\", \"value\": \"https://paratranz.cn/projects/16320\"}, \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description7.rich_text1\"}]"
 				""
-				"[ \"\", {\"text\":\"Russian / ru_ru: \", \"color\":\"yellow\"}, { \"text\": \"Overview - GregTech-Odyssey(ru) - ParaTranz\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"open_url\", \"value\": \"https://paratranz.cn/projects/16525\" } }]"
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description8.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"open_url\", \"value\": \"https://paratranz.cn/projects/16525\"}, \"translate\": \"gto.gregtech_odyssey.quests.278F29092F5721AD.description8.rich_text1\"}]"
 				""
-				"If you're interested, please click to join and help improve our translations. Anyone can join the project directly. Contributions are welcome!"
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description9}"
 				""
-				"                                      ——GregTech Odyssey DevTeam "
+				"{gto.gregtech_odyssey.quests.278F29092F5721AD.description10}"
 			]
 			icon: "easy_villagers:villager"
 			id: "278F29092F5721AD"
@@ -287,7 +287,7 @@
 			size: 2.0d
 			tasks: [{
 				id: "5D2925B40BFBF203"
-				title: "任务本地化相关"
+				title: "{gto.gregtech_odyssey.quests.278F29092F5721AD.tasks.5D2925B40BFBF203.title}"
 				type: "checkmark"
 			}]
 			x: 5.0d
@@ -295,11 +295,11 @@
 		}
 		{
 			description: [
-				"我们的WIKI:"
+				"{gto.gregtech_odyssey.quests.78A681513D681C93.description0}"
 				""
 				"{ \"text\": \"https://gtodyssey.com/\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"open_url\", \"value\": \"https://gtodyssey.com/\" } }"
 				""
-				"你可以在WIKI上查找文档和指南！"
+				"{gto.gregtech_odyssey.quests.78A681513D681C93.description1}"
 			]
 			icon: "minecraft:bookshelf"
 			id: "78A681513D681C93"
@@ -314,24 +314,24 @@
 				id: "2EC8EE5C5D486127"
 				type: "checkmark"
 			}]
-			title: "WIKI"
+			title: "{gto.gregtech_odyssey.quests.78A681513D681C93.title}"
 			x: 1.5d
 			y: -5.3d
 		}
 		{
 			dependencies: ["1FB1EC5B9CEFC2BC"]
 			description: [
-				"再次提示：&c创建世界后你将无法更改难度！&r"
+				"{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description0}"
 				""
-				"&e请务必了解所有专家特性后，再选择游玩此难度"
+				"{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description1}"
 				""
-				"&e为了确保你已经了解过专家特性，你需要使用铁砧将纸正确命名为暗号后，方可开始游戏"
+				"{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description2}"
 				""
-				"暗号是：&6WIKI上，中文页面的特性指南，专家模式（不包含标题）下所有的大写英文字母，按顺序相连"
+				"{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description3}"
 				""
-				"&o&7WIKI的链接可以在“难度与模式”任务中找到"
+				"{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description4}"
 				""
-				"[\"\",{\"color\":\"gray\",\"italic\": true,\"text\":\"如果访问不了WIKI也可前往\"},{ \"text\": \"内置指南\", \"underlined\": \"true\",\"italic\": true,\"color\":\"gray\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1786BB8F04B92CB3\"}},{\"color\":\"gray\",\"italic\": true,\"text\":\"查看标橙部分\"} ]"
+				"[\"\", {\"color\": \"gray\", \"italic\": true, \"translate\": \"gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description5.rich_text0\"}, {\"underlined\": \"True\", \"italic\": true, \"color\": \"gray\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1786BB8F04B92CB3\"}, \"translate\": \"gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description5.rich_text1\"}, {\"color\": \"gray\", \"italic\": true, \"translate\": \"gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.description5.rich_text2\"}]"
 			]
 			hide_until_deps_visible: true
 			id: "6BDF1F517DCEBBD8"
@@ -354,21 +354,21 @@
 				}
 			]
 			size: 1.0d
-			subtitle: "主线任务已上锁"
+			subtitle: "{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.subtitle}"
 			tasks: [{
 				id: "7B2BE6CBD69DB63A"
 				type: "checkmark"
 			}]
-			title: "三思而后行&d（专家）&r"
+			title: "{gto.gregtech_odyssey.quests.6BDF1F517DCEBBD8.title}"
 			x: -5.0d
 			y: 1.0d
 		}
 		{
-			description: ["既然做好准备了，欢迎你，挑战者！"]
+			description: ["{gto.gregtech_odyssey.quests.2BBA151F63BB1F2B.description0}"]
 			id: "2BBA151F63BB1F2B"
 			invisible: true
 			optional: true
-			subtitle: "主线任务已解锁"
+			subtitle: "{gto.gregtech_odyssey.quests.2BBA151F63BB1F2B.subtitle}"
 			tasks: [{
 				id: "5407BF710CCAB4D3"
 				item: {
@@ -384,11 +384,11 @@
 				match_nbt: true
 				type: "item"
 			}]
-			title: "芝麻开门&d（专家）&r"
+			title: "{gto.gregtech_odyssey.quests.2BBA151F63BB1F2B.title}"
 			x: -5.0d
 			y: -4.0d
 		}
 	]
-	subtitle: ["Hello World!"]
-	title: "欢迎入职格雷科技有限公司™"
+	subtitle: ["{gto.gregtech_odyssey.subtitle0}"]
+	title: "{gto.gregtech_odyssey.title}"
 }

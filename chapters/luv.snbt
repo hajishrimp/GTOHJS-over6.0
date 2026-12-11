@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["6CD1C787E12CE2CB"]
-			description: ["搅拌低纯硅岩乳液"]
+			description: ["{gto.luv.quests.20F6B937CF470863.description0}"]
 			id: "20F6B937CF470863"
 			shape: "hexagon"
 			tasks: [{
@@ -244,7 +244,7 @@
 		{
 			can_repeat: false
 			dependencies: ["6CD1C787E12CE2CB"]
-			description: ["电磁选矿洁净硅岩粉"]
+			description: ["{gto.luv.quests.1BB904691D1D3FD0.description0}"]
 			hide_dependency_lines: true
 			id: "1BB904691D1D3FD0"
 			tasks: [{
@@ -273,7 +273,7 @@
 				"629EF55E08C364A6"
 				"1BB904691D1D3FD0"
 			]
-			description: ["硫化凯金粉高温反应"]
+			description: ["{gto.luv.quests.485CB37F35E28C97.description0}"]
 			id: "485CB37F35E28C97"
 			shape: "hexagon"
 			size: 1.5d
@@ -301,7 +301,7 @@
 			dependencies: ["629EF55E08C364A6"]
 			id: "7C9C5AA8812891CC"
 			shape: "hexagon"
-			subtitle: "LuV超导"
+			subtitle: "{gto.luv.quests.7C9C5AA8812891CC.subtitle}"
 			tasks: [{
 				id: "36307FEE454FA075"
 				item: "gtceu:indium_tin_barium_titanium_cuprate_ingot"
@@ -317,14 +317,14 @@
 				"7C9C5AA8812891CC"
 			]
 			description: [
-				"装配线上直接放一个数据访问仓显然不能满足这么多配方的需要，因此我们提供了&6数据库&r..."
+				"{gto.luv.quests.7AD94105147C5940.description0}"
 				""
-				"数据库可以放很多&6数据访问仓&r，并通过&6光学数据仓&r给装配线提供数据！"
+				"{gto.luv.quests.7AD94105147C5940.description1}"
 			]
 			id: "7AD94105147C5940"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "并不是基于SQL"
+			subtitle: "{gto.luv.quests.7AD94105147C5940.subtitle}"
 			tasks: [{
 				id: "7EA058E5B97398AA"
 				item: "gtceu:data_bank"
@@ -340,21 +340,21 @@
 				"742A167FA252AC44"
 			]
 			description: [
-				"仅仅使用&6扫描仪&r已经不足以完成&e更高级物品&r的研究"
+				"{gto.luv.quests.228B283B5477879B.description0}"
 				""
-				"因此你需要一个&6多方块研究站&r！"
+				"{gto.luv.quests.228B283B5477879B.description1}"
 				""
-				"把待研究物品放入&6物品支架&r即可开始研究"
+				"{gto.luv.quests.228B283B5477879B.description2}"
 				""
-				"你需要注意研究所需&e电压&r和&e算力&r！"
+				"{gto.luv.quests.228B283B5477879B.description3}"
 				""
-				"&o&7如果不成型看看支架的方向"
+				"{gto.luv.quests.228B283B5477879B.description4}"
 			]
 			icon: "gtceu:research_station"
 			id: "228B283B5477879B"
 			shape: "gear"
 			size: 2.0d
-			subtitle: "比学校机房更耐用"
+			subtitle: "{gto.luv.quests.228B283B5477879B.subtitle}"
 			tasks: [
 				{
 					id: "2BF4F6E27DA97C52"
@@ -377,11 +377,11 @@
 				"7E1C35C2DE805E6B"
 			]
 			description: [
-				"你应该已经发现了制作它需要&cZPM&r电压，而这章还只是&dLuV&r..."
+				"{gto.luv.quests.61A6D0112B0446AA.description0}"
 				""
-				"是的！不同章节之间并&e不是严格的线性关系&r，你完全可以同时进行当前阶段和下个阶段的任务！"
+				"{gto.luv.quests.61A6D0112B0446AA.description1}"
 				""
-				"想要完成这个任务，你必须先上到&cZPM&r章节解锁&6精英组装机 III&r"
+				"{gto.luv.quests.61A6D0112B0446AA.description2}"
 			]
 			id: "61A6D0112B0446AA"
 			shape: "hexagon"
@@ -398,7 +398,7 @@
 			dependencies: ["61A6D0112B0446AA"]
 			id: "742A167FA252AC44"
 			shape: "hexagon"
-			subtitle: "ZPM超导"
+			subtitle: "{gto.luv.quests.742A167FA252AC44.subtitle}"
 			tasks: [{
 				id: "52ED1A3862EBD6A5"
 				item: "gtceu:uranium_rhodium_dinaquadide_ingot"
@@ -414,17 +414,17 @@
 				"4A5C6525DD244359"
 			]
 			description: [
-				"&6聚变机械方块&r对于现在来说实在是太贵了！最节省的方案是：1个&b主机&r，48个&b聚变机械方块&r，31个&b聚变玻璃&r，4个&b超导线圈方块&r，16个&b输入仓&r，16个&b输出仓&r，16个&b能源仓&r，&a上下堆叠&r可以节省大量机械方块！（在EMI多方块预览界面中点击P即可切换带有玻璃的形态）"
+				"{gto.luv.quests.11CF6F5DE4A3CC4F.description0}"
 				""
-				"需要攒够一定的能量才能开机，如果停止运行会慢慢冷却，需要下一次攒够能量才会运行"
+				"{gto.luv.quests.11CF6F5DE4A3CC4F.description1}"
 				""
-				"&7&o温馨小提示：你可以通过标记输出仓的过滤来保证只有一个仓会输出流体！&r"
+				"{gto.luv.quests.11CF6F5DE4A3CC4F.description2}"
 			]
 			hide_dependency_lines: false
 			id: "11CF6F5DE4A3CC4F"
 			shape: "gear"
 			size: 2.0d
-			subtitle: "最初的甜甜圈"
+			subtitle: "{gto.luv.quests.11CF6F5DE4A3CC4F.subtitle}"
 			tasks: [{
 				id: "5CA9E2FA6D01B599"
 				item: "gtceu:luv_fusion_reactor"
@@ -437,7 +437,7 @@
 			dependencies: ["20F6B937CF470863"]
 			id: "3A8BF759CDBFB672"
 			shape: "hexagon"
-			subtitle: "3级“污染水”"
+			subtitle: "{gto.luv.quests.3A8BF759CDBFB672.subtitle}"
 			tasks: [{
 				id: "1A7353D9AA12E0D3"
 				item: "gtocore:flocculation_purification_unit"
@@ -481,7 +481,7 @@
 				"485CB37F35E28C97"
 				"7C9C5AA8812891CC"
 			]
-			description: ["很贵，在你有更高的电压等级后有更加节省凯金的配方"]
+			description: ["{gto.luv.quests.6DE5BDC408EC8DD4.description0}"]
 			id: "6DE5BDC408EC8DD4"
 			tasks: [{
 				id: "1BE5066925D5D287"
@@ -521,9 +521,9 @@
 				"10F52803BCD77DA0"
 			]
 			description: [
-				"这个阶段的升压很容易"
+				"{gto.luv.quests.4A5C6525DD244359.description0}"
 				""
-				"&7不过这也意味着有些事情变难了……&r"
+				"{gto.luv.quests.4A5C6525DD244359.description1}"
 			]
 			id: "4A5C6525DD244359"
 			shape: "hexagon"
@@ -538,14 +538,14 @@
 		{
 			dependencies: ["11CF6F5DE4A3CC4F"]
 			description: [
-				"速度很慢，你可能需要挂机来获得你的第一批&a铕&r"
+				"{gto.luv.quests.7E1C35C2DE805E6B.description0}"
 				""
-				"获得&6三钛线圈&r后你可以用&e铕粉&r直接烧制成&e铕锭&r，不要忘记更新你的产线"
+				"{gto.luv.quests.7E1C35C2DE805E6B.description1}"
 			]
 			id: "7E1C35C2DE805E6B"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "第一个聚变金属"
+			subtitle: "{gto.luv.quests.7E1C35C2DE805E6B.subtitle}"
 			tasks: [{
 				id: "3B503B1AA9266F53"
 				item: "gtceu:europium_ingot"
@@ -556,14 +556,14 @@
 		}
 		{
 			dependencies: ["7E1C35C2DE805E6B"]
-			description: ["&d魔法&r还是来了——如果你没有将魔法线进度推进到&b精灵门&r，你无法制作接下来的&6晶体CPU&r"]
+			description: ["{gto.luv.quests.05EB6CDF13762280.description0}"]
 			id: "05EB6CDF13762280"
 			tasks: [{
 				id: "658C05C923FE963A"
 				item: "gtceu:raw_crystal_chip"
 				type: "item"
 			}]
-			title: "晶体电路"
+			title: "{gto.luv.quests.05EB6CDF13762280.title}"
 			x: 16.5d
 			y: -3.5d
 		}
@@ -579,7 +579,7 @@
 				item: "gtceu:crystal_processor"
 				type: "item"
 			}]
-			title: "&9晶体处理器"
+			title: "{gto.luv.quests.616EB11F181951BB.title}"
 			x: 20.5d
 			y: -3.5d
 		}
@@ -592,7 +592,7 @@
 				item: "gtceu:crystal_processor_assembly"
 				type: "item"
 			}]
-			title: "&9晶体处理器集群"
+			title: "{gto.luv.quests.464D2CB6C35A56F0.title}"
 			x: 20.5d
 			y: -2.0d
 		}
@@ -601,13 +601,13 @@
 			id: "5A3B1B492A49AB29"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "更便宜的ZPM级电路"
+			subtitle: "{gto.luv.quests.5A3B1B492A49AB29.subtitle}"
 			tasks: [{
 				id: "2282CEEDB7F4134E"
 				item: "gtceu:crystal_processor_computer"
 				type: "item"
 			}]
-			title: "&9晶体处理器超级计算机"
+			title: "{gto.luv.quests.5A3B1B492A49AB29.title}"
 			x: 20.5d
 			y: 0.0d
 		}
@@ -616,17 +616,17 @@
 				"5A3B1B492A49AB29"
 				"228B283B5477879B"
 			]
-			description: ["晶体系列是你至今最便宜的电路之一"]
+			description: ["{gto.luv.quests.1156B92F11DA73B6.description0}"]
 			id: "1156B92F11DA73B6"
 			shape: "gear"
 			size: 2.0d
-			subtitle: "第一个UV级电路"
+			subtitle: "{gto.luv.quests.1156B92F11DA73B6.subtitle}"
 			tasks: [{
 				id: "4E2CDB070E09D2D8"
 				item: "gtceu:crystal_processor_mainframe"
 				type: "item"
 			}]
-			title: "&9晶体处理器主机"
+			title: "{gto.luv.quests.1156B92F11DA73B6.title}"
 			x: 20.5d
 			y: 2.5d
 		}
@@ -636,9 +636,9 @@
 				"7D3AF2F7ED444967"
 			]
 			description: [
-				"这个阶段的火箭不再解锁一些矿石，转而提升你的游玩体验："
+				"{gto.luv.quests.4F446F4F6EFE0C3A.description0}"
 				""
-				"你可以在解锁的三个星球上，用流体钻机钻取大量需求的&6气态氟&r和&6气态氯&r等流体，一劳永逸！"
+				"{gto.luv.quests.4F446F4F6EFE0C3A.description1}"
 			]
 			icon: {
 				Count: 1
@@ -669,7 +669,7 @@
 		}
 		{
 			dependencies: ["61A6D0112B0446AA"]
-			description: ["做凯金粉的时候你应该顺手搞到了一点"]
+			description: ["{gto.luv.quests.31F90B973A779017.description0}"]
 			id: "31F90B973A779017"
 			tasks: [{
 				id: "79A0CCA0AE35E78A"
@@ -681,7 +681,7 @@
 		}
 		{
 			dependencies: ["0C85F6611B7A1FCE"]
-			description: ["别忘了&6精密组装机&r也可以执行&e组装机配方&r，而且不需要&6整体框架&r"]
+			description: ["{gto.luv.quests.722C24B0C50641D1.description0}"]
 			id: "722C24B0C50641D1"
 			shape: "hexagon"
 			size: 1.5d
@@ -695,7 +695,7 @@
 		}
 		{
 			dependencies: ["722C24B0C50641D1"]
-			description: ["可持续性发电机，在MK I阶段你可以使用氖等离子体作为原料"]
+			description: ["{gto.luv.quests.3E24EF8FE7A0619D.description0}"]
 			id: "3E24EF8FE7A0619D"
 			optional: true
 			shape: "diamond"
@@ -712,11 +712,11 @@
 			dependencies: ["722C24B0C50641D1"]
 			dependency_requirement: "one_completed"
 			description: [
-				"并行版本的超强聚变堆！"
+				"{gto.luv.quests.5548E798636F52B2.description0}"
 				""
-				"有史以来你做过最贵的东西，但是这值得。它能够&c极大幅&r提升你聚变的&e速度&r。"
+				"{gto.luv.quests.5548E798636F52B2.description1}"
 				""
-				"&o&7你是不是在机器的超频模块描述中看到了几个新的仓室？它们在UV阶段才能够制造"
+				"{gto.luv.quests.5548E798636F52B2.description2}"
 			]
 			id: "5548E798636F52B2"
 			shape: "diamond"
@@ -745,7 +745,7 @@
 			dependencies: ["10F52803BCD77DA0"]
 			id: "43AB8C2F96BDEF15"
 			shape: "diamond"
-			subtitle: "升级你的大型机器#2"
+			subtitle: "{gto.luv.quests.43AB8C2F96BDEF15.subtitle}"
 			tasks: [{
 				id: "0C3DF4927A31F0D1"
 				item: "gtocore:integral_framework_luv"
@@ -757,11 +757,11 @@
 		{
 			dependencies: ["0C85F6611B7A1FCE"]
 			description: [
-				"&a艾&r&e萨&r&c线&r，这是一条新的矿物处理线，你需要大量的松油和乙醇来搭建这条产线"
+				"{gto.luv.quests.3E34FFB5E5A60909.description0}"
 				""
-				"可以跳过繁杂的产线直接产出铂处（没有钌），稀土，硅岩等一些稀有的粉"
+				"{gto.luv.quests.3E34FFB5E5A60909.description1}"
 				""
-				"现在你有了两条矿物处理线，也许你需要想办法改进你的自动化来自动分流你的矿物！"
+				"{gto.luv.quests.3E34FFB5E5A60909.description2}"
 			]
 			id: "3E34FFB5E5A60909"
 			shape: "hexagon"
@@ -783,13 +783,13 @@
 					type: "item"
 				}
 			]
-			title: "艾萨线"
+			title: "{gto.luv.quests.3E34FFB5E5A60909.title}"
 			x: 21.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["20F6B937CF470863"]
-			description: ["硅岩掺杂的单晶硅，能产出更多的晶圆的同时也解锁了ASoC芯片，其能够简化&b纳米处理器&r和&a量子处理器&r的制作"]
+			description: ["{gto.luv.quests.5948FDA95F011B2C.description0}"]
 			id: "5948FDA95F011B2C"
 			tasks: [{
 				id: "1975F13CA244DA9D"
@@ -801,7 +801,7 @@
 		}
 		{
 			dependencies: ["05EB6CDF13762280"]
-			description: ["你需要自循环来实现晶体芯片的增殖"]
+			description: ["{gto.luv.quests.438181EE52AE8BC2.description0}"]
 			id: "438181EE52AE8BC2"
 			tasks: [{
 				id: "731F5630FD25B11D"
@@ -825,10 +825,10 @@
 		}
 		{
 			dependencies: ["0C85F6611B7A1FCE"]
-			description: ["大型虚空采矿能挖到一些你见不到的矿脉，用你的钻井液来换取它们吧！"]
+			description: ["{gto.luv.quests.6692B5CD632BB74F.description0}"]
 			id: "6692B5CD632BB74F"
 			shape: "hexagon"
-			subtitle: "不仅仅是虚空"
+			subtitle: "{gto.luv.quests.6692B5CD632BB74F.subtitle}"
 			tasks: [{
 				id: "678E7DD1C701D654"
 				item: "gtocore:large_void_miner"
@@ -840,9 +840,9 @@
 		{
 			dependencies: ["2CBDC8B5C9C32530"]
 			description: [
-				"碲是一种半金属元素，它们在世界分布松散，需要用虚空采矿才能找到"
+				"{gto.luv.quests.40F9120E5CDC0002.description0}"
 				""
-				"碲和若干碲化物是优良的磁共振半导体材料，你未来的共振紫晶会用到它的"
+				"{gto.luv.quests.40F9120E5CDC0002.description1}"
 			]
 			id: "40F9120E5CDC0002"
 			tasks: [{
@@ -856,20 +856,23 @@
 		{
 			dependencies: ["6CF8EB50958B959D"]
 			description: [
-				"第一次见可能觉得有些贵，但随着不断升级电路板，磁共振的造价优势会越发显著！"
+				"{gto.luv.quests.68A3CE3A60F11C88.description0}"
 				""
-				"你现在就可以做出最高LuV级别的磁共振电路"
+				"{gto.luv.quests.68A3CE3A60F11C88.description1}"
 			]
 			id: "68A3CE3A60F11C88"
 			shape: "gear"
 			size: 1.5d
-			subtitle: "性价比之王！"
+			subtitle: "{gto.luv.quests.68A3CE3A60F11C88.subtitle}"
 			tasks: [{
 				id: "2A4EA12F2A1A397D"
 				item: {
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.luv.quests.68A3CE3A60F11C88.tasks.2A4EA12F2A1A397D.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -918,10 +921,9 @@
 						]
 					}
 				}
-				title: "磁共振电路系列"
 				type: "item"
 			}]
-			title: "磁共振电路系列"
+			title: "{gto.luv.quests.68A3CE3A60F11C88.title}"
 			x: 29.75d
 			y: -3.5d
 		}
@@ -999,7 +1001,7 @@
 		}
 		{
 			dependencies: ["15C830BF6953ABA0"]
-			description: ["你需要搭建&6裂变反应堆&r，用离心&6核废料&r来获得一点点的钋"]
+			description: ["{gto.luv.quests.3DA166631D597693.description0}"]
 			id: "3DA166631D597693"
 			tasks: [{
 				id: "7BD96C865097337B"
@@ -1022,9 +1024,9 @@
 		}
 		{
 			dependencies: ["57D5AF62A5ADAF60"]
-			description: ["灰烬我相信你肯定有，而丹宁，你需要下界疣"]
+			description: ["{gto.luv.quests.4EC4E151D57351F6.description0}"]
 			id: "4EC4E151D57351F6"
-			subtitle: "什么？这里也有序列组装？"
+			subtitle: "{gto.luv.quests.4EC4E151D57351F6.subtitle}"
 			tasks: [{
 				id: "55D19A2DF65BE511"
 				item: "gtocore:simple_fiber_optic_rough"
@@ -1035,7 +1037,7 @@
 		}
 		{
 			dependencies: ["2F03D93AC7DBE58D"]
-			description: ["我强烈推荐你一上来就建造最高层的拉丝塔，它能极大加速拉丝速度"]
+			description: ["{gto.luv.quests.57D5AF62A5ADAF60.description0}"]
 			hide_dependency_lines: true
 			id: "57D5AF62A5ADAF60"
 			shape: "hexagon"
@@ -1054,13 +1056,13 @@
 				"7EA0644BB352BBB5"
 			]
 			description: [
-				"研究站需要&e算力供应&r，因此你需要一个能够产生算力的&6计算机&r"
+				"{gto.luv.quests.777A7D91695E8720.description0}"
 				""
-				"你需要替换空组件为&6计算组件&r和&6冷却组件&r才能让计算机开始工作"
+				"{gto.luv.quests.777A7D91695E8720.description1}"
 				""
-				"需要注意，&b冷却组件&r必须足够，否则HPCA&e过热&r就会&c报废&r！"
+				"{gto.luv.quests.777A7D91695E8720.description2}"
 				""
-				"我建议你直接使用&6主动冷却组件&r（需要使用&e多氯联苯冷却液&r）进行主动冷却，目前你能达到的最大算力为&a16CWU&r"
+				"{gto.luv.quests.777A7D91695E8720.description3}"
 			]
 			icon: "gtceu:high_performance_computation_array"
 			id: "777A7D91695E8720"
@@ -1071,7 +1073,7 @@
 			}]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "内置八张RTX 4090"
+			subtitle: "{gto.luv.quests.777A7D91695E8720.subtitle}"
 			tasks: [
 				{
 					id: "769ED527F4AE5C0D"
@@ -1089,9 +1091,9 @@
 		}
 		{
 			dependencies: ["4EC4E151D57351F6"]
-			description: ["用于传输算力和数据"]
+			description: ["{gto.luv.quests.7EA0644BB352BBB5.description0}"]
 			id: "7EA0644BB352BBB5"
-			subtitle: "正如生活所见"
+			subtitle: "{gto.luv.quests.7EA0644BB352BBB5.subtitle}"
 			tasks: [{
 				id: "063519DAB63EFE0A"
 				item: "gtceu:normal_optical_pipe"
@@ -1107,9 +1109,9 @@
 				"228B283B5477879B"
 			]
 			description: [
-				"同样使用光缆一对一连接源仓与靶仓"
+				"{gto.luv.quests.7FBA4F73F200F0D5.description0}"
 				""
-				"后续还有其无线版本"
+				"{gto.luv.quests.7FBA4F73F200F0D5.description1}"
 			]
 			hide_dependent_lines: true
 			id: "7FBA4F73F200F0D5"
@@ -1125,7 +1127,7 @@
 					type: "item"
 				}
 			]
-			title: "算力数据仓"
+			title: "{gto.luv.quests.7FBA4F73F200F0D5.title}"
 			x: 17.0d
 			y: 3.5d
 		}
@@ -1135,11 +1137,11 @@
 				"3A20210242A1C865"
 			]
 			description: [
-				"制作&6刻蚀水晶芯片&r需要&b无重力环境&r，这意味着你需要第三次前往空间站"
+				"{gto.luv.quests.3A08E4803A895152.description0}"
 				""
-				"但小空间站不够高，电力高炉放下后普通消声仓将无法工作，你需要&6ME消声仓&r来绕过小空间站的高度限制"
+				"{gto.luv.quests.3A08E4803A895152.description1}"
 				""
-				"或者，建造&6工业空间站&r获取足够高的空间"
+				"{gto.luv.quests.3A08E4803A895152.description2}"
 			]
 			id: "3A08E4803A895152"
 			tasks: [{
@@ -1156,9 +1158,9 @@
 				"7AD94105147C5940"
 			]
 			description: [
-				"使用光缆一对一连接源仓与靶仓"
+				"{gto.luv.quests.7E2ACD2C892A1CE8.description0}"
 				""
-				"后续还有其无线版本"
+				"{gto.luv.quests.7E2ACD2C892A1CE8.description1}"
 			]
 			hide_dependent_lines: true
 			id: "7E2ACD2C892A1CE8"
@@ -1174,7 +1176,7 @@
 					type: "item"
 				}
 			]
-			title: "光学数据仓"
+			title: "{gto.luv.quests.7E2ACD2C892A1CE8.title}"
 			x: 11.0d
 			y: 3.5d
 		}
@@ -1183,7 +1185,7 @@
 				"03ECABF0C3DF29EF"
 				"6692B5CD632BB74F"
 			]
-			description: ["精准虚空采矿模式能挖到一些特殊的矿，但同时你也需要准备&6精华&r"]
+			description: ["{gto.luv.quests.2CBDC8B5C9C32530.description0}"]
 			id: "2CBDC8B5C9C32530"
 			tasks: [{
 				id: "1BFEEE6488434618"
@@ -1194,21 +1196,21 @@
 						value: "gtocore:vein_essence"
 					}
 				}
-				title: "任意精华"
+				title: "{gto.luv.quests.2CBDC8B5C9C32530.tasks.1BFEEE6488434618.title}"
 				type: "item"
 			}]
-			title: "精华"
+			title: "{gto.luv.quests.2CBDC8B5C9C32530.title}"
 			x: 23.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["789B188B05759151"]
 			description: [
-				"你需要想办法在这个机器内部设计一套自动放置和挖掘方块的自动化"
+				"{gto.luv.quests.03ECABF0C3DF29EF.description0}"
 				""
-				"如果不知道从何下手，不妨在AE章节找找思路"
+				"{gto.luv.quests.03ECABF0C3DF29EF.description1}"
 				""
-				"&o&7在UEV阶段你可以使用方块总线和转换模拟卡模拟这个流程"
+				"{gto.luv.quests.03ECABF0C3DF29EF.description2}"
 			]
 			id: "03ECABF0C3DF29EF"
 			tasks: [{
@@ -1225,11 +1227,11 @@
 				"4EB6838703CB5F0E"
 			]
 			description: [
-				"IV阶段解锁的大部分&e大批量加工机器&r都可以安装&a8个&r能源仓，这意味着你可以通过&e升压&r来直接加工本阶段的材料，而无需制造这个阶段的单方块机器——除了&6组装机&r，因为你需要一台&6LuV级别的组装机&r来制造&b至少一个&r&6整体框架(LuV)&r安装到你的大型组装厂"
+				"{gto.luv.quests.2F03D93AC7DBE58D.description0}"
 				""
-				"还需要注意的是，你的&6部件组装机&r在这个阶段必须进行升级才能制作更高级的部件"
+				"{gto.luv.quests.2F03D93AC7DBE58D.description1}"
 				""
-				"你的首要目标是制作&6核聚变&r"
+				"{gto.luv.quests.2F03D93AC7DBE58D.description2}"
 			]
 			id: "2F03D93AC7DBE58D"
 			rewards: [{
@@ -1242,25 +1244,25 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "&d你需要天马行空般的想象力"
+			subtitle: "{gto.luv.quests.2F03D93AC7DBE58D.subtitle}"
 			tasks: [{
 				id: "4747091C4120115C"
 				item: "gtceu:luv_machine_hull"
 				type: "item"
 			}]
-			title: "欢迎来到&d剧差压&r阶段"
+			title: "{gto.luv.quests.2F03D93AC7DBE58D.title}"
 			x: 1.5d
 			y: -6.5d
 		}
 		{
 			dependencies: ["09C2AF1A68A06D69"]
 			description: [
-				"Man! What can I say"
+				"{gto.luv.quests.0A5D88BE8C35502E.description0}"
 				""
-				"&o&7元素周期表真是让人着迷"
+				"{gto.luv.quests.0A5D88BE8C35502E.description1}"
 			]
 			id: "0A5D88BE8C35502E"
-			subtitle: "没什么，我只是想提一下"
+			subtitle: "{gto.luv.quests.0A5D88BE8C35502E.subtitle}"
 			tasks: [{
 				id: "422B908DA60F2DC8"
 				item: "gtocore:fall_king_ingot"
@@ -1271,7 +1273,7 @@
 		}
 		{
 			dependencies: ["11CF6F5DE4A3CC4F"]
-			description: ["下一个阶段要用到的重要金属，制作三钛也要大量用到它，早早开始准备"]
+			description: ["{gto.luv.quests.30534A92ED62F4B8.description0}"]
 			id: "30534A92ED62F4B8"
 			tasks: [{
 				id: "5A65EDF3A11F1E4E"
@@ -1299,7 +1301,11 @@
 				"2F03D93AC7DBE58D"
 				"251002F2103BDA84"
 			]
-			description: ["这个阶段开始的部件需要装配线制作"]
+			description: [
+				"{gto.luv.quests.4C8549E624A543C5.description0}"
+				""
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.luv.quests.4C8549E624A543C5.description1.rich_text0\"}, {\"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"change_page\", \"value\": \"112FC03136F231BC\"}, \"translate\": \"gto.luv.quests.4C8549E624A543C5.description1.rich_text1\"}, {\"color\": \"yellow\", \"translate\": \"gto.luv.quests.4C8549E624A543C5.description1.rich_text2\"}]"
+			]
 			id: "4C8549E624A543C5"
 			tasks: [{
 				id: "745200744B0F7695"
@@ -1314,7 +1320,7 @@
 			hide_dependent_lines: true
 			id: "7787A8BEBD46D860"
 			shape: "diamond"
-			subtitle: "全频域覆盖"
+			subtitle: "{gto.luv.quests.7787A8BEBD46D860.subtitle}"
 			tasks: [{
 				id: "2DE7C832F2D6C110"
 				item: {
@@ -1342,11 +1348,11 @@
 		}
 		{
 			dependencies: ["137FFA84C0836E14"]
-			description: ["继续提升蒸汽机器的配方电压一级，解锁更多次数的超频"]
+			description: ["{gto.luv.quests.66C607FC8185118D.description0}"]
 			id: "66C607FC8185118D"
 			optional: true
 			shape: "diamond"
-			subtitle: "真的还有用吗"
+			subtitle: "{gto.luv.quests.66C607FC8185118D.subtitle}"
 			tasks: [{
 				id: "54B9086245D581E0"
 				item: "gtocore:supercritical_steam_input_hatch"
@@ -1360,7 +1366,7 @@
 				"6FFA3DE7A0920B7A"
 				"6CD1C787E12CE2CB"
 			]
-			description: ["从同为t4星球的&6水星&r上获得"]
+			description: ["{gto.luv.quests.7D3AF2F7ED444967.description0}"]
 			id: "7D3AF2F7ED444967"
 			tasks: [{
 				id: "27D4F586EDAA3387"
@@ -1373,9 +1379,9 @@
 		{
 			dependencies: ["1156B92F11DA73B6"]
 			description: [
-				"解锁&6高级计算组件&r之后，你能达到的最高算力来到了&a48CWU&r"
+				"{gto.luv.quests.0C85F6611B7A1FCE.description0}"
 				""
-				"在下个阶段你就可以制作突破算力上限的设施"
+				"{gto.luv.quests.0C85F6611B7A1FCE.description1}"
 			]
 			id: "0C85F6611B7A1FCE"
 			shape: "hexagon"
@@ -1446,7 +1452,7 @@
 		}
 		{
 			dependencies: ["4C8549E624A543C5"]
-			description: ["最顶级的探矿仪，极大增加了勘探的范围"]
+			description: ["{gto.luv.quests.6E10E30B68B63CEA.description0}"]
 			id: "6E10E30B68B63CEA"
 			tasks: [{
 				id: "4647CF860B64224D"
@@ -1471,22 +1477,22 @@
 		}
 		{
 			description: [
-				"欢迎玩家给LuV章节设计更好看的布线！"
+				"{gto.luv.quests.36AEA58753FA2814.description0}"
 				""
-				"如您希望帮助我们设计布线，请将您设计好的LuV和其他涉及到的任务书文件一并投稿至我们的github issue#89"
+				"{gto.luv.quests.36AEA58753FA2814.description1}"
 				""
-				"如采纳，我们将会把您一并加入co-author"
+				"{gto.luv.quests.36AEA58753FA2814.description2}"
 			]
 			id: "36AEA58753FA2814"
 			tasks: [{
 				id: "1D07B8EE846D4ED3"
 				type: "checkmark"
 			}]
-			title: "征集设计"
+			title: "{gto.luv.quests.36AEA58753FA2814.title}"
 			x: 23.5d
 			y: -7.0d
 		}
 	]
-	subtitle: ["Tier6-LuV"]
-	title: "8. 剧差压(LuV)"
+	subtitle: ["{gto.luv.subtitle0}"]
+	title: "{gto.luv.title}"
 }

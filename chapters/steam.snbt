@@ -149,18 +149,25 @@
 			x: -3.5d
 			y: 14.0d
 		}
+		{
+			id: "17F069BECAF825C1"
+			linked_quest: "06DB49EDBF5A5499"
+			shape: "pentagon"
+			x: -1.0d
+			y: -2.0d
+		}
 	]
 	quests: [
 		{
 			dependencies: ["14A66BA5BC9DB220"]
 			description: [
-				"&n&4GregTech Odessey&r&r中，蒸汽时代的内容被优化与拓展"
+				"{gto.steam.quests.24C53B5FF515ACAC.description0}"
 				""
-				"在蒸汽的驱动下，很多需要手动合成的配方可以被更先进的方式替代"
+				"{gto.steam.quests.24C53B5FF515ACAC.description1}"
 				""
-				"开始你的青铜大跃进吧"
+				"{gto.steam.quests.24C53B5FF515ACAC.description2}"
 				""
-				"&6钢&r是你这个阶段的首要目标，然后你就可以制作&6ULV机器外壳&r前往下一个电压了"
+				"{gto.steam.quests.24C53B5FF515ACAC.description3}"
 			]
 			icon: "gtceu:bronze_ingot"
 			id: "24C53B5FF515ACAC"
@@ -172,50 +179,50 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "隐入蒸汽"
+			subtitle: "{gto.steam.quests.24C53B5FF515ACAC.subtitle}"
 			tasks: [{
 				id: "447ABD40E69F10DA"
-				title: "前进，前进！"
+				title: "{gto.steam.quests.24C53B5FF515ACAC.tasks.447ABD40E69F10DA.title}"
 				type: "checkmark"
 			}]
-			title: "扬雾运动"
+			title: "{gto.steam.quests.24C53B5FF515ACAC.title}"
 			x: -9.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"合金炉，将&6三铜一锡&r熔铸四个&6青铜锭&r，现在能够高效生产各种能在LV制造的合金锭"
+				"{gto.steam.quests.05F4015974079225.description0}"
 				""
-				"尽管如此，低压版本的蒸汽单方块的效率依然不能满足你的后续发展需要，你应该尽快升级到&6蒸汽铸造炉&r"
+				"{gto.steam.quests.05F4015974079225.description1}"
 				""
-				"以及，不要堵塞&c排气口&r，用你的扳手调整它"
+				"{gto.steam.quests.05F4015974079225.description2}"
 				""
-				"&a16mb/t&r的&6蒸汽&r就足够了"
+				"{gto.steam.quests.05F4015974079225.description3}"
 				""
-				"[ \"什么，你问我怎么调整排气口的位置？那你肯定是没仔细看\", { \"text\": \"使用手册\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1A0EA7A29CFD830D\" } } ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.05F4015974079225.description4.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1A0EA7A29CFD830D\"}, \"translate\": \"gto.steam.quests.05F4015974079225.description4.rich_text1\"}]"
 				""
-				"&o&7如果你是专家模式，低压机器还有额外50%耗能惩罚"
+				"{gto.steam.quests.05F4015974079225.description5}"
 			]
 			id: "05F4015974079225"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "Fusion UP!"
+			subtitle: "{gto.steam.quests.05F4015974079225.subtitle}"
 			tasks: [{
 				id: "10C7B141FC60FEE4"
 				item: "gtceu:lp_steam_alloy_smelter"
 				type: "item"
 			}]
-			title: "融合之力"
+			title: "{gto.steam.quests.05F4015974079225.title}"
 			x: -6.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["05F4015974079225"]
 			description: [
-				"&2ULV&r时代重要的超导体，现在先用来制作&6活塞&r"
+				"{gto.steam.quests.604FA0DDAD1979A1.description0}"
 				""
-				"当然还有&5非常重要&r的&4超导线&r，你必然不会想错过它的吧？"
+				"{gto.steam.quests.604FA0DDAD1979A1.description1}"
 			]
 			id: "604FA0DDAD1979A1"
 			rewards: [{
@@ -226,177 +233,177 @@
 			}]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "Ver.0"
+			subtitle: "{gto.steam.quests.604FA0DDAD1979A1.subtitle}"
 			tasks: [{
 				id: "3D876C2520DAB94B"
 				item: "gtceu:red_alloy_ingot"
 				type: "item"
 			}]
-			title: "超！导！体！"
+			title: "{gto.steam.quests.604FA0DDAD1979A1.title}"
 			x: -3.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["604FA0DDAD1979A1"]
-			description: ["特供版活塞，具有&b格&r&e雷&r&b主&r&e义&r的合成方式，敬请享用"]
+			description: ["{gto.steam.quests.17408BBD93A18AEC.description0}"]
 			id: "17408BBD93A18AEC"
-			subtitle: "妈妈，我不要这种合成方式！"
+			subtitle: "{gto.steam.quests.17408BBD93A18AEC.subtitle}"
 			tasks: [{
 				id: "7103C89F66A4DAB9"
 				item: "minecraft:piston"
 				type: "item"
 			}]
-			title: "活...塞？"
+			title: "{gto.steam.quests.17408BBD93A18AEC.title}"
 			x: -1.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["17408BBD93A18AEC"]
 			description: [
-				"通入&6蒸汽&r，即可粉碎矿石或者是其他零零碎碎的东西"
+				"{gto.steam.quests.6E2614839731BF0D.description0}"
 				""
-				"什么，你问为什么研磨矿石没有如EMI所示出产&e副产物&r？"
+				"{gto.steam.quests.6E2614839731BF0D.description1}"
 				""
-				"想要研磨矿石出产副产物需要至少&eHV级&r的&6研磨机&r，你可以在其他研磨机的tooltips中看到"
+				"{gto.steam.quests.6E2614839731BF0D.description2}"
 			]
 			hide_dependency_lines: false
 			id: "6E2614839731BF0D"
 			shape: "circle"
 			size: 1.0d
-			subtitle: "拯救你的研钵"
+			subtitle: "{gto.steam.quests.6E2614839731BF0D.subtitle}"
 			tasks: [{
 				id: "0C0BEB294A94D280"
 				item: "gtceu:lp_steam_macerator"
 				type: "item"
 			}]
-			title: "打碎它们！"
+			title: "{gto.steam.quests.6E2614839731BF0D.title}"
 			x: -1.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["17408BBD93A18AEC"]
 			description: [
-				"想要炼钢，就要有个能炼钢的炉子，想要有能承受足够高炉温的炉子，就需要足够优秀的外壳材料，那么就需要一个&e强力的机器(?)&r来生产这种材料了"
+				"{gto.steam.quests.017D4D369784454E.description0}"
 				""
-				"很明显&6低压蒸汽压缩机&r会比你手动压缩更加强力...吧？"
+				"{gto.steam.quests.017D4D369784454E.description1}"
 				""
-				"不管怎么说，你需要&6低压蒸汽压缩机&r来帮你完成耐火砖的准备，而这是建造&6土高炉&r所必须的"
+				"{gto.steam.quests.017D4D369784454E.description2}"
 			]
 			id: "017D4D369784454E"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "瘦身之旅"
+			subtitle: "{gto.steam.quests.017D4D369784454E.subtitle}"
 			tasks: [{
 				id: "0B32F6BF2C932F33"
 				item: "gtceu:lp_steam_compressor"
 				type: "item"
 			}]
-			title: "挤！呀！挤！"
+			title: "{gto.steam.quests.017D4D369784454E.title}"
 			x: 2.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["017D4D369784454E"]
 			description: [
-				"不仅仅是用于节省你的工具耐久，更是节省原料"
+				"{gto.steam.quests.7BE51B4BC36F8B7B.description0}"
 				""
-				"用锻造锤制造1个金属板只需要1.5个锭(&c3个锭制造2个板&r)"
+				"{gto.steam.quests.7BE51B4BC36F8B7B.description1}"
 				""
-				"不要堵塞&4蒸汽排气口&r(再一次提醒！！！！)"
+				"{gto.steam.quests.7BE51B4BC36F8B7B.description2}"
 				""
-				"&416mb/t&r的&6蒸汽&r就足够它跑满了"
+				"{gto.steam.quests.7BE51B4BC36F8B7B.description3}"
 			]
 			id: "7BE51B4BC36F8B7B"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "这不是林永健的家"
+			subtitle: "{gto.steam.quests.7BE51B4BC36F8B7B.subtitle}"
 			tasks: [{
 				id: "2C2F5FDA5CFDD8E9"
 				item: "gtceu:lp_steam_forge_hammer"
 				type: "item"
 			}]
-			title: "大锤80，小锤40！"
+			title: "{gto.steam.quests.7BE51B4BC36F8B7B.title}"
 			x: 2.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"小蒸汽机器必须通入&6蒸汽&r才能运转，而且&2排气口&r&4不能&r被阻挡（包括管道）"
+				"{gto.steam.quests.7E8B76C8CC341F51.description0}"
 				""
-				"[ \"什么，你问我怎么调整排气口的位置？那你肯定是没仔细看\", { \"text\": \"使用手册\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1A0EA7A29CFD830D\" } } ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.7E8B76C8CC341F51.description1.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1A0EA7A29CFD830D\"}, \"translate\": \"gto.steam.quests.7E8B76C8CC341F51.description1.rich_text1\"}]"
 				""
-				"由于巨型熔炉的存在，蒸汽熔炉系列是可选的"
+				"{gto.steam.quests.7E8B76C8CC341F51.description2}"
 			]
 			id: "7E8B76C8CC341F51"
 			optional: true
-			subtitle: "最大程度节省你的燃料"
+			subtitle: "{gto.steam.quests.7E8B76C8CC341F51.subtitle}"
 			tasks: [{
 				id: "43EF8564E06F93FE"
 				item: "gtceu:lp_steam_furnace"
 				type: "item"
 			}]
-			title: "蒸汽能做饭吗？"
+			title: "{gto.steam.quests.7E8B76C8CC341F51.title}"
 			x: -9.0d
 			y: 6.5d
 		}
 		{
 			dependencies: ["7E8B76C8CC341F51"]
 			description: [
-				"如果你觉得你的低压蒸汽熔炉还不够，在此隆重介绍：&6蒸汽熔炼熔炉&r！"
+				"{gto.steam.quests.70166E7FA6559076.description0}"
 				""
-				"它有&48并行&r，换而言之就是可以同时运行&e8个相同的配方&r，但它并不能同时运行不同的配方"
+				"{gto.steam.quests.70166E7FA6559076.description1}"
 				""
-				"即便单个配方的处理时间是小机器的1.5倍，但速度依然&a非常快&r！"
+				"{gto.steam.quests.70166E7FA6559076.description2}"
 				""
-				"记得及时导出产物，&a尤其是&r某些配方的产出，可能会直接把输出总线撑爆"
+				"{gto.steam.quests.70166E7FA6559076.description3}"
 				""
-				"&8&m记得大幅度提升你的蒸汽产能先&r&r"
+				"{gto.steam.quests.70166E7FA6559076.description4}"
 			]
 			id: "70166E7FA6559076"
 			optional: true
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "作用可不止大了一点"
+			subtitle: "{gto.steam.quests.70166E7FA6559076.subtitle}"
 			tasks: [{
 				id: "3B72AB2D01E23DBE"
 				item: "gtceu:steam_oven"
 				type: "item"
 			}]
-			title: "更大一点的炉"
+			title: "{gto.steam.quests.70166E7FA6559076.title}"
 			x: -9.0d
 			y: 8.25d
 		}
 		{
 			dependencies: ["72C6B40B38D542BF"]
 			description: [
-				"当前阶段你需要这个家伙来帮助你完成&6橡胶&r的制作"
+				"{gto.steam.quests.431D763E6303976B.description0}"
 				""
-				"我建议你留着&d橡胶原木&r，因为一来它的产出并不多，二来它能在&6离心机&r里产出&6胶水&r"
+				"{gto.steam.quests.431D763E6303976B.description1}"
 			]
 			id: "431D763E6303976B"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "但其实也没什么区别不是吗"
+			subtitle: "{gto.steam.quests.431D763E6303976B.subtitle}"
 			tasks: [{
 				id: "772F6D2A3276D535"
 				item: "gtceu:lp_steam_extractor"
 				type: "item"
 			}]
-			title: "提取机，不是榨汁机！"
+			title: "{gto.steam.quests.431D763E6303976B.title}"
 			x: 13.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["55AAF11E1101F10F"]
 			description: [
-				"&6土高炉&r能够像&6焦炉&r一样&d自&r&e动&r&b化&r了，试试看吧"
+				"{gto.steam.quests.32A39A427D4A3AC2.description0}"
 				""
-				"&8&m终于不用手搬来搬去的了&r&r"
+				"{gto.steam.quests.32A39A427D4A3AC2.description1}"
 				""
-				"具体的多方块结构参考EMI的“&2多方块结构信息&r”选项"
+				"{gto.steam.quests.32A39A427D4A3AC2.description2}"
 				""
-				"以及，土高炉运作的时候中间那块岩浆是&4有伤害的&r"
+				"{gto.steam.quests.32A39A427D4A3AC2.description3}"
 			]
 			icon: "gtceu:primitive_blast_furnace"
 			id: "32A39A427D4A3AC2"
@@ -408,7 +415,7 @@
 			}]
 			shape: "hexagon"
 			size: 2.0d
-			subtitle: "准备好了吗？"
+			subtitle: "{gto.steam.quests.32A39A427D4A3AC2.subtitle}"
 			tasks: [
 				{
 					id: "106FC1C3BB945BA0"
@@ -433,95 +440,95 @@
 		{
 			dependencies: ["6E2614839731BF0D"]
 			description: [
-				"这个家伙具有&48并行&r，但跟它的小机器版本一样，&4没有副产物产出&r"
+				"{gto.steam.quests.35AC53D6E8EE6796.description0}"
 				""
-				"单个配方具有&41.5倍&r的用时惩罚，但依然是一个非常优秀的选择"
+				"{gto.steam.quests.35AC53D6E8EE6796.description1}"
 			]
 			id: "35AC53D6E8EE6796"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "效率这一块"
+			subtitle: "{gto.steam.quests.35AC53D6E8EE6796.subtitle}"
 			tasks: [{
 				id: "38743784DD5F77E6"
 				item: "gtceu:steam_grinder"
 				type: "item"
 			}]
-			title: "更大的自动研钵"
+			title: "{gto.steam.quests.35AC53D6E8EE6796.title}"
 			x: -1.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["7BE51B4BC36F8B7B"]
 			description: [
-				"&48并行&r的&6多方块蒸汽锻造锤&r"
+				"{gto.steam.quests.7AEE9F9ADE58612F.description0}"
 				""
-				"当然你需要先做出&6蒸汽压缩机&r来制造锻铁块，以及&6蒸汽合金炉&r用于制作活塞等等"
+				"{gto.steam.quests.7AEE9F9ADE58612F.description1}"
 				""
-				"&o&8总归是要一步一步慢慢来的嘛&r"
+				"{gto.steam.quests.7AEE9F9ADE58612F.description2}"
 				""
-				"跟其他的蒸汽小机器升级版多方块一样，差不多&4250mb/t&r的&6蒸汽&r就足够它跑满并行了"
+				"{gto.steam.quests.7AEE9F9ADE58612F.description3}"
 			]
 			id: "7AEE9F9ADE58612F"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "这一下可不止80"
+			subtitle: "{gto.steam.quests.7AEE9F9ADE58612F.subtitle}"
 			tasks: [{
 				id: "6D29A1A8D24D20AE"
 				item: "gtocore:steam_piston_hammer"
 				type: "item"
 			}]
-			title: "大锤落下！"
+			title: "{gto.steam.quests.7AEE9F9ADE58612F.title}"
 			x: 0.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["05F4015974079225"]
 			description: [
-				"这是一个拥有&a8并行&r的&6蒸汽合金炉&r"
+				"{gto.steam.quests.4C94E56A9270EFFB.description0}"
 				""
-				"当然你需要足够的蒸汽，大概是&c250mb/t&r就足够了，要不然没办法满功率运作它"
+				"{gto.steam.quests.4C94E56A9270EFFB.description1}"
 				""
-				"记得千万别站在&4蒸汽排气口&r面前，喷出蒸汽的时候是&5有伤害的&r，也要注意&4蒸汽排气口&r是否有被&a阻挡&r"
+				"{gto.steam.quests.4C94E56A9270EFFB.description2}"
 			]
 			id: "4C94E56A9270EFFB"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "但这口锅够大"
+			subtitle: "{gto.steam.quests.4C94E56A9270EFFB.subtitle}"
 			tasks: [{
 				id: "4282FEF2344D7095"
 				item: "gtocore:steam_foundry"
 				type: "item"
 			}]
-			title: "一锅乱炖"
+			title: "{gto.steam.quests.4C94E56A9270EFFB.title}"
 			x: -6.5d
 			y: 6.5d
 		}
 		{
 			dependencies: ["017D4D369784454E"]
 			description: [
-				"&48并行&r，如同之前的其他小机器升级版本一样，也有&41.5倍&r的配方时间惩罚"
+				"{gto.steam.quests.3841BCAE03DB0E94.description0}"
 				""
-				"当然你现在这个阶段做这个东西肯定是为了做更多的&6土高炉&r，对吧？"
+				"{gto.steam.quests.3841BCAE03DB0E94.description1}"
 			]
 			id: "3841BCAE03DB0E94"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "我们需要更多的土高炉！"
+			subtitle: "{gto.steam.quests.3841BCAE03DB0E94.subtitle}"
 			tasks: [{
 				id: "19B53A668B4D1512"
 				item: "gtocore:steam_pressor"
 				type: "item"
 			}]
-			title: "这可不是液压机"
+			title: "{gto.steam.quests.3841BCAE03DB0E94.title}"
 			x: 2.047619047619044d
 			y: 2.488095238095248d
 		}
 		{
 			dependencies: ["32A39A427D4A3AC2"]
 			description: [
-				"在这个阶段，我建议你使用&a木炭/煤炭块&r来生产钢。因为这种方式下生产的副产物可以生成&e碳粉&r，是碳粉前期的获取途径之一"
+				"{gto.steam.quests.27F4D9739FE33A02.description0}"
 				""
-				"&o&7另一种方法是处理滑石/石墨矿"
+				"{gto.steam.quests.27F4D9739FE33A02.description1}"
 			]
 			id: "27F4D9739FE33A02"
 			rewards: [
@@ -540,13 +547,13 @@
 			]
 			shape: "gear"
 			size: 2.5d
-			subtitle: "真正的生产力大跃进"
+			subtitle: "{gto.steam.quests.27F4D9739FE33A02.subtitle}"
 			tasks: [{
 				id: "555B0222E8133F88"
 				item: "ad_astra:steel_ingot"
 				type: "item"
 			}]
-			title: "第一块钢锭"
+			title: "{gto.steam.quests.27F4D9739FE33A02.title}"
 			x: 9.0d
 			y: 2.5d
 		}
@@ -557,18 +564,18 @@
 			]
 			dependency_requirement: "one_completed"
 			description: [
-				"对的，你最开始的&6玻璃粉&r就是需要&a工作台&r手动组装"
+				"{gto.steam.quests.60396728B5CD98F7.description0}"
 				""
-				"等到你有条件使用&6搅拌机&r了，也就可以省点事了，但你距离能使用&6蒸汽搅拌机&r还有一定的距离，所以短时间内你还是得在&a工作台&r上手动组装&6玻璃粉&r"
+				"{gto.steam.quests.60396728B5CD98F7.description1}"
 			]
 			id: "60396728B5CD98F7"
-			subtitle: "手动拼接？"
+			subtitle: "{gto.steam.quests.60396728B5CD98F7.subtitle}"
 			tasks: [{
 				id: "1CB748D23AA7080F"
 				item: "gtceu:glass_dust"
 				type: "item"
 			}]
-			title: "制备玻璃......第二步！"
+			title: "{gto.steam.quests.60396728B5CD98F7.title}"
 			x: 15.000000000000007d
 			y: 8.5d
 		}
@@ -578,15 +585,15 @@
 				"45E924DD73902E63"
 			]
 			description: [
-				"用&6合金炉&r和&6模具(块)&r来塑形玻璃，这是最后一步"
+				"{gto.steam.quests.72C6B40B38D542BF.description0}"
 				""
-				"累了要休息下吗？不妨听听后续的改进建议："
+				"{gto.steam.quests.72C6B40B38D542BF.description1}"
 				""
-				"当然你要想让&6玻璃制造&r变得更简单，还有办法，让&a玻璃粉&r由&6搅拌机&r生产是其中之一；而用提取机提取&d石英岩&r得到的&a液态玻璃&r直接在&6流体固化器&r内用&6模具(块)&r则可以更加简便地生产玻璃"
+				"{gto.steam.quests.72C6B40B38D542BF.description2}"
 				""
-				"另还有将&d液态玻璃&r与&e沙子&r在&6电弧炉&r内反应的办法；以及使用&6冲压机床&r生产，节省1/3的时间"
+				"{gto.steam.quests.72C6B40B38D542BF.description3}"
 				""
-				"至于后续如何选择，取决于你"
+				"{gto.steam.quests.72C6B40B38D542BF.description4}"
 			]
 			id: "72C6B40B38D542BF"
 			rewards: [{
@@ -595,30 +602,30 @@
 				item: "minecraft:glass"
 				type: "item"
 			}]
-			subtitle: "熔炼成块！"
+			subtitle: "{gto.steam.quests.72C6B40B38D542BF.subtitle}"
 			tasks: [{
 				id: "0CB91090B120A01D"
 				item: "minecraft:glass"
 				type: "item"
 			}]
-			title: "制备玻璃......第三步！"
+			title: "{gto.steam.quests.72C6B40B38D542BF.title}"
 			x: 13.0d
 			y: 8.5d
 		}
 		{
 			dependencies: ["6E2614839731BF0D"]
 			description: [
-				"&e石英砂&r可以通过研钵在工作台上生产，但&a燧石粉&r就不行了，你必须要在&6研磨机&r内完成"
+				"{gto.steam.quests.7F1CF6D7C0CA4DB2.description0}"
 				""
-				"那既然如此，为什么不都在&6研磨机&r内生产呢？"
+				"{gto.steam.quests.7F1CF6D7C0CA4DB2.description1}"
 				""
-				"无论如何你都需要准备多点&e石英砂&r，因为&d玻璃粉&r的制作配方里面&e石英砂&r需要更多"
+				"{gto.steam.quests.7F1CF6D7C0CA4DB2.description2}"
 				""
-				"你的第一份&d玻璃粉&r肯定是工作台配方，而后面你就可以使用&6搅拌机&r来生产玻璃粉了"
+				"{gto.steam.quests.7F1CF6D7C0CA4DB2.description3}"
 			]
 			hide_dependency_lines: true
 			id: "7F1CF6D7C0CA4DB2"
-			subtitle: "保护你的研钵！！"
+			subtitle: "{gto.steam.quests.7F1CF6D7C0CA4DB2.subtitle}"
 			tasks: [
 				{
 					id: "08F1D06B219C8919"
@@ -631,7 +638,7 @@
 					type: "item"
 				}
 			]
-			title: "制备玻璃......第一步！"
+			title: "{gto.steam.quests.7F1CF6D7C0CA4DB2.title}"
 			x: 15.0d
 			y: 10.5d
 		}
@@ -641,22 +648,22 @@
 				"1449A2A27F34E8CF"
 			]
 			description: [
-				"你在查EMI吗？我来直接告诉你吧：你现在只能用&6蒸汽提取机&r来提取生橡胶末"
+				"{gto.steam.quests.4B03D68C7C9FAA8C.description0}"
 				""
-				"如果你提取的是粘性树脂，那你一次可以提取&a三个&r生橡胶末；如果是橡胶原木则一次性只能产出&a一个&r"
+				"{gto.steam.quests.4B03D68C7C9FAA8C.description1}"
 				""
-				"记得整个容器来自动容纳产物，提取的流程很漫长而且容易&c堵塞产物&r"
+				"{gto.steam.quests.4B03D68C7C9FAA8C.description2}"
 				""
-				"当然你有&6蒸汽分离机&r了就可以用其他办法来制造生橡胶末了"
+				"{gto.steam.quests.4B03D68C7C9FAA8C.description3}"
 			]
 			id: "4B03D68C7C9FAA8C"
-			subtitle: "提取的产物"
+			subtitle: "{gto.steam.quests.4B03D68C7C9FAA8C.subtitle}"
 			tasks: [{
 				id: "48BAFE7EF51B3BBC"
 				item: "gtceu:raw_rubber_dust"
 				type: "item"
 			}]
-			title: "青涩的橡胶"
+			title: "{gto.steam.quests.4B03D68C7C9FAA8C.title}"
 			x: 11.25d
 			y: 10.5d
 		}
@@ -666,11 +673,11 @@
 				"2012FF7B348CC62B"
 			]
 			description: [
-				"将你得到的&3生橡胶末&r和&e硫粉&r在&6合金炉&r内反应即可生成&6橡胶条&r"
+				"{gto.steam.quests.043FCD7B759853EA.description0}"
 				""
-				"当然这种方式的速度是比较慢的，等你到了LV阶段的时候你就可以使用&6化学反应釜&r来制&6液态橡胶&r，并且通过&6流体固化器&r来固化成你想要的任何形状的&d橡胶&r"
+				"{gto.steam.quests.043FCD7B759853EA.description1}"
 				""
-				"但距离LV还是有一定距离的，你还是需要先提升一下你当前阶段的生产力"
+				"{gto.steam.quests.043FCD7B759853EA.description2}"
 			]
 			hide_dependency_lines: false
 			id: "043FCD7B759853EA"
@@ -690,54 +697,54 @@
 			]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "千辛万苦"
+			subtitle: "{gto.steam.quests.043FCD7B759853EA.subtitle}"
 			tasks: [{
 				id: "56BAACDD642EA086"
 				item: "gtceu:rubber_ingot"
 				type: "item"
 			}]
-			title: "橡胶，终于"
+			title: "{gto.steam.quests.043FCD7B759853EA.title}"
 			x: 9.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["298BEC345930429A"]
 			description: [
-				"硫粉，主世界并不直接产出，但经常作为各种矿物处理中的副产物产出"
+				"{gto.steam.quests.2012FF7B348CC62B.description0}"
 				""
-				"不过上述的处理大多数时候都是需要&2更高的电压&r才能完成"
+				"{gto.steam.quests.2012FF7B348CC62B.description1}"
 				""
-				"而更直接的来源是去远古世界挖掘&5硫矿脉&r"
+				"{gto.steam.quests.2012FF7B348CC62B.description2}"
 				""
-				"你需要准备多点，因为你需要&4很多的&r&6橡胶&r"
+				"{gto.steam.quests.2012FF7B348CC62B.description3}"
 			]
 			id: "2012FF7B348CC62B"
-			subtitle: "不行，一股臭鸡蛋味儿"
+			subtitle: "{gto.steam.quests.2012FF7B348CC62B.subtitle}"
 			tasks: [{
 				id: "2B5C76FE13BCA512"
 				item: "gtceu:sulfur_dust"
 				type: "item"
 			}]
-			title: "它能拿来美容吗"
+			title: "{gto.steam.quests.2012FF7B348CC62B.title}"
 			x: 9.0d
 			y: 8.5d
 		}
 		{
 			dependencies: ["4F1FEB6CE7C64D14"]
 			description: [
-				"&4远古世界&r中会生成一些有别于&9主世界&r的矿脉："
+				"{gto.steam.quests.298BEC345930429A.description0}"
 				""
-				"&b蓝黄玉矿脉&r(这是你前期&b氟&r的主要来源，其中的辉铜矿是铂处理产线的原材料之一)"
+				"{gto.steam.quests.298BEC345930429A.description1}"
 				""
-				"&2硝石矿脉&r(一个&3钾&r和&5氮&r的优秀来源)"
+				"{gto.steam.quests.298BEC345930429A.description2}"
 				""
-				"&d赛特斯石英/石英矿脉&r(石英的主要来源，以及&4AE&r的核心基础材料)"
+				"{gto.steam.quests.298BEC345930429A.description3}"
 				""
-				"&c黝铜矿脉&r(黝铜矿是铂处理的另一种原材料，而其中的&6辉锑矿&r是产出&6锑&r的核心来源)"
+				"{gto.steam.quests.298BEC345930429A.description4}"
 				""
-				"&e硫矿脉&r(大量获取&e硫&r的途径，其中的&9闪锌矿&r离心处理可以获得&9镓粉&r，这是前期&4唯一&r的获取途径)"
+				"{gto.steam.quests.298BEC345930429A.description5}"
 				""
-				"以及有一些特殊的配方需要在远古世界中进行，比如&a大马士革钢&r的相关配方"
+				"{gto.steam.quests.298BEC345930429A.description6}"
 			]
 			hide_dependent_lines: true
 			icon_scale: 0.9d
@@ -750,14 +757,14 @@
 			}]
 			shape: "gear"
 			size: 1.5d
-			subtitle: "似曾相识！"
+			subtitle: "{gto.steam.quests.298BEC345930429A.subtitle}"
 			tasks: [{
 				dimension: "gtocore:ancient_world"
 				id: "5B30F60802E761DB"
-				title: "远古世界"
+				title: "{gto.steam.quests.298BEC345930429A.tasks.5B30F60802E761DB.title}"
 				type: "dimension"
 			}]
-			title: "回到过去？"
+			title: "{gto.steam.quests.298BEC345930429A.title}"
 			x: 9.0d
 			y: -2.0d
 		}
@@ -767,21 +774,21 @@
 				"27F4D9739FE33A02"
 			]
 			description: [
-				"用这些材料摆一个3x3的平面结构"
+				"{gto.steam.quests.4F1FEB6CE7C64D14.description0}"
 				""
-				"关于结构：&6远古反应核&r置于中心，相邻4个方块为&6钢块&r，角落4个方块为钻石块，&6平放"
+				"{gto.steam.quests.4F1FEB6CE7C64D14.description1}"
 				""
-				"右键远古反应核即可前往远古世界"
+				"{gto.steam.quests.4F1FEB6CE7C64D14.description2}"
 				""
-				"[ \"如果你还不会飞，可以带个\", { \"text\": \"飞机\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"15F751DFB8990D1A\" } } ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.4F1FEB6CE7C64D14.description3.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"15F751DFB8990D1A\"}, \"translate\": \"gto.steam.quests.4F1FEB6CE7C64D14.description3.rich_text1\"}]"
 				""
-				"&6MAN!&r&m&o别&6坠&r&r&m&5机&r&m了&r&r"
+				"{gto.steam.quests.4F1FEB6CE7C64D14.description4}"
 			]
 			icon: "gtocore:ancient_reactor_core"
 			id: "4F1FEB6CE7C64D14"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "《回到过去》"
+			subtitle: "{gto.steam.quests.4F1FEB6CE7C64D14.subtitle}"
 			tasks: [
 				{
 					id: "661541813273F69E"
@@ -801,18 +808,18 @@
 					type: "item"
 				}
 			]
-			title: "远古反应堆"
+			title: "{gto.steam.quests.4F1FEB6CE7C64D14.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["05F4015974079225"]
 			description: [
-				"这也是一种&4超导体&r，只是需要&b魔力灌注&r"
+				"{gto.steam.quests.0DCA3A96184C9EAC.description0}"
 				""
-				"在&eULV&r电压，常规超导线非常容易获取（即&6红色合金线缆&r）。但在后面的电压，常规超导线往往需要推进许多科技才可以制作"
+				"{gto.steam.quests.0DCA3A96184C9EAC.description1}"
 				""
-				"因此我强烈推荐你制作每个阶段的&6魔法合金&r作为超导体"
+				"{gto.steam.quests.0DCA3A96184C9EAC.description2}"
 			]
 			hide_dependency_lines: true
 			id: "0DCA3A96184C9EAC"
@@ -824,41 +831,41 @@
 			}]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "噢！是魔法超导体！"
+			subtitle: "{gto.steam.quests.0DCA3A96184C9EAC.subtitle}"
 			tasks: [{
 				id: "068641109A5FCEAD"
 				item: "gtocore:pulsating_alloy_ingot"
 				type: "item"
 			}]
-			title: "嗯？怎么你也？"
+			title: "{gto.steam.quests.0DCA3A96184C9EAC.title}"
 			x: 6.75d
 			y: 0.0d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"&6搅拌机&r会帮你把多种粉进行&a混合&r，常见于&b制造合金&r等"
+				"{gto.steam.quests.6AB9089FDE595716.description0}"
 				""
-				"当然配方可能会串，遇到多种相似原料的一定要&d谨慎输入&r"
+				"{gto.steam.quests.6AB9089FDE595716.description1}"
 				""
-				"蒸汽需求量、并行数和debuff都跟其他的&6蒸汽多方块&r相似，这里就不加赘述了"
+				"{gto.steam.quests.6AB9089FDE595716.description2}"
 			]
 			id: "6AB9089FDE595716"
 			rewards: [{
 				count: 32
 				id: "533F7DCFDEB14DE8"
-				item: "gtceu:ender_pearl_dust"
+				item: "ae2:ender_dust"
 				type: "item"
 			}]
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "它会帮我混合火药吗"
+			subtitle: "{gto.steam.quests.6AB9089FDE595716.subtitle}"
 			tasks: [{
 				id: "4EAD04C4589D27DC"
 				item: "gtocore:steam_mixer"
 				type: "item"
 			}]
-			title: "搅拌机，蒸汽驱动版"
+			title: "{gto.steam.quests.6AB9089FDE595716.title}"
 			x: 11.25d
 			y: 3.0d
 		}
@@ -868,36 +875,36 @@
 				"1B8F9B41DCF638D7"
 			]
 			description: [
-				"使用&6合金炉&r和特定形状的&6模具&r来塑形玻璃，此类配方你将来会遇到很多"
+				"{gto.steam.quests.0E4FE30F5B178EDD.description0}"
 				""
-				"当然合金炉只是目前的处理办法，你后面用&6流体固化机&r或者&6压模器&r都是一个&a更好的&r选择"
+				"{gto.steam.quests.0E4FE30F5B178EDD.description1}"
 			]
 			id: "0E4FE30F5B178EDD"
-			subtitle: "让合金炉来！"
+			subtitle: "{gto.steam.quests.0E4FE30F5B178EDD.subtitle}"
 			tasks: [{
 				id: "562A6E44DCEDD89D"
 				item: "gtceu:glass_tube"
 				type: "item"
 			}]
-			title: "吹个玻璃泡泡"
+			title: "{gto.steam.quests.0E4FE30F5B178EDD.title}"
 			x: 15.0d
 			y: 5.5d
 		}
 		{
 			dependencies: ["0E4FE30F5B178EDD"]
 			description: [
-				"在你制作出第一个电路之前，你需要做一个它的前身，那就是&6粗真空管&r"
+				"{gto.steam.quests.7E046341CF58BB22.description0}"
 				""
-				"这东西&e只有&r工作台的配方，所以我希望你准备好了足够多的材料，然后在工作台上大闹一番吧"
+				"{gto.steam.quests.7E046341CF58BB22.description1}"
 			]
 			id: "7E046341CF58BB22"
-			subtitle: "工作台要搓冒烟了！"
+			subtitle: "{gto.steam.quests.7E046341CF58BB22.subtitle}"
 			tasks: [{
 				id: "11D7D6A824986B3B"
 				item: "gtocore:raw_vacuum_tube"
 				type: "item"
 			}]
-			title: "并非电子管"
+			title: "{gto.steam.quests.7E046341CF58BB22.title}"
 			x: 15.0d
 			y: 3.5d
 		}
@@ -907,11 +914,11 @@
 				"4515F2289516C295"
 			]
 			description: [
-				"棒极了，这次不用史蒂夫的嘴"
+				"{gto.steam.quests.53109F7472C0B443.description0}"
 				""
-				"手持&6粗真空管&r潜行右击&6真空泵&r制造&6真空管&r"
+				"{gto.steam.quests.53109F7472C0B443.description1}"
 				""
-				"&o&7做出原始组装机后，你就可以直接在组装机里制造真空管了"
+				"{gto.steam.quests.53109F7472C0B443.description2}"
 			]
 			id: "53109F7472C0B443"
 			rewards: [{
@@ -922,147 +929,147 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "嘬嘬嘬"
+			subtitle: "{gto.steam.quests.53109F7472C0B443.subtitle}"
 			tasks: [{
 				id: "0A2DD6AFE2645AA8"
 				item: "gtceu:vacuum_tube"
 				type: "item"
 			}]
-			title: "原始电路板？"
+			title: "{gto.steam.quests.53109F7472C0B443.title}"
 			x: 15.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"这里就要介绍一下GTO所设立的新机制：&5真空等级&r"
+				"{gto.steam.quests.21D331D7F4F8862C.description0}"
 				""
-				"部分配方需要&5真空等级&r才能运行，而你将要制作的&6真空管&r就是其中之一"
+				"{gto.steam.quests.21D331D7F4F8862C.description1}"
 				""
-				"在小机器上添加&5真空条件&r需要将&6真空泵&r&e紧贴&r在小机器的情况下，正确运行对应&b等级&r真空泵的&a配方&r"
+				"{gto.steam.quests.21D331D7F4F8862C.description2}"
 				""
-				"高等级的真空等级条件可以执行低等级的真空等级配方，反之不然&8&m(废话)&r"
+				"{gto.steam.quests.21D331D7F4F8862C.description3}"
 				""
-				"低级的真空泵只需要&6蒸汽&r即可运行，而高级的真空泵则需要&6电力&r，太空环境则无条件提供&5四级真空&r，多方块机器由&6真空仓&r来提供&5四级真空&r"
+				"{gto.steam.quests.21D331D7F4F8862C.description4}"
 			]
 			hide_dependency_lines: true
 			icon: "gtocore:lp_steam_vacuum_pump"
 			id: "21D331D7F4F8862C"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "真不是吸尘器！"
+			subtitle: "{gto.steam.quests.21D331D7F4F8862C.subtitle}"
 			tasks: [{
 				id: "6D9D8E445BD7DAA3"
 				item: "gtocore:lp_steam_vacuum_pump"
 				type: "item"
 			}]
-			title: "能抽真空的小家伙"
+			title: "{gto.steam.quests.21D331D7F4F8862C.title}"
 			x: 15.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["043FCD7B759853EA"]
 			description: [
-				"哦？你准备用这个大家伙了吗？"
+				"{gto.steam.quests.020E8B707A8CF794.description0}"
 				""
-				"你需要拿它来离心各种你想要的东西，还是&e矿物处理&r的一环"
+				"{gto.steam.quests.020E8B707A8CF794.description1}"
 				""
-				"你马上就要用到它离心&6黏性树脂&r，&6空气&r和&6水煤气&r"
+				"{gto.steam.quests.020E8B707A8CF794.description2}"
 				""
-				"&6蒸汽流体输入仓&r只能支持&b16B&r的流体输入，你可以制作&6无限进气仓&r来利用满机器的并行去离心空气"
+				"{gto.steam.quests.020E8B707A8CF794.description3}"
 				""
-				"&o&7如果遇到执行不了的配方记得看看EMI，看看你的输入输出仓是不是比配方要求和产出的量小，或者是不是装少了仓室"
+				"{gto.steam.quests.020E8B707A8CF794.description4}"
 			]
 			hide_dependent_lines: true
 			id: "020E8B707A8CF794"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "FFF机器"
+			subtitle: "{gto.steam.quests.020E8B707A8CF794.subtitle}"
 			tasks: [{
 				id: "47638A0672B0CFEA"
 				item: "gtocore:steam_separator"
 				type: "item"
 			}]
-			title: "离心吗？"
+			title: "{gto.steam.quests.020E8B707A8CF794.title}"
 			x: 9.0d
 			y: 13.0d
 		}
 		{
 			dependencies: ["043FCD7B759853EA"]
 			description: [
-				"它有两个用处："
+				"{gto.steam.quests.411686C01CB6045F.description0}"
 				""
-				"一是用特殊的液体处理特殊的矿物中间产物得到一些中间产物，比如&d金红石粉和&e铂粉&r等"
+				"{gto.steam.quests.411686C01CB6045F.description1}"
 				""
-				"二是处理一些&b化学浸洗&r的配方"
+				"{gto.steam.quests.411686C01CB6045F.description2}"
 				""
-				"后续的使用量会很大，所以你肯定会需要这个&48并行&r的版本的"
+				"{gto.steam.quests.411686C01CB6045F.description3}"
 			]
 			id: "411686C01CB6045F"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "并不会淹死人"
+			subtitle: "{gto.steam.quests.411686C01CB6045F.subtitle}"
 			tasks: [{
 				id: "25253DCA694B9E65"
 				item: "gtocore:steam_bath"
 				type: "item"
 			}]
-			title: "大泳池"
+			title: "{gto.steam.quests.411686C01CB6045F.title}"
 			x: 7.5d
 			y: 12.5d
 		}
 		{
 			dependencies: ["043FCD7B759853EA"]
 			description: [
-				"注意看EMI的配方，不同的配方需要&4不同的电路&r，对应需要的液体也会&c有所不同&r，但需要在洗矿机内执行的含液体配方无非就是&1水&r和&b蒸馏水&r二选一"
+				"{gto.steam.quests.7ADAA0DA032918C5.description0}"
 				""
-				"&48并行&r的版本足够你应付目前的部分处理配方的，只要你不手欠处理了&4红石&r和&b青金石&r等配方..."
+				"{gto.steam.quests.7ADAA0DA032918C5.description1}"
 			]
 			id: "7ADAA0DA032918C5"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "然而并不能完全洗干净"
+			subtitle: "{gto.steam.quests.7ADAA0DA032918C5.subtitle}"
 			tasks: [{
 				id: "0DC6FDB9429A0695"
 				item: "gtocore:steam_ore_washer"
 				type: "item"
 			}]
-			title: "滚筒洗衣机，矿物专用"
+			title: "{gto.steam.quests.7ADAA0DA032918C5.title}"
 			x: 10.5d
 			y: 12.5d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"你终于拥有了矿处的基本能力！通过&6矿石破碎机&r进行处理的原矿石会增产&a3倍&r"
+				"{gto.steam.quests.5660509FA09D2239.description0}"
 				""
-				"如铁等前期矿石&e允许你在熔炉里烧炼矿处过程中的&l任何形态&r，但通常你只有完成矿处获得&6金属粉&r才可放入熔炉里烧炼成&6锭&r"
+				"{gto.steam.quests.5660509FA09D2239.description1}"
 				""
-				"处理某些矿(如粗红石)时很可能会因为产率过高而阻塞输出口，所以你可以选择设置&a两个&r输出口"
+				"{gto.steam.quests.5660509FA09D2239.description2}"
 				""
-				"[ \"前往\", { \"text\": \"资源获取与处理\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"7C1D32B8C9895B40\" } }, \"章节看看矿处流程！\"]"
+				"[\"\", {\"translate\": \"gto.steam.quests.5660509FA09D2239.description3.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"7C1D32B8C9895B40\"}, \"translate\": \"gto.steam.quests.5660509FA09D2239.description3.rich_text1\"}, {\"translate\": \"gto.steam.quests.5660509FA09D2239.description3.rich_text2\"}]"
 			]
 			id: "5660509FA09D2239"
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "矿处，启动！"
+			subtitle: "{gto.steam.quests.5660509FA09D2239.subtitle}"
 			tasks: [{
 				id: "17454D8B9CB1AE31"
 				item: "gtocore:steam_crusher"
 				type: "item"
 			}]
-			title: "原矿粉碎者"
+			title: "{gto.steam.quests.5660509FA09D2239.title}"
 			x: 11.25d
 			y: 4.5d
 		}
 		{
 			dependencies: ["2D630430259F9131"]
 			description: [
-				"一块焦煤能支持一个低压锅炉或一个加热器&61280秒&r，意味着手动填燃料不失为中策"
+				"{gto.steam.quests.31BB738542229A88.description0}"
 				""
-				"在你找到大量燃料供应前，这足够你渡过炼钢前的时期"
+				"{gto.steam.quests.31BB738542229A88.description1}"
 				""
-				"当你打算寻找其他产出蒸汽手段的时候，不妨看看右边"
+				"{gto.steam.quests.31BB738542229A88.description2}"
 			]
 			icon: "gtocore:ulv_conveyor_module"
 			id: "31BB738542229A88"
@@ -1081,21 +1088,21 @@
 			]
 			tasks: [{
 				id: "051514632B472FE0"
-				title: "自动化"
+				title: "{gto.steam.quests.31BB738542229A88.tasks.051514632B472FE0.title}"
 				type: "checkmark"
 			}]
-			title: "半自动化"
+			title: "{gto.steam.quests.31BB738542229A88.title}"
 			x: -1.0d
 			y: -0.5d
 		}
 		{
 			dependencies: ["31BB738542229A88"]
 			description: [
-				"手动填充燃料终究还是太麻烦了，你希望找到一个自动化产生蒸汽的办法"
+				"{gto.steam.quests.7BCD49717F8FAD65.description0}"
 				""
-				"蒸汽自动化的关键是提供稳定的燃料来源，以及注意供应足够多的水"
+				"{gto.steam.quests.7BCD49717F8FAD65.description1}"
 				""
-				"&6温馨提示：&r基本所有的锅炉&e在温度达到水的沸点且干烧&r的情况下通入&b水&r都会&4爆炸&r"
+				"{gto.steam.quests.7BCD49717F8FAD65.description2}"
 			]
 			icon: "gtceu:high_pressure_hazard_sign_block"
 			id: "7BCD49717F8FAD65"
@@ -1104,10 +1111,10 @@
 				item: "gtceu:steam_bucket"
 				type: "item"
 			}]
-			subtitle: "必要的决策"
+			subtitle: "{gto.steam.quests.7BCD49717F8FAD65.subtitle}"
 			tasks: [{
 				id: "512FC1623520AB38"
-				title: "蒸汽自动化"
+				title: "{gto.steam.quests.7BCD49717F8FAD65.tasks.512FC1623520AB38.title}"
 				type: "checkmark"
 			}]
 			x: 1.0d
@@ -1122,14 +1129,14 @@
 				item: "minecraft:iron_ingot"
 				type: "item"
 			}]
-			subtitle: "用你的新锻造锤做点东西吧"
+			subtitle: "{gto.steam.quests.402F27D382D05FAA.subtitle}"
 			tasks: [{
 				count: 8L
 				id: "20BD325F3109C979"
 				item: "gtceu:wrought_iron_plate"
 				type: "item"
 			}]
-			title: "打折时刻！爆爆爆！"
+			title: "{gto.steam.quests.402F27D382D05FAA.title}"
 			x: 0.5d
 			y: 7.5d
 		}
@@ -1139,11 +1146,11 @@
 				"29A2859398D5B252"
 			]
 			description: [
-				"唯二你能手动合成的线缆之一，在你做出&6原始打包机&r之后就可以不用手动合成了"
+				"{gto.steam.quests.53A8535B07FE3958.description0}"
 				""
-				"当然只能合成1x的线缆，即该线缆只能支持&41A&r的电流上限，&4电流再大就要烧导线了！！&r"
+				"{gto.steam.quests.53A8535B07FE3958.description1}"
 				""
-				"不过合成导线的方式&e不止一条&r，多看看EMI吧！"
+				"{gto.steam.quests.53A8535B07FE3958.description2}"
 			]
 			id: "53A8535B07FE3958"
 			rewards: [{
@@ -1154,46 +1161,46 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "线靠衣装"
+			subtitle: "{gto.steam.quests.53A8535B07FE3958.subtitle}"
 			tasks: [{
 				id: "369F4DFA3722CE01"
 				item: "gtceu:red_alloy_single_cable"
 				type: "item"
 			}]
-			title: "ULV超导"
+			title: "{gto.steam.quests.53A8535B07FE3958.title}"
 			x: -3.5d
 			y: 10.5d
 		}
 		{
 			dependencies: ["017D4D369784454E"]
 			description: [
-				"为了制造一个完整的&6土高炉&r，你需要准备总共&b528个&r黏土球，希望你已经找到了一个&d庞大&r的&c繁茂洞穴&r"
+				"{gto.steam.quests.55AAF11E1101F10F.description0}"
 				""
-				"你需要通过将黏土球压缩成黏土，再&e粉碎黏土&r才能得到&6黏土粉&r"
+				"{gto.steam.quests.55AAF11E1101F10F.description1}"
 				""
-				"&6砖粉&r则可以通过直接&e烧制黏土球&r变成红砖，再将其在合成台上组装成红砖之后&e粉碎&r获得"
+				"{gto.steam.quests.55AAF11E1101F10F.description2}"
 				""
-				"如果你找到了&e红砖建筑&r，那么你需要的黏土球会减少一半"
+				"{gto.steam.quests.55AAF11E1101F10F.description3}"
 				""
-				"希望你的&6半自动粉碎系统&r已经准备好了，要不然就老费劲了"
+				"{gto.steam.quests.55AAF11E1101F10F.description4}"
 			]
 			id: "55AAF11E1101F10F"
-			subtitle: "麻烦吗，麻烦就对了！"
+			subtitle: "{gto.steam.quests.55AAF11E1101F10F.subtitle}"
 			tasks: [{
 				id: "1536A22D0368A036"
 				item: "gtceu:fireclay_dust"
 				type: "item"
 			}]
-			title: "看上去有点麻烦的材料"
+			title: "{gto.steam.quests.55AAF11E1101F10F.title}"
 			x: 4.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"希望你这时没有在使用工作台加锤子的组合来制作钢板了"
+				"{gto.steam.quests.13FBF05133D59CDC.description0}"
 				""
-				"你需要节省材料和时间"
+				"{gto.steam.quests.13FBF05133D59CDC.description1}"
 			]
 			id: "13FBF05133D59CDC"
 			rewards: [{
@@ -1202,61 +1209,64 @@
 				item: "ad_astra:steel_plate"
 				type: "item"
 			}]
-			subtitle: "三维变二维？"
+			subtitle: "{gto.steam.quests.13FBF05133D59CDC.subtitle}"
 			tasks: [{
 				id: "21B831E45B1D76EA"
 				item: "ad_astra:steel_plate"
 				type: "item"
 			}]
-			title: "形态变化！"
+			title: "{gto.steam.quests.13FBF05133D59CDC.title}"
 			x: 9.0d
 			y: 5.15d
 		}
 		{
 			description: [
-				"希望你注意到了&6橡胶树&r并且把它们带回了家，如果没有注意到初章的任务你现在将尴尬地等待橡胶树生长"
+				"{gto.steam.quests.1449A2A27F34E8CF.description0}"
 				""
-				"&8&m公司警告你禁止摸鱼&r"
+				"{gto.steam.quests.1449A2A27F34E8CF.description1}"
 				""
-				"应该尽快种起来，&e种多点肯定是没错的&r"
+				"{gto.steam.quests.1449A2A27F34E8CF.description2}"
 				""
-				"然后用连锁功能把橡胶原木批量砍下来就行了，粘性树脂会随机掉落"
+				"{gto.steam.quests.1449A2A27F34E8CF.description3}"
 			]
 			hide_dependency_lines: true
 			id: "1449A2A27F34E8CF"
-			subtitle: "并不需要木龙头"
+			subtitle: "{gto.steam.quests.1449A2A27F34E8CF.subtitle}"
 			tasks: [{
 				id: "719E329CBE800FDF"
 				item: "gtceu:sticky_resin"
 				type: "item"
 			}]
-			title: "橡胶树的宝贝产物"
+			title: "{gto.steam.quests.1449A2A27F34E8CF.title}"
 			x: 11.25d
 			y: 8.5d
 		}
 		{
-			dependencies: ["7BCD49717F8FAD65"]
+			dependencies: [
+				"7BCD49717F8FAD65"
+				"06DB49EDBF5A5499"
+			]
 			description: [
-				"&6锅炉&r与&6加热器&r相邻放置，为&6加热器&r提供燃料，再将水输入&6锅炉&r，当温度达到&e水的沸点&r时即可产出蒸汽"
+				"{gto.steam.quests.5859702A2DF96727.description0}"
 				""
-				"锅炉可同时受到多个相邻方块加热，可以让温度上升得更快"
+				"{gto.steam.quests.5859702A2DF96727.description1}"
 				""
-				"&e生产蒸汽的时候会消耗温度&r"
+				"{gto.steam.quests.5859702A2DF96727.description2}"
 				""
-				"当满足任一以下条件，机器会发生&4爆炸&r："
-				"1.&6加热器&r的温度达到&2800K&r"
-				"2.&6锅炉&r的温度达到&2600K&r"
-				"3.&6锅炉&r内蒸汽满了&e没有及时排出&r"
+				"{gto.steam.quests.5859702A2DF96727.description3}"
+				"{gto.steam.quests.5859702A2DF96727.description4}"
+				"{gto.steam.quests.5859702A2DF96727.description5}"
+				"{gto.steam.quests.5859702A2DF96727.description6}"
 				""
-				"在加热器正面放置方块后加热器会暂停工作"
+				"{gto.steam.quests.5859702A2DF96727.description7}"
 				""
-				"&o&7产能远超同时期机器，但是如何提供燃料以及如何控制启停是个问题"
+				"{gto.steam.quests.5859702A2DF96727.description8}"
 			]
 			id: "5859702A2DF96727"
 			optional: true
 			shape: "diamond"
 			size: 1.0d
-			subtitle: "更高效也更危险的产蒸汽手段"
+			subtitle: "{gto.steam.quests.5859702A2DF96727.subtitle}"
 			tasks: [
 				{
 					id: "498CA6E7FC43432E"
@@ -1269,20 +1279,20 @@
 					type: "item"
 				}
 			]
-			title: "另辟蹊径"
+			title: "{gto.steam.quests.5859702A2DF96727.title}"
 			x: 1.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["17408BBD93A18AEC"]
 			description: [
-				"飞机核心部件，如果你还不会飞，可以用这个在&6远古世界&r探索"
+				"{gto.steam.quests.15F751DFB8990D1A.description0}"
 				""
-				"[ \"前往\", { \"text\": \"沉浸式飞行\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"1CE2E908034CC401\" } }, \"章节查看飞机其他零部件\" ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.15F751DFB8990D1A.description1.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"1CE2E908034CC401\"}, \"translate\": \"gto.steam.quests.15F751DFB8990D1A.description1.rich_text1\"}, {\"translate\": \"gto.steam.quests.15F751DFB8990D1A.description1.rich_text2\"}]"
 				""
-				"[ \"前往\", { \"text\": \"提示\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"3D7C322A6DBCF085\" } }, \"章节查看可以获得飞行的方法\" ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.15F751DFB8990D1A.description2.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"3D7C322A6DBCF085\"}, \"translate\": \"gto.steam.quests.15F751DFB8990D1A.description2.rich_text1\"}, {\"translate\": \"gto.steam.quests.15F751DFB8990D1A.description2.rich_text2\"}]"
 				""
-				"&o&7观赏性大于实用性"
+				"{gto.steam.quests.15F751DFB8990D1A.description3}"
 			]
 			id: "15F751DFB8990D1A"
 			optional: true
@@ -1293,7 +1303,7 @@
 				type: "item"
 			}]
 			shape: "diamond"
-			subtitle: "合成飞机"
+			subtitle: "{gto.steam.quests.15F751DFB8990D1A.subtitle}"
 			tasks: [{
 				id: "6F81ACD44A56BE5F"
 				item: "immersive_aircraft:engine"
@@ -1305,26 +1315,26 @@
 		{
 			dependencies: ["13FBF05133D59CDC"]
 			description: [
-				"你会需要三个，一个用于制作&6模具(球)&r，一个用于制作&6模具(块)&r，最后一个用于制作&6模具(板)&r"
+				"{gto.steam.quests.0019A5EEEE514539.description0}"
 				""
-				"目前模具只能用于&e合金炉&r，后面的阶段模具还可以用于&6流体固化器&r和&6冲压机床&r"
+				"{gto.steam.quests.0019A5EEEE514539.description1}"
 				""
-				"&6模具&r都是不会消耗的，意思就是你做一个出来那你就可以一直用到&b宇&r&e宙&r&2终&r&c结&r"
+				"{gto.steam.quests.0019A5EEEE514539.description2}"
 				""
-				"而&6模板&r也可以制作&6模头&r，但使用&6模头&r的&c压模器配方&r起码都是LV级别起步的，绝大多数配方在LV是&4无法使用的&r"
+				"{gto.steam.quests.0019A5EEEE514539.description3}"
 				""
-				"&4所以看清楚了，你要制作的是模具，不是模头！！！&r"
+				"{gto.steam.quests.0019A5EEEE514539.description4}"
 			]
 			id: "0019A5EEEE514539"
 			shape: "hexagon"
-			subtitle: "但好事成三"
+			subtitle: "{gto.steam.quests.0019A5EEEE514539.subtitle}"
 			tasks: [{
 				count: 3L
 				id: "38EFA245E5DAF1C9"
 				item: "gtceu:empty_mold"
 				type: "item"
 			}]
-			title: "模具的前身"
+			title: "{gto.steam.quests.0019A5EEEE514539.title}"
 			x: 9.0d
 			y: 7.0d
 		}
@@ -1334,136 +1344,139 @@
 				"3528806A9F4D4E7E"
 			]
 			description: [
-				"用&6合金炉&r和&6板模具&r将&6橡胶条&r塑形为&6橡胶片&r"
+				"{gto.steam.quests.4CC934314D14A5EA.description0}"
 				""
-				"很明显的这是&6合金炉&r的配方，你肯定需要多一台&6合金炉&r"
+				"{gto.steam.quests.4CC934314D14A5EA.description1}"
 				""
-				"[ \"或者一个\", { \"text\": \"多方块合金炉\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"4C94E56A9270EFFB\" } }, \"的\" ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.4CC934314D14A5EA.description2.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"4C94E56A9270EFFB\"}, \"translate\": \"gto.steam.quests.4CC934314D14A5EA.description2.rich_text1\"}, {\"translate\": \"gto.steam.quests.4CC934314D14A5EA.description2.rich_text2\"}]"
 			]
 			id: "4CC934314D14A5EA"
 			shape: "hexagon"
-			subtitle: "我需要多一台合金炉！"
+			subtitle: "{gto.steam.quests.4CC934314D14A5EA.subtitle}"
 			tasks: [{
 				id: "151646E9CFE3E3A1"
 				item: "gtceu:rubber_plate"
 				type: "item"
 			}]
-			title: "片状的橡胶才是好橡胶"
+			title: "{gto.steam.quests.4CC934314D14A5EA.title}"
 			x: 6.5d
 			y: 10.5d
 		}
 		{
 			dependencies: ["604FA0DDAD1979A1"]
 			description: [
-				"无电阻的一类导线统称为&6超导线&r"
+				"{gto.steam.quests.29A2859398D5B252.description0}"
 				""
-				"只要超导线接受的电流和电压&e小于&r它所能承载的&d电流或电压上限&r，它就是绝对安全的"
+				"{gto.steam.quests.29A2859398D5B252.description1}"
 				""
-				"&8eg.这个任务指引你做的超导线承载力上限是1A/ULV，则在接受2A/ULV或1A/LV的电情况下导线会烧毁&r"
+				"{gto.steam.quests.29A2859398D5B252.description2}"
 				""
-				"&o意味着你可以在导线上&a跳&r&6来&r&e跳&r&b去&r"
+				"{gto.steam.quests.29A2859398D5B252.description3}"
 				""
-				"当然如果你让超导线接收了过大的电流，它就会&4起火&r并且在一段时间后&4烧毁&r，如果电流远大于承载上限，则会&4直接烧毁&r"
+				"{gto.steam.quests.29A2859398D5B252.description4}"
 				""
-				"&e红色合金导线稍微有点特殊，它需要包一层橡胶成为线缆才能超导。其他的超导体制成导线直接就可以使用"
+				"{gto.steam.quests.29A2859398D5B252.description5}"
 			]
 			id: "29A2859398D5B252"
 			shape: "hexagon"
-			subtitle: "Another Ver. 0"
+			subtitle: "{gto.steam.quests.29A2859398D5B252.subtitle}"
 			tasks: [{
 				id: "139B0E823D37AFF9"
 				item: "gtceu:red_alloy_single_wire"
 				type: "item"
 			}]
-			title: "你可以贴贴的导线"
+			title: "{gto.steam.quests.29A2859398D5B252.title}"
 			x: -3.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"虽然很酷，但这不是你现在能想的机器"
+				"{gto.steam.quests.15C001AF6C76B490.description0}"
 				""
-				"准备&411组钢锭&r再来看看吧"
+				"{gto.steam.quests.15C001AF6C76B490.description1}"
 			]
 			id: "15C001AF6C76B490"
 			shape: "diamond"
 			size: 2.0d
-			subtitle: "32层举高高炉"
+			subtitle: "{gto.steam.quests.15C001AF6C76B490.subtitle}"
 			tasks: [{
 				id: "295CD30BA23548F0"
 				item: "gtocore:leap_forward_one_blast_furnace"
 				type: "item"
 			}]
-			title: "需要大量钢？"
+			title: "{gto.steam.quests.15C001AF6C76B490.title}"
 			x: 13.0d
 			y: 2.0d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"你需要更多的焦煤和杂酚油吗？来，让这个大家伙满足你！"
+				"{gto.steam.quests.5E630E41CA4A363A.description0}"
 				""
-				"&6大型焦炉&r有&58并行&r，而且最多可以安装&95个&r&6焦炉仓&r来进行交互，绝对可以满足你的需求"
+				"{gto.steam.quests.5E630E41CA4A363A.description1}"
 				""
-				"当然也别&4盲目追求&r&a半流质发电&r，该进行技术革新的时候就要果断进行"
+				"{gto.steam.quests.5E630E41CA4A363A.description2}"
 				""
-				"&8&m要不然就会跟某个堆了32个大型焦炉的玩家一样苦恼于如何处理它们&r&r"
+				"{gto.steam.quests.5E630E41CA4A363A.description3}"
 			]
 			id: "5E630E41CA4A363A"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "大大大大大大！"
+			subtitle: "{gto.steam.quests.5E630E41CA4A363A.subtitle}"
 			tasks: [{
 				id: "652BDE513B76C239"
 				item: "gtocore:large_coke_oven"
 				type: "item"
 			}]
-			title: "焦炉Pro Max版"
+			title: "{gto.steam.quests.5E630E41CA4A363A.title}"
 			x: 11.25d
 			y: 1.5d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"你可以通过&6钢制储罐阀门&r来控制流体的输入和输出，如果你把阀门向下摆，则可以&a自动&r输出流体"
+				"{gto.steam.quests.159B8E40B78A9D4D.description0}"
 				""
-				"里面可以塞很多东西，比如&6蒸汽&r和&6杂酚油&r等等"
+				"{gto.steam.quests.159B8E40B78A9D4D.description1}"
 				""
-				"为什么存&6蒸汽&r？你得确保有些大胃袋机器能临时跑得起来"
+				"{gto.steam.quests.159B8E40B78A9D4D.description2}"
 				""
-				"至于&6杂酚油&r，前期发电的好东西"
+				"{gto.steam.quests.159B8E40B78A9D4D.description3}"
 			]
 			id: "159B8E40B78A9D4D"
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "装点热水？"
+			subtitle: "{gto.steam.quests.159B8E40B78A9D4D.subtitle}"
 			tasks: [{
 				id: "31F740DE4F900F04"
 				item: "gtceu:steel_multiblock_tank"
 				type: "item"
 			}]
-			title: "更大的保温杯"
+			title: "{gto.steam.quests.159B8E40B78A9D4D.title}"
 			x: 11.25d
 			y: 0.0d
 		}
 		{
 			dependencies: ["27F4D9739FE33A02"]
 			description: [
-				"有了钢锭，你现在可以制作&a高压蒸汽机器&r，它们的效率是低压版本的&c2倍&r，但同时每秒也消耗更多&6蒸汽&r"
+				"{gto.steam.quests.524B8340450628A3.description0}"
 				""
-				"而&6高压锅炉&r可以获得比&6普通锅炉&r更高的产出，从2倍到3倍不止，建议查看EMI以及个人基地的&1实际情况&r进行考量"
+				"{gto.steam.quests.524B8340450628A3.description1}"
 			]
 			id: "524B8340450628A3"
 			shape: "diamond"
 			size: 1.0d
-			subtitle: "Work！Work！"
+			subtitle: "{gto.steam.quests.524B8340450628A3.subtitle}"
 			tasks: [{
 				id: "41CA757DDA6AB954"
 				item: {
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.steam.quests.524B8340450628A3.tasks.41CA757DDA6AB954.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -1512,10 +1525,9 @@
 						]
 					}
 				}
-				title: "高压蒸汽机器"
 				type: "item"
 			}]
-			title: "更猛的机器们"
+			title: "{gto.steam.quests.524B8340450628A3.title}"
 			x: 7.5d
 			y: 4.0d
 		}
@@ -1559,13 +1571,13 @@
 				"27F4D9739FE33A02"
 			]
 			description: [
-				"GTO专门为游戏的前期设计了用于存储物品的&6保险库&r"
+				"{gto.steam.quests.2D9893D2C108754F.description0}"
 				""
-				"这是你拥有AE存储前能够使用的最大的存储容器了"
+				"{gto.steam.quests.2D9893D2C108754F.description1}"
 				""
-				"&b容量&r由&e密封机械方块数量和等级&r共同决定，保险库内部要填满密封机械方块才会成型"
+				"{gto.steam.quests.2D9893D2C108754F.description2}"
 				""
-				"建议配合&6简易合成终端&r使用"
+				"{gto.steam.quests.2D9893D2C108754F.description3}"
 			]
 			icon: "gtocore:item_vault"
 			id: "2D9893D2C108754F"
@@ -1576,7 +1588,7 @@
 			}]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "箱子装不下了"
+			subtitle: "{gto.steam.quests.2D9893D2C108754F.subtitle}"
 			tasks: [
 				{
 					id: "58154EB1A0DA8492"
@@ -1602,37 +1614,37 @@
 					type: "item"
 				}
 			]
-			title: "保险库们"
+			title: "{gto.steam.quests.2D9893D2C108754F.title}"
 			x: 11.25d
 			y: -1.5d
 		}
 		{
 			dependencies: ["7BCD49717F8FAD65"]
 			description: [
-				"利用太阳的能量获得免费的&7蒸汽&r！"
+				"{gto.steam.quests.72F99B3B63217418.description0}"
 				""
-				"&6玻璃&r在拥有一些&6钢&r后才能获取，野外地牢的&e战利品箱&r中偶尔能开出一些，如果你足够幸运地发现了&68个钢锭&r（或是6个，如果你已经拥有一台&6蒸汽锻造锤&r），配合&6蒸汽合金炉&r就能很快获得&7免费蒸汽&r，如果你欧气爆棚摸到了更多钢锭，那么你甚至可以直接跳过普通版本的&6太阳能锅炉&r造台高压的！"
+				"{gto.steam.quests.72F99B3B63217418.description1}"
 				""
-				"如果你的欧气不够也没关系，在能够生产&6钢&r之后你也可以直接制作&e高压版本&r的&6太阳能锅炉&r"
+				"{gto.steam.quests.72F99B3B63217418.description2}"
 				""
-				"&b银&r在这个世界并不稀缺，你是否注意到了地上的那些&d亮晶晶的银色岩石碎屑&r？"
+				"{gto.steam.quests.72F99B3B63217418.description3}"
 			]
 			id: "72F99B3B63217418"
 			optional: true
 			shape: "diamond"
-			subtitle: "不会钙化"
+			subtitle: "{gto.steam.quests.72F99B3B63217418.subtitle}"
 			tasks: [{
 				id: "3CC830FE7D18DC64"
 				item: "gtceu:lp_steam_solar_boiler"
 				type: "item"
 			}]
-			title: "太阳能锅炉"
+			title: "{gto.steam.quests.72F99B3B63217418.title}"
 			x: 1.0d
 			y: 1.0d
 		}
 		{
 			dependencies: ["7BCD49717F8FAD65"]
-			description: ["三倍蒸汽产能，如果有钢，几乎没有理由用普通版本！"]
+			description: ["{gto.steam.quests.0BD03513ABDC6A9C.description0}"]
 			id: "0BD03513ABDC6A9C"
 			optional: true
 			shape: "diamond"
@@ -1647,9 +1659,9 @@
 		{
 			dependencies: ["7BCD49717F8FAD65"]
 			description: [
-				"&6液体燃料锅炉&r的产能是&e固体燃料锅炉&r的两倍，如果你的&6杂酚油&r多得没地方存，为何不将这些黏糊糊的&6半流质&r流体通通喂给&6液体燃料锅炉&r呢？"
+				"{gto.steam.quests.1108939F9923176C.description0}"
 				""
-				"[ \"\", {\"text\":\"……我刚刚说了\", \"color\":\"yellow\" }, { \"text\": \"半流质\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"3791F49E789E7673\" } }, {\"text\":\"对吧\", \"color\":\"yellow\" }]"
+				"[\"\", {\"color\": \"yellow\", \"translate\": \"gto.steam.quests.1108939F9923176C.description1.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"3791F49E789E7673\"}, \"translate\": \"gto.steam.quests.1108939F9923176C.description1.rich_text1\"}, {\"color\": \"yellow\", \"translate\": \"gto.steam.quests.1108939F9923176C.description1.rich_text2\"}]"
 			]
 			id: "1108939F9923176C"
 			optional: true
@@ -1664,11 +1676,11 @@
 		}
 		{
 			dependencies: ["7BCD49717F8FAD65"]
-			description: ["两倍蒸汽产能，如果有钢，几乎没有理由用普通版本！"]
+			description: ["{gto.steam.quests.10E17EBACB3697C9.description0}"]
 			id: "10E17EBACB3697C9"
 			optional: true
 			shape: "diamond"
-			subtitle: "更疯狂的杂酚油吞噬者"
+			subtitle: "{gto.steam.quests.10E17EBACB3697C9.subtitle}"
 			tasks: [{
 				id: "379BBDB4C2C224BA"
 				item: "gtceu:hp_steam_liquid_boiler"
@@ -1679,7 +1691,7 @@
 		}
 		{
 			dependencies: ["7BCD49717F8FAD65"]
-			description: ["它是ULV时代的产物，LV时代前最强大的蒸汽来源，如果你没有接受《清洁能源挑战》，那么不妨为你的&6大型蒸汽机器们&r制造一台，几乎找不到缺点"]
+			description: ["{gto.steam.quests.71C99D8911700F27.description0}"]
 			id: "71C99D8911700F27"
 			shape: "diamond"
 			tasks: [{
@@ -1693,9 +1705,9 @@
 		{
 			dependencies: ["7BCD49717F8FAD65"]
 			description: [
-				"扩产&e蒸汽&r能够加速你的资源生产！"
+				"{gto.steam.quests.77C71C9A52ADF6A6.description0}"
 				""
-				"在拥有钢之后，&6高压锅炉&r必然是更优的蒸汽来源，其蒸汽输出为普通版本的&6两至三倍&r！"
+				"{gto.steam.quests.77C71C9A52ADF6A6.description1}"
 			]
 			id: "77C71C9A52ADF6A6"
 			optional: true
@@ -1705,7 +1717,7 @@
 				item: "gtceu:hp_steam_solid_boiler"
 				type: "item"
 			}]
-			title: "蒸汽扩产"
+			title: "{gto.steam.quests.77C71C9A52ADF6A6.title}"
 			x: 2.5d
 			y: -2.0d
 		}
@@ -1714,7 +1726,7 @@
 			id: "7AD98CFCEF58B440"
 			optional: true
 			shape: "diamond"
-			subtitle: "你可能会用到它们"
+			subtitle: "{gto.steam.quests.7AD98CFCEF58B440.subtitle}"
 			tasks: [
 				{
 					id: "20377C3D184BD8B0"
@@ -1727,20 +1739,20 @@
 					type: "item"
 				}
 			]
-			title: "其他常用模具"
+			title: "{gto.steam.quests.7AD98CFCEF58B440.title}"
 			x: 7.5d
 			y: 8.5d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"可以帮你自动挖矿，但是效率实在是太低了，还没你手挖的快"
+				"{gto.steam.quests.2D9C665F5E27350B.description0}"
 				""
-				"你可以选择不完成这个任务，毕竟它是可选的"
+				"{gto.steam.quests.2D9C665F5E27350B.description1}"
 			]
 			id: "2D9C665F5E27350B"
 			optional: true
-			subtitle: "并不能解放双手"
+			subtitle: "{gto.steam.quests.2D9C665F5E27350B.subtitle}"
 			tasks: [
 				{
 					id: "3FE32D648A188BF4"
@@ -1780,12 +1792,12 @@
 				}
 			]
 			shape: "octagon"
-			subtitle: "快进到跃进一号"
+			subtitle: "{gto.steam.quests.768C5C35D4D80AA8.subtitle}"
 			tasks: [{
 				id: "55BE46E092646D53"
 				type: "checkmark"
 			}]
-			title: "钢补助&a（简单）&r"
+			title: "{gto.steam.quests.768C5C35D4D80AA8.title}"
 			x: 7.0d
 			y: 5.15d
 		}
@@ -1805,21 +1817,21 @@
 				type: "item"
 			}]
 			shape: "octagon"
-			subtitle: "快进到多方块板条箱"
+			subtitle: "{gto.steam.quests.67B18FEE6862343A.subtitle}"
 			tasks: [{
 				id: "10E3799903559F25"
 				type: "checkmark"
 			}]
-			title: "钢补助&e（普通）&r"
+			title: "{gto.steam.quests.67B18FEE6862343A.title}"
 			x: 7.5d
 			y: 5.15d
 		}
 		{
 			dependencies: ["056EC4E6FAF614B7"]
 			description: [
-				"简单保留了原版玻璃的合成配方，因此你无需通过石英砂制作玻璃。直接完成此任务可跳过制备玻璃第一步"
+				"{gto.steam.quests.276CCDB305FFBE2F.description0}"
 				""
-				"玻璃粉可以通过锤子敲玻璃获得"
+				"{gto.steam.quests.276CCDB305FFBE2F.description1}"
 			]
 			hide_until_deps_visible: true
 			icon: "minecraft:glass"
@@ -1836,7 +1848,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "制备玻璃&a（简单）&r"
+			title: "{gto.steam.quests.276CCDB305FFBE2F.title}"
 			x: 17.0d
 			y: 8.5d
 		}
@@ -1860,7 +1872,7 @@
 				id: "3158D9C543B678C2"
 				type: "checkmark"
 			}]
-			title: "橡胶补助&a（简单）&r"
+			title: "{gto.steam.quests.0D362285B6842681.title}"
 			x: 5.5d
 			y: 11.5d
 		}
@@ -1884,34 +1896,43 @@
 				id: "5D0CD3ACB12536C7"
 				type: "checkmark"
 			}]
-			title: "真空管补助&a（简单）&r"
+			title: "{gto.steam.quests.22DB1B2207221445.title}"
 			x: 17.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"GTO中的GT管道经过了魔改："
+				"{gto.steam.quests.39D96F76911B771E.description0}"
 				""
-				"- 优化tps，流体管道没有缓存，流体从输入直达输出"
+				"{gto.steam.quests.39D96F76911B771E.description1}"
 				""
-				"- 能够主动抽取机器/容器中的物品/流体，用扳手控制管道方向的同时也将激活管道的主动抽取功能"
+				"{gto.steam.quests.39D96F76911B771E.description2}"
+				""
+				"{gto.steam.quests.39D96F76911B771E.description3}"
 			]
 			icon: "gtceu:bronze_normal_fluid_pipe"
 			id: "39D96F76911B771E"
-			rewards: [{
-				count: 8
-				id: "69CD67409F548770"
-				item: "gtceu:bronze_normal_fluid_pipe"
-				type: "item"
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "69CD67409F548770"
+					item: "gtceu:bronze_normal_fluid_pipe"
+					type: "item"
+				}
+				{
+					id: "43404F6946966E59"
+					item: "gtocore:manganese_universal_pipe"
+					type: "item"
+				}
+			]
 			shape: "pentagon"
 			size: 1.5d
 			tasks: [{
 				id: "06C5367A8CCF1280"
 				type: "checkmark"
 			}]
-			title: "GT管道"
+			title: "{gto.steam.quests.39D96F76911B771E.title}"
 			x: -11.0d
 			y: 6.5d
 		}
@@ -1939,12 +1960,12 @@
 				}
 			]
 			shape: "octagon"
-			subtitle: "下一个阶段的重要材料"
+			subtitle: "{gto.steam.quests.23CFCF3063B640F4.subtitle}"
 			tasks: [{
 				id: "051B2593B4748FBB"
 				type: "checkmark"
 			}]
-			title: "锻铁锭补助&a（简单）&r"
+			title: "{gto.steam.quests.23CFCF3063B640F4.title}"
 			x: -1.0d
 			y: 14.0d
 		}
@@ -1968,26 +1989,26 @@
 				id: "36D8ED5B3F6252B7"
 				type: "checkmark"
 			}]
-			title: "真空管补助&e（普通）&r"
+			title: "{gto.steam.quests.189F5A3799E88B5C.title}"
 			x: 17.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["10C397237163BFFC"]
 			description: [
-				"手动运水——终于受够了，我只需要一点杂酚油来造一台&6原始水泵&r"
+				"{gto.steam.quests.2D630430259F9131.description0}"
 				""
-				"&7它不需要放在水上&r，不过&e下雨&r的时候会给予&b1.5倍&r的产出"
+				"{gto.steam.quests.2D630430259F9131.description1}"
 				""
-				"&o&e右击&r或&e[U]&r键主方块查看多方块结构&r"
+				"{gto.steam.quests.2D630430259F9131.description2}"
 				""
-				"用&6任意流体管道&r来运输流体，但是注意&6木制管道&r不能运输&6蒸汽&r"
+				"{gto.steam.quests.2D630430259F9131.description3}"
 				"{@pagebreak}"
-				"将原始水泵放置在不同的群系内会获得不同的产出速率，这里提供部分数据："
+				"{gto.steam.quests.2D630430259F9131.description4}"
 				""
-				"海洋/河流群系：1000mb/s"
-				"沼泽：800mb/s"
-				"平原/森林：250mb/s"
+				"{gto.steam.quests.2D630430259F9131.description5}"
+				"{gto.steam.quests.2D630430259F9131.description6}"
+				"{gto.steam.quests.2D630430259F9131.description7}"
 			]
 			icon: "gtceu:primitive_pump"
 			id: "2D630430259F9131"
@@ -1999,7 +2020,7 @@
 			}]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "所处皆为井"
+			subtitle: "{gto.steam.quests.2D630430259F9131.subtitle}"
 			tasks: [
 				{
 					id: "6DC00D5FF11E0368"
@@ -2024,7 +2045,7 @@
 					type: "item"
 				}
 			]
-			title: "望泵止渴"
+			title: "{gto.steam.quests.2D630430259F9131.title}"
 			x: -1.0d
 			y: 2.0d
 		}
@@ -2035,15 +2056,15 @@
 				"056EC4E6FAF614B7"
 			]
 			description: [
-				"[\"你可以开始制作\",{ \"text\": \"应用能源(AE2)\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"5FCFE3D6B36CC409\" } },\"的敲门砖——\",{\"color\":\"gold\",\"text\":\"能源接收器\"},\"了！\"]"
+				"[\"\", {\"translate\": \"gto.steam.quests.09D7A6A14D532993.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"5FCFE3D6B36CC409\"}, \"translate\": \"gto.steam.quests.09D7A6A14D532993.description0.rich_text1\"}, {\"translate\": \"gto.steam.quests.09D7A6A14D532993.description0.rich_text2\"}, {\"color\": \"gold\", \"translate\": \"gto.steam.quests.09D7A6A14D532993.description0.rich_text3\"}, {\"translate\": \"gto.steam.quests.09D7A6A14D532993.description0.rich_text4\"}]"
 				""
-				"&e&l简单模式的AE配方没有魔改，因此请忽略在LV，MV和HV章节的AE相关任务"
+				"{gto.steam.quests.09D7A6A14D532993.description1}"
 				""
-				"AE机器和ME网络都需要AE能量才能工作，使用&6能源接收器&r将GT的电能转化为AE能量"
+				"{gto.steam.quests.09D7A6A14D532993.description2}"
 				""
-				"GTO的AE默认&a无限频道&r，无需&6ME控制器&r，只需要确保为当前网络提供足够的能量即可"
+				"{gto.steam.quests.09D7A6A14D532993.description3}"
 				""
-				"&o&7如果你还不会AE，请尽快寻找教程快速入门。本包无需精通AE，但至少需要了解如何下单。"
+				"{gto.steam.quests.09D7A6A14D532993.description4}"
 			]
 			hide_until_deps_visible: true
 			icon: "ae2:energy_acceptor"
@@ -2057,7 +2078,7 @@
 			}]
 			shape: "diamond"
 			size: 1.0d
-			subtitle: "没有频道的AE真好"
+			subtitle: "{gto.steam.quests.09D7A6A14D532993.subtitle}"
 			tasks: [
 				{
 					id: "137BE452DFCD6905"
@@ -2070,7 +2091,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "应用能源起步&a（简单）&r"
+			title: "{gto.steam.quests.09D7A6A14D532993.title}"
 			x: 6.75d
 			y: -2.0d
 		}
@@ -2098,13 +2119,13 @@
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"当你准备尝试使用&b蒸汽多方块机器&r的时候，别忘了放置对应的仓室！"
+				"{gto.steam.quests.4276738FE46AC021.description0}"
 				""
-				"- &6蒸汽流体输入/输出仓&r：用于输入和输出流体"
-				"- &6蒸汽输入/输出总线&r：用于输入和输出物品"
+				"{gto.steam.quests.4276738FE46AC021.description1}"
+				"{gto.steam.quests.4276738FE46AC021.description2}"
 				""
-				"- &6蒸汽输入仓&r：将蒸汽作为能源输入机器"
-				"- &6蒸汽排气仓&r：排放机器的废气， 仓室前方不能放置方块"
+				"{gto.steam.quests.4276738FE46AC021.description3}"
+				"{gto.steam.quests.4276738FE46AC021.description4}"
 			]
 			icon: "gtceu:steam_input_bus"
 			id: "4276738FE46AC021"
@@ -2148,13 +2169,13 @@
 					type: "item"
 				}
 			]
-			title: "多方块蒸汽机器仓室指南"
+			title: "{gto.steam.quests.4276738FE46AC021.title}"
 			x: -11.0d
 			y: 2.5d
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
-			description: ["你也可以使用来自pipez的管道来物流"]
+			description: ["{gto.steam.quests.4CE96E5E2F84EBBF.description0}"]
 			hide_dependency_lines: true
 			id: "4CE96E5E2F84EBBF"
 			rewards: [{
@@ -2165,7 +2186,7 @@
 			}]
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "另一种管道"
+			subtitle: "{gto.steam.quests.4CE96E5E2F84EBBF.subtitle}"
 			tasks: [{
 				id: "689D8B704C3BFEAD"
 				item: "pipez:item_pipe"
@@ -2176,7 +2197,7 @@
 		}
 		{
 			dependencies: ["24C53B5FF515ACAC"]
-			description: ["你也可以使用来自pipez的管道来物流"]
+			description: ["{gto.steam.quests.326B9B0D222A6E3B.description0}"]
 			hide_dependency_lines: true
 			id: "326B9B0D222A6E3B"
 			rewards: [{
@@ -2187,7 +2208,7 @@
 			}]
 			shape: "diamond"
 			size: 1.5d
-			subtitle: "另一种管道"
+			subtitle: "{gto.steam.quests.326B9B0D222A6E3B.subtitle}"
 			tasks: [{
 				id: "0035A70B1F459E33"
 				item: "pipez:fluid_pipe"
@@ -2199,15 +2220,15 @@
 		{
 			dependencies: ["24C53B5FF515ACAC"]
 			description: [
-				"在游戏中，默认情况下2mb蒸汽=1EU，你的蒸汽机器消耗蒸汽以及蒸汽发电都会遵循这个规则"
+				"{gto.steam.quests.4673E95F6374C7AC.description0}"
 				""
-				"低压机器工作所有配方都需要2x耗时，不过每秒消耗的蒸汽会减少50%"
+				"{gto.steam.quests.4673E95F6374C7AC.description1}"
 				""
-				"高压机器回归正常的耗时和耗能，因此低压和高压运行配方需要的蒸汽总量是不变的"
+				"{gto.steam.quests.4673E95F6374C7AC.description2}"
 				""
-				"多方块机器在tooltips中标注的额外耗时同时会让你运行配方需要的蒸汽总量也变多"
+				"{gto.steam.quests.4673E95F6374C7AC.description3}"
 				""
-				"专家模式下低压机器还有额外50%的耗能惩罚"
+				"{gto.steam.quests.4673E95F6374C7AC.description4}"
 			]
 			hide_dependency_lines: true
 			icon: "gtceu:steam_bucket"
@@ -2223,18 +2244,18 @@
 				id: "748F5AD5C79B2FC5"
 				type: "checkmark"
 			}]
-			title: "蒸汽驱动"
+			title: "{gto.steam.quests.4673E95F6374C7AC.title}"
 			x: -9.0d
 			y: 11.25d
 		}
 		{
 			dependencies: ["21D331D7F4F8862C"]
 			description: [
-				"为了让泵能够工作，你需要放入一个&e抽取管道&r，等待其多次抽取真空直到真空等级大于0"
+				"{gto.steam.quests.4515F2289516C295.description0}"
 				""
-				"低压和高压蒸汽泵使用&6巨型青铜管道&r并输入蒸汽"
+				"{gto.steam.quests.4515F2289516C295.description1}"
 				""
-				"用电的真空泵需要放置对应电压的&6流体校准器&r"
+				"{gto.steam.quests.4515F2289516C295.description2}"
 			]
 			id: "4515F2289516C295"
 			tasks: [{
@@ -2242,13 +2263,13 @@
 				item: "gtceu:bronze_huge_fluid_pipe"
 				type: "item"
 			}]
-			title: "抽取管道"
+			title: "{gto.steam.quests.4515F2289516C295.title}"
 			x: 15.0d
 			y: -0.5d
 		}
 		{
 			dependencies: ["4CC934314D14A5EA"]
-			description: ["清空容器或者机器中的流体，&c不会返还&r"]
+			description: ["{gto.steam.quests.084A8DE8B1F5CF3E.description0}"]
 			id: "084A8DE8B1F5CF3E"
 			optional: true
 			rewards: [{
@@ -2265,7 +2286,7 @@
 						value: "forge:tools/plungers"
 					}
 				}
-				title: "任意搋子"
+				title: "{gto.steam.quests.084A8DE8B1F5CF3E.tasks.7FA79D88DAA47846.title}"
 				type: "item"
 			}]
 			x: 5.5d
@@ -2274,15 +2295,15 @@
 		{
 			dependencies: ["39A6C5524A2490C5"]
 			description: [
-				"焦炉是个3x3x3的中空多方块结构，记得中间一定要留空"
+				"{gto.steam.quests.10C397237163BFFC.description0}"
 				""
-				"预留好输出的&6焦炉仓&r，要不然你还得来回舀"
+				"{gto.steam.quests.10C397237163BFFC.description1}"
 				""
-				"焦炉产出的焦煤是正常煤炭燃烧时间的两倍，同时产出的杂酚油用来制作蒸汽时代的设备"
+				"{gto.steam.quests.10C397237163BFFC.description2}"
 				""
-				"[ \"还在傻傻手搭多方块吗？我建议你用\", { \"text\": \"终端\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"07C8D75D90114580\" } }, \"来辅助搭建\"]"
+				"[\"\", {\"translate\": \"gto.steam.quests.10C397237163BFFC.description3.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"07C8D75D90114580\"}, \"translate\": \"gto.steam.quests.10C397237163BFFC.description3.rich_text1\"}, {\"translate\": \"gto.steam.quests.10C397237163BFFC.description3.rich_text2\"}]"
 				""
-				"&o&8一定要多堆点焦炉，要炼钢一台可不够。"
+				"{gto.steam.quests.10C397237163BFFC.description4}"
 			]
 			icon: "gtceu:coke_oven"
 			id: "10C397237163BFFC"
@@ -2303,7 +2324,7 @@
 			]
 			shape: "hexagon"
 			size: 2.0d
-			subtitle: "你的第一个多方块结构"
+			subtitle: "{gto.steam.quests.10C397237163BFFC.subtitle}"
 			tasks: [
 				{
 					id: "0B82C2B805642447"
@@ -2317,18 +2338,18 @@
 					type: "item"
 				}
 			]
-			title: "焦炉"
+			title: "{gto.steam.quests.10C397237163BFFC.title}"
 			x: -3.5d
 			y: 2.0d
 		}
 		{
 			dependencies: ["10C397237163BFFC"]
 			description: [
-				"焦炉仓可以同时作为输入和输出，它&e不会&r自动抽取物品，但可以&e自动从输出口输出&r物品和流体"
+				"{gto.steam.quests.6BA5DA36E8163809.description0}"
 				""
-				"所以实现自动化你可能需要一个漏斗"
+				"{gto.steam.quests.6BA5DA36E8163809.description1}"
 				""
-				"焦炉仓与主方块共享内容物"
+				"{gto.steam.quests.6BA5DA36E8163809.description2}"
 			]
 			id: "6BA5DA36E8163809"
 			rewards: [{
@@ -2338,7 +2359,7 @@
 				type: "item"
 			}]
 			shape: "diamond"
-			subtitle: "我们需要自动化！"
+			subtitle: "{gto.steam.quests.6BA5DA36E8163809.subtitle}"
 			tasks: [{
 				id: "54186B8884FF0220"
 				item: "gtceu:coke_oven_hatch"
@@ -2354,7 +2375,7 @@
 				"664BDC18052B54FC"
 			]
 			dependency_requirement: "one_completed"
-			description: ["你有两个选择制作焦炉砖块，使用耗材较多，无需等待的手搓配方；或是耗材较少，但是需要等待的合金炉配方"]
+			description: ["{gto.steam.quests.39A6C5524A2490C5.description0}"]
 			id: "39A6C5524A2490C5"
 			min_required_dependencies: 2
 			rewards: [{
@@ -2364,7 +2385,7 @@
 			}]
 			shape: "hexagon"
 			size: 1.2d
-			subtitle: "需要点火"
+			subtitle: "{gto.steam.quests.39A6C5524A2490C5.subtitle}"
 			tasks: [{
 				consume_items: false
 				id: "4A7356E1096054EF"
@@ -2377,11 +2398,11 @@
 		{
 			dependencies: ["30D4CC9142D59DBD"]
 			description: [
-				"好吧，你现在需要去搞点黏土了"
+				"{gto.steam.quests.664BDC18052B54FC.description0}"
 				""
-				"你需要一些黏土去制作后面几个大家伙"
+				"{gto.steam.quests.664BDC18052B54FC.description1}"
 				""
-				"[ \"那么黏土去哪找呢？去河流边上，或者直接点，繁茂洞穴，或者再直接点，\", { \"text\": \"去买点\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"0C0A2C3CC7BE0749\" } } ]"
+				"[\"\", {\"translate\": \"gto.steam.quests.664BDC18052B54FC.description2.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"0C0A2C3CC7BE0749\"}, \"translate\": \"gto.steam.quests.664BDC18052B54FC.description2.rich_text1\"}]"
 			]
 			hide_dependency_lines: true
 			icon: "minecraft:clay_ball"
@@ -2399,7 +2420,7 @@
 					type: "item"
 				}
 			]
-			subtitle: "只不过是轻轻动了动黏土而已"
+			subtitle: "{gto.steam.quests.664BDC18052B54FC.subtitle}"
 			tasks: [
 				{
 					count: 64L
@@ -2417,24 +2438,24 @@
 							value: "forge:sand"
 						}
 					}
-					title: "沙子"
+					title: "{gto.steam.quests.664BDC18052B54FC.tasks.273B6A72B93BFB2C.title}"
 					type: "item"
 				}
 			]
-			title: "洞穴毁灭者"
+			title: "{gto.steam.quests.664BDC18052B54FC.title}"
 			x: -8.5d
 			y: 2.0d
 		}
 		{
 			dependencies: ["4920255C0FDE6187"]
 			description: [
-				"你需要116x&6焦炉砖&r以搭建一个最简可用焦炉"
+				"{gto.steam.quests.6D4B71E543059C19.description0}"
 				""
-				"所以你需要搓116个压缩&6焦黏土&r"
+				"{gto.steam.quests.6D4B71E543059C19.description1}"
 				""
-				"或者选择合金炉配方"
+				"{gto.steam.quests.6D4B71E543059C19.description2}"
 				""
-				"对的，专家模式下会更难"
+				"{gto.steam.quests.6D4B71E543059C19.description3}"
 			]
 			id: "6D4B71E543059C19"
 			optional: true
@@ -2443,7 +2464,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "然后我们需要把这堆东西挤进来"
+			subtitle: "{gto.steam.quests.6D4B71E543059C19.subtitle}"
 			tasks: [{
 				id: "24EA2D701E78667F"
 				item: "gtceu:compressed_coke_clay"
@@ -2454,7 +2475,7 @@
 		}
 		{
 			dependencies: ["30D4CC9142D59DBD"]
-			description: ["这东西在接下来的合成中是可以重复利用的，所以造一个就好了"]
+			description: ["{gto.steam.quests.4920255C0FDE6187.description0}"]
 			id: "4920255C0FDE6187"
 			optional: true
 			rewards: [{
@@ -2462,7 +2483,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			subtitle: "可重复"
+			subtitle: "{gto.steam.quests.4920255C0FDE6187.subtitle}"
 			tasks: [{
 				id: "3D98DFA0F224B508"
 				item: "gtceu:brick_wooden_form"
@@ -2471,7 +2492,20 @@
 			x: -8.5d
 			y: 0.0d
 		}
+		{
+			dependencies: ["27F4D9739FE33A02"]
+			id: "1094F892F8182CA9"
+			shape: "diamond"
+			size: 1.5d
+			tasks: [{
+				id: "667EA4821950A3D4"
+				item: "gtocore:drawer_storage"
+				type: "item"
+			}]
+			x: 11.25d
+			y: -3.0d
+		}
 	]
-	subtitle: ["Tier0-Steam"]
-	title: "1. 蒸汽时代(Steam Age)"
+	subtitle: ["{gto.steam.subtitle0}"]
+	title: "{gto.steam.title}"
 }

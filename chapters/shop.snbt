@@ -57,7 +57,7 @@
 	quests: [
 		{
 			can_repeat: true
-			description: ["主线送了一个，如果你丢了可以在这里买"]
+			description: ["{gto.shop.quests.52CBB90352DCD66C.description0}"]
 			icon: {
 				Count: 1
 				id: "gtocore:prospector.mana_ulv"
@@ -83,7 +83,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "魔力钢探矿仪"
+			title: "{gto.shop.quests.52CBB90352DCD66C.title}"
 			x: -11.5d
 			y: 3.5d
 		}
@@ -114,16 +114,16 @@
 				item: { Count: 128, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "16k便携物品元件"
+			title: "{gto.shop.quests.37BDC691AE637B25.title}"
 			x: -9.5d
 			y: 3.5d
 		}
 		{
 			dependencies: ["33B01E889EE7E990"]
 			description: [
-				"[ \"完成\", { \"text\": \"LV组装机任务\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"33B01E889EE7E990\" } }, \"后解锁\" ]"
+				"[\"\", {\"translate\": \"gto.shop.quests.1582FEAB70E4AADD.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"33B01E889EE7E990\"}, \"translate\": \"gto.shop.quests.1582FEAB70E4AADD.description0.rich_text1\"}, {\"translate\": \"gto.shop.quests.1582FEAB70E4AADD.description0.rich_text2\"}]"
 				""
-				"只能装一种流体"
+				"{gto.shop.quests.1582FEAB70E4AADD.description1}"
 			]
 			icon: "gtceu:lv_super_tank"
 			id: "1582FEAB70E4AADD"
@@ -138,12 +138,12 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "超级缸 I"
+			title: "{gto.shop.quests.1582FEAB70E4AADD.title}"
 			x: -9.5d
 			y: 7.5d
 		}
 		{
-			description: ["建议完全用完了魔力再来这里兑换，当然如果你有自己的植物魔法产线就最好了"]
+			description: ["{gto.shop.quests.2C7AD7D1D548EB0E.description0}"]
 			icon: "ad_astra:etrium_nugget"
 			id: "2C7AD7D1D548EB0E"
 			rewards: [{
@@ -157,7 +157,7 @@
 				}
 				type: "item"
 			}]
-			subtitle: "概不退换"
+			subtitle: "{gto.shop.quests.2C7AD7D1D548EB0E.subtitle}"
 			tasks: [
 				{
 					id: "6A4F950106092AE5"
@@ -175,15 +175,15 @@
 					type: "item"
 				}
 			]
-			title: "充电-魔力钢探矿仪"
+			title: "{gto.shop.quests.2C7AD7D1D548EB0E.title}"
 			x: -11.5d
 			y: 2.0d
 		}
 		{
 			description: [
-				"喝了可乐之后在小机器上跳来跳去可以加速小机器工作"
+				"{gto.shop.quests.77D7AF6D8806AFBF.description0}"
 				""
-				"可乐等级/机械之神附身的等级代表其最高能加速的小机器的等级"
+				"{gto.shop.quests.77D7AF6D8806AFBF.description1}"
 			]
 			icon: "gtocore:gto_overseer_coke_ulv"
 			id: "77D7AF6D8806AFBF"
@@ -199,16 +199,16 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "可乐箱 I"
+			title: "{gto.shop.quests.77D7AF6D8806AFBF.title}"
 			x: -1.5d
 			y: 5.5d
 		}
 		{
 			can_repeat: false
 			description: [
-				"以后会添加更多购买项以及钱币获取途径"
+				"{gto.shop.quests.1CF16D3C2338C2D2.description0}"
 				""
-				"&o&7这个饼（我画的）就送给你啦&r&r"
+				"{gto.shop.quests.1CF16D3C2338C2D2.description1}"
 			]
 			icon: "botania:mana_cookie"
 			id: "1CF16D3C2338C2D2"
@@ -218,13 +218,13 @@
 				type: "item"
 			}]
 			size: 3.0d
-			subtitle: "希望你喜欢"
+			subtitle: "{gto.shop.quests.1CF16D3C2338C2D2.subtitle}"
 			tasks: [{
 				id: "469EEABCFA185166"
-				title: "欢迎光临！"
+				title: "{gto.shop.quests.1CF16D3C2338C2D2.tasks.469EEABCFA185166.title}"
 				type: "checkmark"
 			}]
-			title: "欢迎来到格雷科技™会员专卖店"
+			title: "{gto.shop.quests.1CF16D3C2338C2D2.title}"
 			x: -0.5d
 			y: 0.0d
 		}
@@ -255,7 +255,7 @@
 				item: { Count: 128, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "16k便携流体元件"
+			title: "{gto.shop.quests.5348790CE93A1BD0.title}"
 			x: -7.5d
 			y: 3.5d
 		}
@@ -274,7 +274,7 @@
 				item: { Count: 32, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "末影珍珠"
+			title: "{gto.shop.quests.3DCF45A0081D0CD6.title}"
 			x: -9.5d
 			y: 5.5d
 		}
@@ -293,7 +293,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "花朵组合包"
+			title: "{gto.shop.quests.40C9BD72468AF243.title}"
 			x: -5.5d
 			y: 5.5d
 		}
@@ -303,17 +303,17 @@
 				icon: "botania:dice"
 				id: "6B46A796E0A7CD1C"
 				table_id: 1748896780408879257L
-				title: "一念之间"
+				title: "{gto.shop.quests.7245205D2C902DFC.rewards.6B46A796E0A7CD1C.title}"
 				type: "random"
 			}]
-			subtitle: "切勿沉迷"
+			subtitle: "{gto.shop.quests.7245205D2C902DFC.subtitle}"
 			tasks: [{
 				count: 32L
 				id: "465B412E0E9BDA8B"
 				item: { Count: 32, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "今日手气如何？"
+			title: "{gto.shop.quests.7245205D2C902DFC.title}"
 			x: -13.5d
 			y: 3.5d
 		}
@@ -352,14 +352,14 @@
 					type: "item"
 				}
 			]
-			subtitle: "成为建筑大师的必经之路"
+			subtitle: "{gto.shop.quests.20AC600A32D51156.subtitle}"
 			tasks: [{
 				count: 128L
 				id: "2E4C1E9292645A55"
 				item: { Count: 128, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "建筑大师套装"
+			title: "{gto.shop.quests.20AC600A32D51156.title}"
 			x: 10.5d
 			y: 3.5d
 		}
@@ -369,7 +369,7 @@
 				"20AC600A32D51156"
 			]
 			dependency_requirement: "one_completed"
-			description: ["不想手动点也可以制作混凝土的无限AE元件"]
+			description: ["{gto.shop.quests.49FE915485277EA3.description0}"]
 			icon: "minecraft:shulker_box"
 			id: "49FE915485277EA3"
 			rewards: [{
@@ -378,13 +378,13 @@
 				table_id: 4782461671412595558L
 				type: "choice"
 			}]
-			subtitle: "免费续杯"
+			subtitle: "{gto.shop.quests.49FE915485277EA3.subtitle}"
 			tasks: [{
 				id: "318450403537DABA"
-				title: "再来十组！"
+				title: "{gto.shop.quests.49FE915485277EA3.tasks.318450403537DABA.title}"
 				type: "checkmark"
 			}]
-			title: "建筑材料"
+			title: "{gto.shop.quests.49FE915485277EA3.title}"
 			x: 11.5d
 			y: 2.0d
 		}
@@ -393,7 +393,7 @@
 				"3B50956CDCD2D04E"
 				"24B0FBD7AAD6C8B1"
 			]
-			description: ["不想手动点也可以制作建筑方块的无限AE元件"]
+			description: ["{gto.shop.quests.1EBE4BC172EFA13E.description0}"]
 			hide_until_deps_visible: true
 			icon: "factory_blocks:factory"
 			id: "1EBE4BC172EFA13E"
@@ -403,13 +403,13 @@
 				item: "factory_blocks:factory"
 				type: "item"
 			}]
-			subtitle: "建筑师必备"
+			subtitle: "{gto.shop.quests.1EBE4BC172EFA13E.subtitle}"
 			tasks: [{
 				id: "61F66675B80327AD"
-				title: "再来一组"
+				title: "{gto.shop.quests.1EBE4BC172EFA13E.tasks.61F66675B80327AD.title}"
 				type: "checkmark"
 			}]
-			title: "工厂方块"
+			title: "{gto.shop.quests.1EBE4BC172EFA13E.title}"
 			x: 9.5d
 			y: 2.0d
 		}
@@ -428,12 +428,12 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "青铜块"
+			title: "{gto.shop.quests.50259ED5714DCF72.title}"
 			x: 4.5d
 			y: 3.5d
 		}
 		{
-			description: ["提前造出大蒸汽机器"]
+			description: ["{gto.shop.quests.60F54941B9E0EF4F.description0}"]
 			icon: "gtocore:precision_steam_mechanism"
 			id: "60F54941B9E0EF4F"
 			rewards: [{
@@ -447,7 +447,7 @@
 				item: { Count: 128, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "精密蒸汽构件"
+			title: "{gto.shop.quests.60F54941B9E0EF4F.title}"
 			x: -11.5d
 			y: 5.5d
 		}
@@ -466,7 +466,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "ULV矿石补给包"
+			title: "{gto.shop.quests.49EC161973D2DDF9.title}"
 			x: 12.5d
 			y: 3.5d
 		}
@@ -535,7 +535,7 @@
 				id: "563031085CE11738"
 				table_id: 6074492011312888839L
 				team_reward: false
-				title: "地牢猎手套装"
+				title: "{gto.shop.quests.24A1AC1F3A2BD4CB.rewards.563031085CE11738.title}"
 				type: "all_table"
 			}]
 			tasks: [{
@@ -544,7 +544,7 @@
 				item: { Count: 64, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "地牢猎手套装"
+			title: "{gto.shop.quests.24A1AC1F3A2BD4CB.title}"
 			x: 6.5d
 			y: 3.5d
 		}
@@ -555,7 +555,7 @@
 				exclude_from_claim_all: true
 				id: "5159B7FEF4FDAA52"
 				table_id: 6616209979061281057L
-				title: "炼金大师套装"
+				title: "{gto.shop.quests.0F8A3921C987D1F3.rewards.5159B7FEF4FDAA52.title}"
 				type: "all_table"
 			}]
 			tasks: [{
@@ -564,7 +564,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "炼金大师套装"
+			title: "{gto.shop.quests.0F8A3921C987D1F3.title}"
 			x: -3.5d
 			y: 3.5d
 		}
@@ -583,7 +583,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "黏土一组"
+			title: "{gto.shop.quests.0C0A2C3CC7BE0749.title}"
 			x: 2.5d
 			y: 3.5d
 		}
@@ -602,7 +602,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "黏性树脂"
+			title: "{gto.shop.quests.68F6E43F473E9C78.title}"
 			x: 0.5d
 			y: 3.5d
 		}
@@ -621,7 +621,7 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "神化组合包"
+			title: "{gto.shop.quests.044EF1DC83BCCC63.title}"
 			x: -3.5d
 			y: 5.5d
 		}
@@ -658,7 +658,7 @@
 				item: { Count: 128, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "附魔书——经验修补"
+			title: "{gto.shop.quests.3E5BB7F1AA9D1DA8.title}"
 			x: -7.5d
 			y: 5.5d
 		}
@@ -693,12 +693,12 @@
 				item: { Count: 64, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "急救氧气罐"
+			title: "{gto.shop.quests.7A42D55E1F746624.title}"
 			x: -13.5d
 			y: 9.5d
 		}
 		{
-			description: ["自带耐久3"]
+			description: ["{gto.shop.quests.1937F682654E088E.description0}"]
 			icon: {
 				Count: 1
 				id: "gtceu:damascus_steel_mining_hammer"
@@ -753,12 +753,12 @@
 				item: { Count: 48, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "大马士革钢采矿锤"
+			title: "{gto.shop.quests.1937F682654E088E.title}"
 			x: -5.5d
 			y: 3.5d
 		}
 		{
-			description: ["提前获取一些钢"]
+			description: ["{gto.shop.quests.4DD2F6248773AC53.description0}"]
 			icon: "ad_astra:steel_ingot"
 			id: "4DD2F6248773AC53"
 			rewards: [{
@@ -773,12 +773,12 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "钢锭半组"
+			title: "{gto.shop.quests.4DD2F6248773AC53.title}"
 			x: 8.5d
 			y: 3.5d
 		}
 		{
-			description: ["喝了可乐之后在小机器上跳来跳去可以加速小机器工作"]
+			description: ["{gto.shop.quests.742D435913111476.description0}"]
 			icon: "gtocore:gto_overseer_coke_lv"
 			id: "742D435913111476"
 			invisible: true
@@ -793,7 +793,7 @@
 				item: { Count: 8, id: "gtocore:cupronickel_coin" }
 				type: "item"
 			}]
-			title: "可乐箱 II"
+			title: "{gto.shop.quests.742D435913111476.title}"
 			x: 12.5d
 			y: 7.5d
 		}
@@ -821,9 +821,9 @@
 			can_repeat: false
 			dependencies: ["12D5479B3944EA92"]
 			description: [
-				"进入HV之后再来兑换吧"
+				"{gto.shop.quests.44C07B159CF2D5E5.description0}"
 				""
-				"能让你快速起步AE"
+				"{gto.shop.quests.44C07B159CF2D5E5.description1}"
 			]
 			hide_until_deps_visible: true
 			icon: "ae2:blank_pattern"
@@ -878,7 +878,7 @@
 					type: "item"
 				}
 			]
-			subtitle: "&e仅可兑换一次"
+			subtitle: "{gto.shop.quests.44C07B159CF2D5E5.subtitle}"
 			tasks: [
 				{
 					count: 32L
@@ -899,16 +899,16 @@
 					type: "item"
 				}
 			]
-			title: "AE2物资补给包（&a简单&r \\& &e普通&r）"
+			title: "{gto.shop.quests.44C07B159CF2D5E5.title}"
 			x: -11.5d
 			y: 9.5d
 		}
 		{
 			dependencies: ["12D5479B3944EA92"]
 			description: [
-				"进入HV之后再来兑换吧"
+				"{gto.shop.quests.3F94A1D9F39467DE.description0}"
 				""
-				"能让你提前做出少量的HV整体框架"
+				"{gto.shop.quests.3F94A1D9F39467DE.description1}"
 			]
 			hide_until_deps_visible: true
 			icon: "gtceu:titanium_ingot"
@@ -933,16 +933,16 @@
 					type: "item"
 				}
 			]
-			title: "钛锭（&a简单&r \\& &e普通&r）"
+			title: "{gto.shop.quests.3F94A1D9F39467DE.title}"
 			x: -9.5d
 			y: 9.5d
 		}
 		{
 			dependencies: ["12D5479B3944EA92"]
 			description: [
-				"进入HV之后再来兑换吧"
+				"{gto.shop.quests.14B493A3C1E8AAA2.description0}"
 				""
-				"能让你提前做出金刚杵和普通难度下的HV输入输出总成"
+				"{gto.shop.quests.14B493A3C1E8AAA2.description1}"
 			]
 			hide_until_deps_visible: true
 			icon: "gtceu:hv_field_generator"
@@ -966,16 +966,16 @@
 					type: "item"
 				}
 			]
-			title: "&6HV&r力场发生器（&a简单&r \\& &e普通&r）"
+			title: "{gto.shop.quests.14B493A3C1E8AAA2.title}"
 			x: -7.5d
 			y: 9.5d
 		}
 		{
 			dependencies: ["0FBE7318DFBA700E"]
 			description: [
-				"[ \"完成\", { \"text\": \"LV电路板任务\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"0FBE7318DFBA700E\" } }, \"后解锁\" ]"
+				"[\"\", {\"translate\": \"gto.shop.quests.129BDBB537BEA6EB.description0.rich_text0\"}, {\"underlined\": \"True\", \"clickEvent\": {\"action\": \"change_page\", \"value\": \"0FBE7318DFBA700E\"}, \"translate\": \"gto.shop.quests.129BDBB537BEA6EB.description0.rich_text1\"}, {\"translate\": \"gto.shop.quests.129BDBB537BEA6EB.description0.rich_text2\"}]"
 				""
-				"只能装一种物品"
+				"{gto.shop.quests.129BDBB537BEA6EB.description1}"
 			]
 			icon: "gtceu:lv_super_chest"
 			id: "129BDBB537BEA6EB"
@@ -990,16 +990,16 @@
 				item: "gtocore:copper_coin"
 				type: "item"
 			}]
-			title: "超级箱 I"
+			title: "{gto.shop.quests.129BDBB537BEA6EB.title}"
 			x: -11.5d
 			y: 7.5d
 		}
 		{
 			can_repeat: false
 			description: [
-				"给你一组曲奇，愿你熬过这个冬天"
+				"{gto.shop.quests.01F810D239D46FD2.description0}"
 				""
-				"它有神奇的魔力，能瞬间补满你的饱食度"
+				"{gto.shop.quests.01F810D239D46FD2.description1}"
 			]
 			icon: "botania:mana_cookie"
 			id: "01F810D239D46FD2"
@@ -1010,14 +1010,14 @@
 				team_reward: false
 				type: "item"
 			}]
-			subtitle: "&e仅可兑换一次"
+			subtitle: "{gto.shop.quests.01F810D239D46FD2.subtitle}"
 			tasks: [{
 				count: 32L
 				id: "7371A530006E1F28"
 				item: { Count: 16, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "魔力曲奇"
+			title: "{gto.shop.quests.01F810D239D46FD2.title}"
 			x: -1.5d
 			y: 3.5d
 		}
@@ -1042,7 +1042,7 @@
 				id: "2F5C610F3BEB5229"
 				type: "checkmark"
 			}]
-			title: "铜币补助（&a简单&r \\& &e普通&r）"
+			title: "{gto.shop.quests.6162EFE63BC94745.title}"
 			x: 2.0d
 			y: 0.0d
 		}
@@ -1064,11 +1064,11 @@
 				item: { Count: 64, id: "gtocore:copper_coin" }
 				type: "item"
 			}]
-			title: "准入门票&d（专家）&r"
+			title: "{gto.shop.quests.64B89F2CCF8BC36C.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 	]
-	subtitle: ["Welcome to Greg's Club"]
-	title: "格雷科技™员工会员店"
+	subtitle: ["{gto.shop.subtitle0}"]
+	title: "{gto.shop.title}"
 }

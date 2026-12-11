@@ -13,15 +13,15 @@
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"你发现了吗？这个世界的甘蔗和仙人掌都长得特别高"
+				"{gto.apotheosis.quests.4AFDE77764237236.description0}"
 				""
-				"——别担心，你并没有误入&7巨人国&r"
+				"{gto.apotheosis.quests.4AFDE77764237236.description1}"
 				""
-				"在&l&5神化&r&r的影响下，这个世界&d确实发生了改变&r，而你也拥有着能充分利用它们的契机"
+				"{gto.apotheosis.quests.4AFDE77764237236.description2}"
 				""
-				"通过本章节任务你将逐步了解&l&5神化&r&r的各种机制，并用它们去征服这个世界吧！"
+				"{gto.apotheosis.quests.4AFDE77764237236.description3}"
 				""
-				"&6&o&l欢迎来到神化&r"
+				"{gto.apotheosis.quests.4AFDE77764237236.description4}"
 			]
 			hide_dependency_lines: true
 			icon: "minecraft:enchanting_table"
@@ -34,22 +34,22 @@
 			}]
 			shape: "hexagon"
 			size: 3.0d
-			subtitle: "天地异变，神启新章"
+			subtitle: "{gto.apotheosis.quests.4AFDE77764237236.subtitle}"
 			tasks: [{
 				id: "31B365D65348CBAF"
 				item: "minecraft:enchanting_table"
 				type: "item"
 			}]
-			title: "&5欢迎来到神化&r"
+			title: "{gto.apotheosis.quests.4AFDE77764237236.title}"
 			x: -21.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["4AFDE77764237236"]
 			description: [
-				"在&l&5神化&r&r世界中，原版书架不过是凡俗的&2起点&r，它将附魔之力禁锢在&430级&r的巅峰。但这绝非终点，而是你征程的&2开端&r"
+				"{gto.apotheosis.quests.26ADEFA5357DD47A.description0}"
 				""
-				"在神化的加持下，冲破凡界的极限，让附魔等级攀升至前所未有的&5100级&r，触摸神之领域"
+				"{gto.apotheosis.quests.26ADEFA5357DD47A.description1}"
 			]
 			id: "26ADEFA5357DD47A"
 			rewards: [{
@@ -60,7 +60,7 @@
 			}]
 			shape: "hexagon"
 			size: 2.0d
-			subtitle: "破凡桎而登极，化神域以触巅"
+			subtitle: "{gto.apotheosis.quests.26ADEFA5357DD47A.subtitle}"
 			tasks: [{
 				id: "5724EBACEC22DE74"
 				item: "minecraft:bookshelf"
@@ -72,36 +72,36 @@
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"&9拆分&r是铁砧的专属附魔 "
+				"{gto.apotheosis.quests.1B569C1F72A6C4FD.description0}"
 				""
-				"有了&9拆分铁砧&r， 多魔咒附魔书不再是“捆绑销售”"
+				"{gto.apotheosis.quests.1B569C1F72A6C4FD.description1}"
 				""
-				"把附魔书丢在地上， 再让铁砧从高处落下——"
+				"{gto.apotheosis.quests.1B569C1F72A6C4FD.description2}"
 				""
-				"剩下的事，交给重力"
+				"{gto.apotheosis.quests.1B569C1F72A6C4FD.description3}"
 			]
 			icon: "minecraft:anvil"
 			id: "1B569C1F72A6C4FD"
 			shape: "hexagon"
 			tasks: [{
 				id: "5CEC7CE9FA7D1825"
-				title: "关于铁砧"
+				title: "{gto.apotheosis.quests.1B569C1F72A6C4FD.tasks.5CEC7CE9FA7D1825.title}"
 				type: "checkmark"
 			}]
-			title: "关于铁砧"
+			title: "{gto.apotheosis.quests.1B569C1F72A6C4FD.title}"
 			x: -22.5d
 			y: -4.5d
 		}
 		{
 			dependencies: ["1B569C1F72A6C4FD"]
 			description: [
-				"&9分裂&r是铁砧的专属附魔。"
+				"{gto.apotheosis.quests.0704DC1FFC920D51.description0}"
 				""
-				"有了&9分裂铁砧&r，一个魔咒，也能“一分为二”。"
+				"{gto.apotheosis.quests.0704DC1FFC920D51.description1}"
 				""
-				"把附魔书丢在地上，再让铁砧从高处落下——"
+				"{gto.apotheosis.quests.0704DC1FFC920D51.description2}"
 				""
-				"剩下的事，交给重力。"
+				"{gto.apotheosis.quests.0704DC1FFC920D51.description3}"
 			]
 			icon: {
 				Count: 1
@@ -117,23 +117,23 @@
 			shape: "pentagon"
 			tasks: [{
 				id: "7D654F75F2808DF8"
-				title: "分裂"
+				title: "{gto.apotheosis.quests.0704DC1FFC920D51.tasks.7D654F75F2808DF8.title}"
 				type: "checkmark"
 			}]
-			title: "分裂"
+			title: "{gto.apotheosis.quests.0704DC1FFC920D51.title}"
 			x: -23.5d
 			y: -4.0d
 		}
 		{
 			dependencies: ["1B569C1F72A6C4FD"]
 			description: [
-				"&9拆分&r是铁砧的专属附魔。"
+				"{gto.apotheosis.quests.42A1F57A29017157.description0}"
 				""
-				"有了&9拆分铁砧&r，多魔咒附魔书不再是“捆绑销售”。"
+				"{gto.apotheosis.quests.42A1F57A29017157.description1}"
 				""
-				"把附魔书丢在地上，再让铁砧从高处落下"
+				"{gto.apotheosis.quests.42A1F57A29017157.description2}"
 				""
-				"——剩下的事，交给重力。"
+				"{gto.apotheosis.quests.42A1F57A29017157.description3}"
 			]
 			icon: {
 				Count: 1
@@ -149,19 +149,19 @@
 			shape: "pentagon"
 			tasks: [{
 				id: "16562C5D3444A684"
-				title: "拆分"
+				title: "{gto.apotheosis.quests.42A1F57A29017157.tasks.16562C5D3444A684.title}"
 				type: "checkmark"
 			}]
-			title: "拆分"
+			title: "{gto.apotheosis.quests.42A1F57A29017157.title}"
 			x: -23.5d
 			y: -5.0d
 		}
 		{
 			dependencies: ["553A52E72E178CAC"]
 			description: [
-				"使用&a珍宝材料&r和&a新生符石&r来改变装备词缀"
+				"{gto.apotheosis.quests.4BB95D23CD1C4ECE.description0}"
 				""
-				"它允许你重铸稀有度高达&e珍贵&r的物品"
+				"{gto.apotheosis.quests.4BB95D23CD1C4ECE.description1}"
 			]
 			id: "4BB95D23CD1C4ECE"
 			rewards: [{
@@ -171,7 +171,7 @@
 				type: "item"
 			}]
 			shape: "hexagon"
-			subtitle: "易缀焕新生，粹奇珍铸华章"
+			subtitle: "{gto.apotheosis.quests.4BB95D23CD1C4ECE.subtitle}"
 			tasks: [{
 				id: "6222B7631917EB23"
 				item: "apotheosis:simple_reforging_table"
@@ -182,7 +182,7 @@
 		}
 		{
 			dependencies: ["4BB95D23CD1C4ECE"]
-			description: ["要重铸&6史诗&r或更高稀有度的装备 ，你需要&5重铸台&r"]
+			description: ["{gto.apotheosis.quests.31A1C244434CC66D.description0}"]
 			id: "31A1C244434CC66D"
 			rewards: [{
 				count: 32
@@ -191,7 +191,7 @@
 				type: "item"
 			}]
 			shape: "hexagon"
-			subtitle: "淬炼圣器，铸魂涅槃"
+			subtitle: "{gto.apotheosis.quests.31A1C244434CC66D.subtitle}"
 			tasks: [{
 				id: "6D898690ADA20D9E"
 				item: "apotheosis:reforging_table"
@@ -202,7 +202,7 @@
 		}
 		{
 			dependencies: ["4AF39FF336EA1BF4"]
-			description: ["一块形状怪异且无法辨认的金属"]
+			description: ["{gto.apotheosis.quests.04602A7D1B14E292.description0}"]
 			id: "04602A7D1B14E292"
 			rewards: [{
 				id: "4C4D397052415A37"
@@ -220,7 +220,7 @@
 		}
 		{
 			dependencies: ["4AF39FF336EA1BF4"]
-			description: ["一块非常耐用的布匹"]
+			description: ["{gto.apotheosis.quests.1BB3FCBC4C9163CE.description0}"]
 			id: "1BB3FCBC4C9163CE"
 			rewards: [{
 				id: "6B4681BFEFC4E0C8"
@@ -238,7 +238,7 @@
 		}
 		{
 			dependencies: ["4AF39FF336EA1BF4"]
-			description: ["一块有史以来最明亮的水晶"]
+			description: ["{gto.apotheosis.quests.5AD1A44C0FCCE03C.description0}"]
 			id: "5AD1A44C0FCCE03C"
 			rewards: [{
 				id: "291AA90293646C0A"
@@ -256,7 +256,7 @@
 		}
 		{
 			dependencies: ["4AF39FF336EA1BF4"]
-			description: ["来自魔界的沙子，魔法扭曲了那里所有的生命"]
+			description: ["{gto.apotheosis.quests.514D1EFD82491836.description0}"]
 			id: "514D1EFD82491836"
 			rewards: [{
 				id: "2C9E4767A44901D6"
@@ -274,7 +274,7 @@
 		}
 		{
 			dependencies: ["4AF39FF336EA1BF4"]
-			description: ["一颗净化过的神秘珍珠，及其不稳定"]
+			description: ["{gto.apotheosis.quests.398D2331C3239A4A.description0}"]
 			id: "398D2331C3239A4A"
 			rewards: [
 				{
@@ -299,7 +299,7 @@
 		}
 		{
 			dependencies: ["1CA6E1AD1909373A"]
-			description: ["通过&c格雷科技&r的先进工艺，可以高效获取&9珍宝材料&r"]
+			description: ["{gto.apotheosis.quests.4AF39FF336EA1BF4.description0}"]
 			id: "4AF39FF336EA1BF4"
 			rewards: [{
 				id: "0F67638014E942B2"
@@ -308,7 +308,7 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "械能萃奇珍，工巧炼天华"
+			subtitle: "{gto.apotheosis.quests.4AF39FF336EA1BF4.subtitle}"
 			tasks: [{
 				id: "14F98DACC1663B02"
 				item: "gtocore:rarity_forge"
@@ -322,7 +322,7 @@
 				"45C23F153013C21A"
 				"398D2331C3239A4A"
 			]
-			description: ["用于为&5重铸台&r提供燃料"]
+			description: ["{gto.apotheosis.quests.32C5818B8403A6C9.description0}"]
 			id: "32C5818B8403A6C9"
 			rewards: [
 				{
@@ -349,7 +349,7 @@
 				"45C23F153013C21A"
 				"398D2331C3239A4A"
 			]
-			description: ["用于为&5强化台&r提供燃料"]
+			description: ["{gto.apotheosis.quests.7E685D749D739401.description0}"]
 			id: "7E685D749D739401"
 			rewards: [
 				{
@@ -395,7 +395,7 @@
 		}
 		{
 			dependencies: ["45C23F153013C21A"]
-			description: ["用于在&5锻造台&r中给装备&1镶孔&r，&4最多&r镶嵌3个孔位"]
+			description: ["{gto.apotheosis.quests.1B8664B0DC7AEA98.description0}"]
 			id: "1B8664B0DC7AEA98"
 			rewards: [
 				{
@@ -419,7 +419,7 @@
 		}
 		{
 			dependencies: ["45C23F153013C21A"]
-			description: ["在&5锻造台&r中，将镶嵌过&9宝石&r的装备与摘除符石结合，以从装备中去除镶嵌的宝石"]
+			description: ["{gto.apotheosis.quests.047560A29D61F406.description0}"]
 			id: "047560A29D61F406"
 			rewards: [
 				{
@@ -444,9 +444,9 @@
 		{
 			dependencies: ["45C23F153013C21A"]
 			description: [
-				"在&5锻造台&r中，将带有&9词缀&r的装备与除名符石结合，以从装备中去除词缀文本"
+				"{gto.apotheosis.quests.29C3DD34CA09C335.description0}"
 				""
-				"&4不会清除&r原词缀附加的属性"
+				"{gto.apotheosis.quests.29C3DD34CA09C335.description1}"
 			]
 			id: "29C3DD34CA09C335"
 			rewards: [
@@ -471,7 +471,7 @@
 		}
 		{
 			dependencies: ["553A52E72E178CAC"]
-			description: ["&d宝石切割台&r用于升级&9宝石&r，升级宝石需要消耗&a宝石粉&r、 &a珍宝材料&r和第二个相同稀有度的宝石"]
+			description: ["{gto.apotheosis.quests.6B1AEF55BB23CA53.description0}"]
 			id: "6B1AEF55BB23CA53"
 			rewards: [{
 				count: 16
@@ -480,7 +480,7 @@
 				type: "item"
 			}]
 			shape: "hexagon"
-			subtitle: "精琢奇珍，粹炼升华"
+			subtitle: "{gto.apotheosis.quests.6B1AEF55BB23CA53.subtitle}"
 			tasks: [{
 				id: "2436FE48FC427D66"
 				item: "apotheosis:gem_cutting_table"
@@ -492,9 +492,9 @@
 		{
 			dependencies: ["398D2331C3239A4A"]
 			description: [
-				"用于强化装备的&9单个&r词缀"
+				"{gto.apotheosis.quests.17C114C2879A280E.description0}"
 				""
-				"通常情况下，你应该只强化至少&6神话&r稀有度的装备"
+				"{gto.apotheosis.quests.17C114C2879A280E.description1}"
 			]
 			hide_dependent_lines: true
 			id: "17C114C2879A280E"
@@ -511,7 +511,7 @@
 				}
 			]
 			shape: "hexagon"
-			subtitle: "粹炼独缀，极神话境"
+			subtitle: "{gto.apotheosis.quests.17C114C2879A280E.subtitle}"
 			tasks: [{
 				id: "029F4A00A4004D77"
 				item: "apotheosis:augmenting_table"
@@ -522,7 +522,7 @@
 		}
 		{
 			dependencies: ["4AFDE77764237236"]
-			description: ["&6宝典&r可以像书一样被&5附魔&r，但只能接受其&4特定&r的魔咒"]
+			description: ["{gto.apotheosis.quests.193061E4948D3F33.description0}"]
 			id: "193061E4948D3F33"
 			shape: "pentagon"
 			size: 1.0d
@@ -531,7 +531,7 @@
 				item: "minecraft:book"
 				type: "item"
 			}]
-			title: "宝典秘籍"
+			title: "{gto.apotheosis.quests.193061E4948D3F33.title}"
 			x: -19.0d
 			y: -1.5d
 		}
@@ -545,6 +545,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.apotheosis.quests.727B29A348C7D055.tasks.0CDFDBC946AF1980.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -565,10 +568,9 @@
 						]
 					}
 				}
-				title: "任意护甲宝典"
 				type: "item"
 			}]
-			title: "护甲宝典"
+			title: "{gto.apotheosis.quests.727B29A348C7D055.title}"
 			x: -16.0d
 			y: -2.5d
 		}
@@ -582,7 +584,7 @@
 				item: "apotheosis:pickaxe_tome"
 				type: "item"
 			}]
-			title: "工具宝典"
+			title: "{gto.apotheosis.quests.59FB8C61D2E48F01.title}"
 			x: -17.0d
 			y: -2.5d
 		}
@@ -596,6 +598,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.apotheosis.quests.06721D2A8713B59A.tasks.586ACE2C041DE3F5.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -608,19 +613,18 @@
 						]
 					}
 				}
-				title: "任意武器宝典"
 				type: "item"
 			}]
-			title: "武器宝典"
+			title: "{gto.apotheosis.quests.06721D2A8713B59A.title}"
 			x: -18.0d
 			y: -2.5d
 		}
 		{
 			dependencies: ["193061E4948D3F33"]
 			description: [
-				"&6拆解宝典&r是一种从物品中获取魔咒的方法"
+				"{gto.apotheosis.quests.5F2F02D45B520615.description0}"
 				""
-				"再铁砧中把他和另一件物品结合，会销毁物品并&4随机&r做出一本带有一些魔咒的附魔书"
+				"{gto.apotheosis.quests.5F2F02D45B520615.description1}"
 			]
 			id: "5F2F02D45B520615"
 			shape: "diamond"
@@ -634,7 +638,7 @@
 		}
 		{
 			dependencies: ["5F2F02D45B520615"]
-			description: ["&6高级拆解宝典&r能够提取物品上的&4所有&r附魔"]
+			description: ["{gto.apotheosis.quests.0AC5B26563FA8886.description0}"]
 			id: "0AC5B26563FA8886"
 			shape: "diamond"
 			tasks: [{
@@ -647,7 +651,7 @@
 		}
 		{
 			dependencies: ["0AC5B26563FA8886"]
-			description: ["&6提取宝典&r能够提取物品上的所有附魔，并且&4不会销毁&r该物品"]
+			description: ["{gto.apotheosis.quests.4577F9497D63EE06.description0}"]
 			id: "4577F9497D63EE06"
 			shape: "diamond"
 			tasks: [{
@@ -805,9 +809,9 @@
 		{
 			dependencies: ["5F0A2C9D163B57FE"]
 			description: [
-				"&2宝石粉&r可以通过用铁砧砸落&9宝石&r获得，这是不可或缺的材料"
+				"{gto.apotheosis.quests.553A52E72E178CAC.description0}"
 				""
-				"另一种获取途径是使用&d宝石锻炉&r，不过那就属于后话了"
+				"{gto.apotheosis.quests.553A52E72E178CAC.description1}"
 			]
 			id: "553A52E72E178CAC"
 			rewards: [{
@@ -816,19 +820,19 @@
 				type: "item"
 			}]
 			shape: "hexagon"
-			subtitle: "砧落晶华，粉铸根基"
+			subtitle: "{gto.apotheosis.quests.553A52E72E178CAC.subtitle}"
 			tasks: [{
 				id: "13D6277AAAC852CC"
 				item: "apotheosis:gem_dust"
 				type: "item"
 			}]
-			title: "宝石粉"
+			title: "{gto.apotheosis.quests.553A52E72E178CAC.title}"
 			x: -14.0d
 			y: -5.0d
 		}
 		{
 			dependencies: ["553A52E72E178CAC"]
-			description: ["想要镶嵌宝石需要用到原版的&5锻造台&r"]
+			description: ["{gto.apotheosis.quests.6B4E1CD13BB19BE5.description0}"]
 			id: "6B4E1CD13BB19BE5"
 			rewards: [{
 				id: "3ED67D7A8F71491E"
@@ -836,7 +840,7 @@
 				type: "item"
 			}]
 			shape: "hexagon"
-			subtitle: "神工铸台，宝石赋能"
+			subtitle: "{gto.apotheosis.quests.6B4E1CD13BB19BE5.subtitle}"
 			tasks: [{
 				id: "29FC50FD0B5E0A67"
 				item: "minecraft:smithing_table"
@@ -848,11 +852,11 @@
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"每个Boss都携带着一件独特的&5词缀装备&r作为战利品"
+				"{gto.apotheosis.quests.75AFFF430F0A340A.description0}"
 				""
-				"这些装备不仅是击败Boss的证明，更是它们生前身份的象征"
+				"{gto.apotheosis.quests.75AFFF430F0A340A.description1}"
 				""
-				"——若无意收藏，可将它置于回收台，分解转化成珍宝材料"
+				"{gto.apotheosis.quests.75AFFF430F0A340A.description2}"
 			]
 			icon: {
 				Count: 1
@@ -867,18 +871,18 @@
 				id: "1F49B5C017560744"
 				type: "checkmark"
 			}]
-			title: "Boss物品"
+			title: "{gto.apotheosis.quests.75AFFF430F0A340A.title}"
 			x: -21.0d
 			y: -7.0d
 		}
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"流浪商人，&m又称流浪拴绳&r，通常它们只卖废品"
+				"{gto.apotheosis.quests.1F4F230255F0789C.description0}"
 				""
-				"但在神化的加持下，它们的货架上出现了好多珍贵好物！"
+				"{gto.apotheosis.quests.1F4F230255F0789C.description1}"
 				""
-				"你可以买到&9信标&r，&2不死图腾&r，和带有强力&e附魔&r的装备"
+				"{gto.apotheosis.quests.1F4F230255F0789C.description2}"
 			]
 			icon: "minecraft:lead"
 			id: "1F4F230255F0789C"
@@ -887,7 +891,7 @@
 				id: "1632717621661453"
 				type: "checkmark"
 			}]
-			title: "流浪拴绳"
+			title: "{gto.apotheosis.quests.1F4F230255F0789C.title}"
 			x: -19.5d
 			y: -4.5d
 		}
@@ -1185,9 +1189,9 @@
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"&5末影拴绳&r可以帮助你轻松捕捉动物"
+				"{gto.apotheosis.quests.571EA614A7259A2D.description0}"
 				""
-				"用拴绳&a左击&r一个动物来捕捉它，然后&a右击&r释放"
+				"{gto.apotheosis.quests.571EA614A7259A2D.description1}"
 			]
 			icon: {
 				Count: 1
@@ -1201,7 +1205,7 @@
 			shape: "pentagon"
 			tasks: [{
 				id: "52B03FBA327FC94C"
-				title: "末影拴绳"
+				title: "{gto.apotheosis.quests.571EA614A7259A2D.tasks.52B03FBA327FC94C.title}"
 				type: "checkmark"
 			}]
 			x: -19.5d
@@ -1213,23 +1217,23 @@
 				"7A73559789867BF5"
 			]
 			description: [
-				"&6恭喜达成终极目标！&r你已构筑出一套&d完美的附魔体系&r。"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description0}"
 				""
-				"&2......什么？尚未完成？&r"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description1}"
 				""
-				"那么，这里有一套经过验证的&9终极方案&r："
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description2}"
 				""
-				"&b水之过滤海洋书架&r ×1"
-				"&5巨龙末地书架&r ×1"
-				"&d精湛视界书架&r ×1"
-				"&9末地聚合书架&r ×4"
-				"&3回响幽匿书架&r ×4"
-				"&d璀璨末地书架&r ×4"
-				"&8灵魂触摸幽匿书架&r ×2"
-				"&7任意头颅&r ×2"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description3}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description4}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description5}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description6}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description7}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description8}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description9}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description10}"
 				""
-				"这套方案能够&a提供&r："
-				"&650 位阶&r｜&b100% 量子化&r｜&d100% 阿卡那&r｜&a100% 校准&r｜&e7 条魔咒线索&r"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description11}"
+				"{gto.apotheosis.quests.0C99B615FA9FA075.description12}"
 			]
 			id: "0C99B615FA9FA075"
 			rewards: [{
@@ -1238,18 +1242,18 @@
 				xp_levels: 30
 			}]
 			shape: "gear"
-			subtitle: "极境未至，神案天工"
+			subtitle: "{gto.apotheosis.quests.0C99B615FA9FA075.subtitle}"
 			tasks: [{
 				id: "09C92AFFF4AF0C60"
 				type: "checkmark"
 			}]
-			title: "完美附魔"
+			title: "{gto.apotheosis.quests.0C99B615FA9FA075.title}"
 			x: 2.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["4AFDE77764237236"]
-			description: ["&d宝石&r可在箱子的战利品中找到，也能通过击杀怪物随机掉落"]
+			description: ["{gto.apotheosis.quests.5F0A2C9D163B57FE.description0}"]
 			icon: {
 				Count: 1
 				id: "apotheosis:gem"
@@ -1263,29 +1267,29 @@
 			id: "5F0A2C9D163B57FE"
 			shape: "hexagon"
 			size: 2.0d
-			subtitle: "珍宝天成，杀伐可得"
+			subtitle: "{gto.apotheosis.quests.5F0A2C9D163B57FE.subtitle}"
 			tasks: [{
 				id: "28FA343FE94E0802"
-				title: "获取宝石"
+				title: "{gto.apotheosis.quests.5F0A2C9D163B57FE.tasks.28FA343FE94E0802.title}"
 				type: "checkmark"
 			}]
-			title: "获取宝石"
+			title: "{gto.apotheosis.quests.5F0A2C9D163B57FE.title}"
 			x: -17.0d
 			y: -5.0d
 		}
 		{
 			dependencies: ["1CA6E1AD1909373A"]
 			description: [
-				"&c格雷科技远程召唤系统&r：足不出户，&4直接召唤BOSS&r！"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description0}"
 				""
-				"通电后自动刷新&6神化BOSS&r，推荐搭建一个牢房"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description1}"
 				""
-				"作为获取&5玄奥沙&r和&6神铸珍珠&r的唯一来源"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description2}"
 				""
-				"不同维度决定召唤上限："
-				"&a主世界&r：&2罕见&r / &b珍贵&r"
-				"&c下界&r：最高 &5史诗&r"
-				"&5末地&r：最高 &6神话&r"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description3}"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description4}"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description5}"
+				"{gto.apotheosis.quests.1A00DF4BC5C15459.description6}"
 			]
 			id: "1A00DF4BC5C15459"
 			rewards: [{
@@ -1295,7 +1299,7 @@
 			}]
 			shape: "gear"
 			size: 2.0d
-			subtitle: "寰宇召临，弑神之机"
+			subtitle: "{gto.apotheosis.quests.1A00DF4BC5C15459.subtitle}"
 			tasks: [{
 				id: "471C300CE3130F9E"
 				item: "gtocore:boss_summoner"
@@ -1309,29 +1313,29 @@
 			id: "136FD8A5D591D934"
 			shape: "pentagon"
 			size: 2.0d
-			subtitle: "为什么不看我呢?"
+			subtitle: "{gto.apotheosis.quests.136FD8A5D591D934.subtitle}"
 			tasks: [{
 				id: "10BBC28DB122AA05"
-				title: "一些小提示"
+				title: "{gto.apotheosis.quests.136FD8A5D591D934.tasks.10BBC28DB122AA05.title}"
 				type: "checkmark"
 			}]
-			title: "一些小提示"
+			title: "{gto.apotheosis.quests.136FD8A5D591D934.title}"
 			x: -21.0d
 			y: -5.0d
 		}
 		{
 			dependencies: ["553A52E72E178CAC"]
 			description: [
-				"用于将词缀物品分解为其相对应的&2珍宝材料&r"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description0}"
 				""
-				"装备越稀有，产出的材料越珍贵"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description1}"
 				""
-				"稀有度 → 分解产物："
-				"&7普通（灰字）&r → &7神秘废金属&r"
-				"&2罕见（绿字）&r → &2陈旧布匹&r"
-				"&b珍贵（蓝字）&r → &b发光水晶碎片&r"
-				"&5史诗（紫字）&r → &5玄奥沙&r"
-				"&6神话（橙字）&r → &6神铸珍珠&r"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description2}"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description3}"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description4}"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description5}"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description6}"
+				"{gto.apotheosis.quests.42A4D1CE6C047992.description7}"
 			]
 			id: "42A4D1CE6C047992"
 			rewards: [{
@@ -1341,7 +1345,7 @@
 				type: "item"
 			}]
 			shape: "hexagon"
-			subtitle: "解构珍奇，还源归真"
+			subtitle: "{gto.apotheosis.quests.42A4D1CE6C047992.subtitle}"
 			tasks: [{
 				id: "274F2B6F1F75F94A"
 				item: "apotheosis:salvaging_table"
@@ -1353,21 +1357,21 @@
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"有时候，最原始的方法反而最有效"
+				"{gto.apotheosis.quests.6CF962B9A66C0BFA.description0}"
 				""
-				"&l蜘蛛网&r会抹去物品上的&4全部魔咒&r"
+				"{gto.apotheosis.quests.6CF962B9A66C0BFA.description1}"
 				""
-				"而&3海晶蜘蛛网&r，只针对那些&4不该存在的诅咒&r"
+				"{gto.apotheosis.quests.6CF962B9A66C0BFA.description2}"
 			]
 			icon: "apotheosis:prismatic_web"
 			id: "6CF962B9A66C0BFA"
 			shape: "pentagon"
 			tasks: [{
 				id: "4E0C26C2FB0DF034"
-				title: "移除魔咒"
+				title: "{gto.apotheosis.quests.6CF962B9A66C0BFA.tasks.4E0C26C2FB0DF034.title}"
 				type: "checkmark"
 			}]
-			title: "移除魔咒"
+			title: "{gto.apotheosis.quests.6CF962B9A66C0BFA.title}"
 			x: -22.5d
 			y: -5.5d
 		}
@@ -1413,6 +1417,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.apotheosis.quests.0D889D2C4108548D.tasks.7FD113E076DC5A66.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -1429,10 +1436,9 @@
 						]
 					}
 				}
-				title: "任意调节书架"
 				type: "item"
 			}]
-			title: "负值调节"
+			title: "{gto.apotheosis.quests.0D889D2C4108548D.title}"
 			x: -14.5d
 			y: 2.0d
 		}
@@ -1451,6 +1457,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.apotheosis.quests.591B73B075123565.tasks.1D3C38684A0AC0BB.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -1467,10 +1476,9 @@
 						]
 					}
 				}
-				title: "任意校准书架"
 				type: "item"
 			}]
-			title: "校准调节"
+			title: "{gto.apotheosis.quests.591B73B075123565.title}"
 			x: -13.0d
 			y: 2.0d
 		}
@@ -1490,6 +1498,9 @@
 					Count: 1
 					id: "itemfilters:or"
 					tag: {
+						display: {
+							Name: "{\"translate\": \"gto.apotheosis.quests.314E168D572BB4FF.tasks.16481067D14F0C0F.name\"}"
+						}
 						items: [
 							{
 								Count: 1b
@@ -1506,31 +1517,30 @@
 						]
 					}
 				}
-				title: "任意特殊书架"
 				type: "item"
 			}]
-			title: "特殊书架"
+			title: "{gto.apotheosis.quests.314E168D572BB4FF.title}"
 			x: -11.5d
 			y: 2.0d
 		}
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"通常情况下是&4无法获取&r刷怪蛋的，但我们可以通过给武器附上“捕获”魔咒，可以使怪物掉落对应的&2刷怪蛋&r"
+				"{gto.apotheosis.quests.64D800CE0962D4A3.description0}"
 				""
-				"这枚刷怪蛋，其真正用途在于&4改造刷怪笼&r "
+				"{gto.apotheosis.quests.64D800CE0962D4A3.description1}"
 				""
-				"——右击刷怪笼为其注入新的生命，使其生成对应的怪物。"
+				"{gto.apotheosis.quests.64D800CE0962D4A3.description2}"
 			]
 			icon: "minecraft:allay_spawn_egg"
 			id: "64D800CE0962D4A3"
 			shape: "pentagon"
 			tasks: [{
 				id: "17381E614436D13F"
-				title: "如何获得刷怪蛋"
+				title: "{gto.apotheosis.quests.64D800CE0962D4A3.tasks.17381E614436D13F.title}"
 				type: "checkmark"
 			}]
-			title: "刷怪蛋"
+			title: "{gto.apotheosis.quests.64D800CE0962D4A3.title}"
 			x: -22.0d
 			y: -6.5d
 		}
@@ -1545,9 +1555,9 @@
 				"651CA7BF775419A0"
 			]
 			description: [
-				"一台机器解决神化的所有问题"
+				"{gto.apotheosis.quests.782E6E5239AA5283.description0}"
 				""
-				"可以产出&6附魔精粹&r和&6刻印精粹&r"
+				"{gto.apotheosis.quests.782E6E5239AA5283.description1}"
 			]
 			id: "782E6E5239AA5283"
 			rewards: [{
@@ -1557,7 +1567,7 @@
 			}]
 			shape: "none"
 			size: 4.0d
-			subtitle: "元枢衍万法，一器掌天工"
+			subtitle: "{gto.apotheosis.quests.782E6E5239AA5283.subtitle}"
 			tasks: [{
 				id: "6E3F60EEECFDF312"
 				item: "gtocore:the_primordial_reconstructor"
@@ -1569,9 +1579,9 @@
 		{
 			dependencies: ["136FD8A5D591D934"]
 			description: [
-				"&c格雷科技&r员工终于想通了：与其不停&d喝药&r，不如让&9药水&r自己干活。"
+				"{gto.apotheosis.quests.32621B114CBD88D1.description0}"
 				""
-				"护符在&6启用&r状态下会释放药水效果，代价只是一些&7耐久&r"
+				"{gto.apotheosis.quests.32621B114CBD88D1.description1}"
 			]
 			icon: {
 				Count: 1
@@ -1585,14 +1595,14 @@
 			shape: "pentagon"
 			tasks: [{
 				id: "1A714B18693B7990"
-				title: "护身符"
+				title: "{gto.apotheosis.quests.32621B114CBD88D1.tasks.1A714B18693B7990.title}"
 				type: "checkmark"
 			}]
-			title: "护身符"
+			title: "{gto.apotheosis.quests.32621B114CBD88D1.title}"
 			x: -20.0d
 			y: -6.5d
 		}
 	]
-	subtitle: ["Apotheosis"]
-	title: "神化"
+	subtitle: ["{gto.apotheosis.subtitle0}"]
+	title: "{gto.apotheosis.title}"
 }
