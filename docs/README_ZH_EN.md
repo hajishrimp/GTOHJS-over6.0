@@ -3,6 +3,7 @@
 - [Dev33 biochemical input validation repair](73_dev33_biochemical_input_validation.md) records the native slicing contract, compiled-consumer regression and production verification.
 - [Platinum Refining Matrix](46_platinum_refining_matrix.md) records the localized `gtceu.platinum_refining` EMI category title and the native recipe contract.
 - [GTOHJS 6.0-dev4 release report](74_dev4_release_report.md) records the player-visible fixes and the GitHub release package.
+- [Registration templates](registration_templates_zh.md) collects the machine, recipe and recipe-type registration examples for the GTOHJS source layout.
 
 - Dev33 review and cross-recipe budget safety covers the pinned dependency
   contract, shared-base Mixin, 11 compiled JVM cases, and successful Java 21

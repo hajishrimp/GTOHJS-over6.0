@@ -1,17 +1,17 @@
 # GTO HJS
 
-修复超维度生化工厂派生配方的输入校验启动崩溃，原配方输入与末尾机器标记分别校验。[修复与验证记录（英文）](docs/73_dev33_biochemical_input_validation.md)
+GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，保留既有机器、配方、任务模板和资源内容，并适配 dev33 的注册与运行时 API。
 
 > [!WARNING]
 > 本项目部分代码、文档、材质和任务内容由 AI 辅助生成或制作，可能包含错误、安全问题，或与上游 API 和许可证不兼容。使用、修改或再分发前请先检查和测试。
 
-[项目首页](README.md) | [English README](README_EN.md) | [开发文档索引（英文）](docs/README_ZH_EN.md) | [中英文变更记录](CHANGELOG.md)
+[项目首页](README.md) | [English README](README_EN.md) | [开发文档索引（英文）](docs/README_ZH_EN.md) | [中英文变更记录](CHANGELOG.md) | [最新 GitHub 发布](https://github.com/hajishrimp/GTOHJS-over6.0/releases/latest)
 
-GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.5.6-beta 的扩展，通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
+项目通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
 
-当前附属模组版本为 `6.0-dev4-for-gtocore-0.6.0-dev33`。大型花药台装配配方和工作台配方现统一使用 Botania 规范物品 ID `botania:fluix_mana_pool`。移植基线 `6.0-refactor-for-gtocore-0.5.6-beta` 新增了 10 条硅岩产线快捷配方，修复简单空间站崩服和 ME 超级通配符样板总成自动选配方的问题，并移除小麦提取干细胞的配方。[0.5.6 基线更新日志](CHANGELOG.md#60-refactor-for-gtocore-056-beta---2026-11-22)
+当前发布版本为 `6.0-dev4-for-gtocore-0.6.0-dev33`，是本项目 GTO 0.6.0-dev33 线的首个更新日志版本。完整中英文变更记录见[本版更新日志](CHANGELOG.md#6.0-dev4-for-gtocore-0.6.0-dev33---2026-12-11)。
 
-电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[5.7-spe2 版本对比（英文）](docs/63_5_7_spe2_version_comparison.md)。
+电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[版本发布报告（英文）](docs/74_dev4_release_report.md)。
 
 铂系精炼矩阵的 EMI 配方分类现显示本地化名称 `铂系精炼`，不再显示原始 `gtceu.platinum_refining` 键。
 
@@ -39,11 +39,11 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.5.6-beta 的扩展，�
 
 关闭客户端后，将生产版 GTOHJS JAR 放入 GTO 0.6.0-dev33 实例的 `mods` 目录，移除旧版 GTOHJS JAR。
 
-将本目录作为独立的 IDEA Gradle 工程打开。使用 Java 21、Gradle 9.8.2 Wrapper 和原版 dev33 整合包依赖。机器相关目录写入被 Git 忽略的 `local.properties`。
+将本目录作为独立的 IDEA Gradle 工程打开。使用 Java 21、Gradle 9.8.2 Wrapper，以及仓库内固定的 `libs/dev33` 和 `libs/dev33-reference` 构建输入。机器相关目录覆盖写入被 Git 忽略的 `local.properties`。
 
 ```powershell
 $env:JAVA_HOME = '<JDK 21 路径>'
-./gradlew clean build remapDev33Production --console=plain
+./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
 生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev4-for-gtocore-0.6.0-dev33.jar`。
@@ -80,7 +80,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 
 ## 机器与多方块部件
 
-以下是原有 22 个注册于 `gtocore` 命名空间的定义：
+以下是既有 22 个注册于 `gtocore` 命名空间的定义：
 
 | 名称 | 注册 ID | 核心行为 |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 | 高级无限进气仓 | `gtocore:advanced_infinite_intake_hatch` | MV 外壳，容量 `1,024,000 mB`，可选空气、氧气、氮气；配方输入与外部双向流体能力。 |
 | 终极无限进气仓 | `gtocore:ultimate_infinite_intake_hatch` | IV 外壳，容量 `2,147,483,647 mB`，每 tick 补满选定气体。 |
 
-### 5.6 移植新增内容
+### GTL 衍生新增内容
 
 七台新增多方块机器为 `gtocore:neutron_control_factory`、`gtocore:platinum_refining_matrix`、`gtocore:dragon_field_proliferation_core`、`gtocore:plasma_machine_tool`、`gtocore:hadron_catalytic_refinery`、`gtocore:quantum_mass_spectrum_array` 和 `gtocore:superconducting_fusion_assembler`。专属配方类型为 `gtceu:platinum_refining` 和 `gtceu:exotic_proliferation`。聚变装配机还支持原生激光焊接与拆包，等离子机床支持织布机配方，量子阵列支持覆膜机配方；不受支持的雷电加工模式已移除。
 
@@ -165,7 +165,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 
 各轴最多 32 格，总体积最多 32,768 格。空气导出为空格和忽略谓词，可在空位放置任意方块。Java 初稿使用 dev33 的 `Piece`、`Symbols` 和 `Structure` API，按后侧优先、每层从上到下导出至 `<游戏目录>/gtohjs/structures`。工具支持扫描和生成 Java 初稿。
 
-## 原有新增配方类型
+## 专属配方类型
 
 | 配方类型 | 输入输出限制 | 用途 |
 | --- | --- | --- |
@@ -175,7 +175,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 
 ## 配方内容
 
-原有说明统计的 768 条注册或代理配方如下；后续新增内容见[中英文变更记录](CHANGELOG.md)与[开发文档索引（英文）](docs/README_ZH_EN.md)。
+本版保留的 768 条注册或代理配方如下；后续变更见[中英文变更记录](CHANGELOG.md)与[开发文档索引（英文）](docs/README_ZH_EN.md)。
 
 | 类别 | 数量 | 内容 |
 | --- | ---: | --- |
@@ -201,7 +201,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 
 ## 许可证边界与第三方声明
 
-GTOHJS 自有源代码使用 [LGPL-3.0-only](LICENSE)；原创材质、美术作品和任务内容使用 `CC-BY-NC-SA-4.0`。GTOCore 和 GTOLib 是外部依赖，本项目不对其重新授权。既有检查记录中的 GTOLib 构件标注为 `All Right Reserved`，本项目不授予重新发布或修改 GTOLib 源码的权限。完整边界见[许可证边界说明（英文）](LICENSE_BOUNDARY.md)，第三方资源继续遵循其上游条款。
+GTOHJS 自有源代码使用 [LGPL-3.0-only](LICENSE)；原创材质、美术作品和任务内容使用 `CC-BY-NC-SA-4.0`。GTOCore 和 GTOLib 是外部依赖，本项目不对其重新授权。既有检查记录中的 GTOLib 构件标注为 `All Right Reserved`，本项目不授予重新发布或修改 GTOLib 源码的权限。完整程序许可正文见[LICENSE](LICENSE)，第三方资源继续遵循其上游条款。
 
 ### 原创材质与任务内容许可
 
