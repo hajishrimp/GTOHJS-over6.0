@@ -1,5 +1,8 @@
 # GTOHJS Documentation Index
 
+- [Dev33 AE component packs](28_preloaded_ae_component_packs.md#dev33-me-interface-ii-compatibility)
+  records the native ME Interface (II) replacements, normal-pack initialization
+  retry behavior, and the Virtual Ingredient Provider in the super pack.
 - [Custom GTO recipe duration](DEV33_ADAPTATION.md#custom-gto-recipe-duration)
   covers the dev33 startup fix and the timing of native-derived recipes.
 - [Embedded FTB Quests chapter](75_embedded_ftb_quests_chapter.md) records the

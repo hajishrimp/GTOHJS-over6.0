@@ -4,6 +4,35 @@
 **Runtime:** Minecraft 1.20.1, Forge 47.4.20, GTO 0.5.6-beta, Java 21  
 **Scope:** Two independent `gtohjs` items; no AE2, GTOCore, GTOLib, EMI, or player-world source modification.
 
+## Dev33 ME Interface (II) compatibility
+
+GTOCore 26.11.10 migrates both ExtendedAE Oversize Interface forms to
+ME Interface (II). The normal pack uses the same destination IDs that
+GTOCore's `TieredInterfaces.remap` selects.
+
+| Legacy form | Dev33 preload item |
+| --- | --- |
+| `expatternprovider:oversize_interface_part` | `gtocore:cable_me_interface_ii` |
+| `expatternprovider:oversize_interface` | `gtocore:me_interface_ii` |
+
+In `6.0-dev6_fix1`, the super pack preloads the Virtual Ingredient Provider
+(`gtocore:virtual_ingredient_provider`) in place of the Virtual Item Supply
+Machine (`gtocore:virtual_item_supply_machine`).
+
+The dev33 save's Forge item registry contains both destination IDs and no
+entries or aliases for the legacy IDs. The addon still resolves all 129
+normal and 17 super pack items before allocating storage. A pack that failed
+at item resolution has no initialization marker and retries on inventory tick
+or use. Packs that previously initialized keep their existing backing record.
+
+The Java 21 online clean build and production remap passed. The production
+JAR's compiled catalog contains 129 normal and 17 super entries, each
+verified against the saved dev33 Forge item registry. In-game opening,
+extraction, saving, and reloading of a repaired pack remain unverified.
+
+The rest of this document records the original 0.5.6 storage investigation
+and the expected initialization and verification contract.
+
 > [!WARNING]
 > This document records the external-storage format observed in the target GTO version and the implementation contract. External storage is server-side data and cannot be recreated by copying an ItemStack NBT payload. Initialization failure must preserve the original pack and report the error; it must never silently create a partial pack.
 

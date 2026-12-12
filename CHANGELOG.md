@@ -1,5 +1,21 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev6_fix1-for-gtocore-0.6.0-dev33 - 2026-12-12
+
+### 中文
+
+#### fix
+
+- 修复普通 AE 元件包初始化失败，旧超大接口的方块和面板替换为 ME 接口 (II) 的对应形态。
+- 新初始化的超级 AE 元件包预装虚拟成分提供机，替换原有的虚拟物品供应机。
+
+### English
+
+#### fix
+
+- Fix Normal AE Component Pack initialization by replacing the old Oversize Interface block and cable part with both forms of ME Interface (II).
+- Newly initialized Super AE Component Packs include the Virtual Ingredient Provider in place of the Virtual Item Supply Machine.
+
 ## 6.0-dev6-for-gtocore-0.6.0-dev33 - 2026-12-12
 
 ### 中文

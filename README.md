@@ -3,7 +3,7 @@
 > [!WARNING]
 > 本项目部分代码、文档、材质和任务内容由 AI 辅助生成或制作，可能包含错误、安全问题，或与上游 API 和许可证不兼容。使用、修改或再分发前请先检查和测试。
 
-当前版本为 `6.0-dev6-for-gtocore-0.6.0-dev33`，发布包为 `gtohjs-6.0-dev6-for-gtocore-0.6.0-dev33.zip`。本版修复 GTO 使用自定义配方时长倍率时的启动崩溃。[本版完整更新日志](CHANGELOG.md#60-dev6-for-gtocore-060-dev33---2026-12-12)
+当前源码版本为 `6.0-dev6_fix1-for-gtocore-0.6.0-dev33`，修复普通 AE 元件包初始化，并将超级 AE 元件包的预装虚拟物品供应机换成虚拟成分提供机。[本版完整更新日志](CHANGELOG.md#60-dev6_fix1-for-gtocore-060-dev33---2026-12-12)
 
 本版将主要 Mod 源码迁移至 Kotlin，并保留既有 Java 注册入口、Mixin、注册 ID 和存档行为。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

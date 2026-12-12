@@ -1,5 +1,13 @@
 # GTOHJS dev33 adaptation
 
+## AE Component Packs
+
+The normal pack uses the dev33 ME Interface (II) block and cable part in
+place of the two discontinued ExtendedAE Oversize Interface IDs. The super
+pack preloads the dev33 Virtual Ingredient Provider. The
+[component-pack development note](28_preloaded_ae_component_packs.md#dev33-me-interface-ii-compatibility)
+records the registry IDs, full-pack validation, and retry behavior.
+
 ## Custom GTO recipe duration
 
 GTOHJS `6.0-dev6-for-gtocore-0.6.0-dev33` includes this fix.

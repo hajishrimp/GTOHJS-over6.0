@@ -29,9 +29,10 @@ Eligible GTOHJS recipes follow GTO's custom recipe duration multiplier.
 Derived recipes use the source recipe's effective duration to preserve their
 intended timing. [Dev33 recipe duration compatibility](docs/DEV33_ADAPTATION.md#custom-gto-recipe-duration)
 
-The current version is `6.0-dev6-for-gtocore-0.6.0-dev33`. It fixes recipe
-registration during startup when GTO uses a custom recipe duration multiplier.
-[Bilingual changelog](CHANGELOG.md#60-dev6-for-gtocore-060-dev33---2026-12-12)
+Source version `6.0-dev6_fix1-for-gtocore-0.6.0-dev33` fixes Normal AE
+Component Pack initialization and preloads the Virtual Ingredient Provider
+in newly initialized Super AE Component Packs.
+[Bilingual changelog](CHANGELOG.md#60-dev6_fix1-for-gtocore-060-dev33---2026-12-12)
 
 Cross-recipe machines using the native shared parallel getter now limit effective parallelism to keep the parallel-times-thread execution budget within the signed 64-bit range. The addon reuses the native getter and machine factories. [Review repair and verification](docs/72_dev33_review_and_cross_recipe_budget.md)
 
@@ -72,7 +73,7 @@ $env:JAVA_HOME = '<JDK 21 path>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-The production JAR is written to `build/production-libs/gtohjs-6.0-dev6-for-gtocore-0.6.0-dev33.jar`.
+The production JAR is written to `build/production-libs/gtohjs-6.0-dev6_fix1-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 

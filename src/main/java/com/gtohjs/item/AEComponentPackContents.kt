@@ -2,7 +2,7 @@ package com.gtohjs.item
 
 import net.minecraft.resources.ResourceLocation
 
-/** Exact item-type snapshots extracted from the normal and super source AE component packs. */
+/** Item-type snapshots from the source AE component packs, adapted to the dev33 registry. */
 object AEComponentPackContents {
     @JvmField
     val AMOUNT_PER_TYPE: Long = 16L * 1024L * 1024L
@@ -107,7 +107,7 @@ object AEComponentPackContents {
         "ae2:energy_card",
         "expatternprovider:crystal_fixer",
         "ae2:facility_terminal",
-        "expatternprovider:oversize_interface_part",
+        "gtocore:cable_me_interface_ii",
         "ae2:capacity_card",
         "ae2:formation_core",
         "expatternprovider:tag_export_bus",
@@ -120,7 +120,7 @@ object AEComponentPackContents {
         "expatternprovider:mod_storage_bus",
         "ae2:me_p2p_tunnel",
         "expatternprovider:active_formation_plane",
-        "expatternprovider:oversize_interface",
+        "gtocore:me_interface_ii",
         "ae2:256k_crafting_storage",
         "expatternprovider:ingredient_buffer",
         "expatternprovider:ex_pattern_access_part",
@@ -153,7 +153,7 @@ object AEComponentPackContents {
         "gtocore:me_extend_pattern_buffer",
         "expatternprovider:assembler_matrix_glass",
         "gtocore:me_wildcard_pattern_buffer",
-        "gtocore:virtual_item_supply_machine",
+        "gtocore:virtual_ingredient_provider",
         "expatternprovider:assembler_matrix_crafter",
         "expatternprovider:assembler_matrix_pattern",
         "gtocore:me_super_pattern_buffer",
