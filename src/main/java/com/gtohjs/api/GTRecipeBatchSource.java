@@ -16,6 +16,9 @@ public interface GTRecipeBatchSource {
     /** Derived families wait until native classified recipes have been generated. */
     default boolean afterNativeRecipes() { return false; }
 
+    /** Deferred copies may supply a duration taken from an already saved native recipe. */
+    default boolean usesFinalDuration(int index) { return false; }
+
     void begin();
 
     int recipeCount();

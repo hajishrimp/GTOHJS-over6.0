@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition
 import appeng.api.stacks.AEItemKey
 import com.gregtechceu.gtceu.api.recipe.content.ContentList
 import com.gtocore.common.data.GTORecipeTypes
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.GTOHJS
 import com.gtohjs.util.ModLog.error
 import com.gtohjs.util.ModLog.info
@@ -108,7 +109,7 @@ object ForgeHammerBulkRecipeRegistration {
                 "Bulk recipe was saved to an unexpected recipe type: " +
                         candidate.recipeType
             }
-            check(!(candidate.eut != EU_PER_TICK || candidate.duration != duration(material))) {
+            check(candidate.eut == EU_PER_TICK && RecipeSourceSupport.matchesNativeDuration(candidate, duration(material))) {
                 "Unexpected bulk cluster power/duration for " + rawId +
                         ": EUt=" + candidate.eut + ", duration=" + candidate.duration
             }

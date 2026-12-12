@@ -1,4 +1,5 @@
 tiny	2	0	production	addon
+c	com/gtolib/ㅤࣩࣦࣼ	com/gtolib/api/rule/DoubleRule
 c	com/gtolib/ㅤࣦࣶࣥ	com/gtolib/api/recipe/RecipeBuilder
 	m	()Lcom/gtolib/ㅤࣦࣶࣥ;	ㅤࣦࣨࣻ	ofRaw
 	m	(Lnet/minecraft/resources/ResourceLocation;)Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;	ㅤࣦࣵࣥ	get

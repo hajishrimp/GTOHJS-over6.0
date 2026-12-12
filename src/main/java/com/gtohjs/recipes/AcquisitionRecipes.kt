@@ -102,7 +102,8 @@ object AcquisitionRecipes : GTRecipeBatchSource {
     private fun validateDefinition(spec: Spec, recipe: GTRecipeDefinition?) {
         val expected = RecipeBuilder.getTypeID(spec.rawId(), spec.type)
         check(recipe != null && recipe.registered && expected == recipe.id &&
-            recipe.recipeType === spec.type && recipe.eut == spec.eut && recipe.duration == spec.ticks &&
+            recipe.recipeType === spec.type && recipe.eut == spec.eut &&
+            RecipeSourceSupport.matchesNativeDuration(recipe, spec.ticks) &&
             recipe.priority == 0 && recipe.conditions.isEmpty() && recipe.recipeExtensions.isEmpty() &&
             recipe.tickRecipeExtensions.isEmpty() && recipe.data.isEmpty()) {
             "Invalid acquisition recipe: $expected"

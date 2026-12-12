@@ -4,6 +4,7 @@ import appeng.api.stacks.AEItemKey
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition
 import com.gregtechceu.gtceu.api.recipe.content.ContentList
 import com.gtohjs.GTOHJS
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.bootstrap.FragmentWorldCollectionRecipeTypeRegistration
 import com.gtohjs.recipes.FragmentWorldCollectionRecipeData.expectedDuration
 import com.gtohjs.recipes.FragmentWorldCollectionRecipeData.kind
@@ -151,8 +152,8 @@ object FragmentWorldCollectionRecipeRegistration {
         }
         check(candidate.recipeType === FragmentWorldCollectionRecipeTypeRegistration.definition()) { "Fragment-world recipe was saved to the wrong recipe type" }
         check(
-            !(candidate.eut != 8L ||
-                    candidate.duration != expectedDuration(index))
+            candidate.eut == 8L &&
+            RecipeSourceSupport.matchesNativeDuration(candidate, expectedDuration(index))
         ) {
             "Unexpected power or duration for " + candidate.id +
                     ": EUt=" + candidate.eut + ", duration=" + candidate.duration

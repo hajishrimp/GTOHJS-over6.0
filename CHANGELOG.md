@@ -1,5 +1,19 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev6-for-gtocore-0.6.0-dev33 - 2026-12-12
+
+### 中文
+
+#### fix
+
+- 修复自定义配方时长倍率导致的魔力转换器等配方注册崩溃。深度化学扭曲仪和超维度生化工厂的派生配方按原配方的实际耗时计算，避免重复应用倍率。
+
+### English
+
+#### fix
+
+- Fix startup crashes while registering Mana Converter and other recipes with a custom recipe duration multiplier. Derived recipes for the Deep Chemical Distorter and Hyperdimensional Biochemical Factory use the source recipe's effective duration to avoid applying the multiplier twice.
+
 ## 6.0-dev5-for-gtocore-0.6.0-dev33 - 2026-12-12
 
 ### 中文

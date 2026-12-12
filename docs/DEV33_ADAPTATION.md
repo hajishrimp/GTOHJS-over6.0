@@ -1,5 +1,35 @@
 # GTOHJS dev33 adaptation
 
+## Custom GTO recipe duration
+
+GTOHJS `6.0-dev6-for-gtocore-0.6.0-dev33` includes this fix.
+
+GTOCore dev33 applies `recipes.duration_multiplier` during
+`RecipeBuilder.save()`. The Mana Converter acquisition recipe is authored
+at 400 ticks. A custom multiplier can change the saved value and caused the
+old acquisition check to abort the native registration pass.
+
+Addon providers still configure their original base durations. Their saved
+definition checks use the active GTO multiplier and the native integer
+rounding and one-tick minimum for eligible recipes. Registration still checks
+the recipe IDs, types, EU/t, ingredients and final registry entries.
+
+Deferred recipes copy durations from native definitions that have already
+been saved. Chemical Distorter copies and exclusive biochemical batches
+keep their source duration. The other biochemical copies use half of the
+saved source time, with a one-tick minimum. The existing CoreMod keeps
+`RecipeBuilder.save()` inside `Data.commonInit()` and scopes the native
+duration opt-out to each of those saves. It restores the recipe type's
+setting after both a successful save and an exception. Standalone Chemical
+Distorter shortcuts still use the global multiplier through the normal save.
+
+The Java 21 online clean build and production remap passed. An offline test
+of the compiled helper covered default, reduced, fractional, minimum and
+maximum rule values and rejected incorrect saved durations. The packaged
+CoreMod transformed the original dev33 `Data.commonInit()` bytecode and
+passed operand-stack analysis and checks for both restore paths. Startup
+with the affected player's configuration remains pending.
+
 ## Dev4 biochemical recipe input validation
 
 Derived biochemical recipes validate the native input prefix using

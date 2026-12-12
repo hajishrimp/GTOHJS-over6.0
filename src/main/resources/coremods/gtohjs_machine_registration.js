@@ -9,6 +9,7 @@ var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
 var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
 var LdcInsnNode = Java.type('org.objectweb.asm.tree.LdcInsnNode');
 var MethodInsnNode = Java.type('org.objectweb.asm.tree.MethodInsnNode');
+var TryCatchBlockNode = Java.type('org.objectweb.asm.tree.TryCatchBlockNode');
 var TypeInsnNode = Java.type('org.objectweb.asm.tree.TypeInsnNode');
 var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
 
@@ -53,7 +54,17 @@ var RADIATION_HATCH_SET = '\u3164\u08e7\u08f0\u08e7';
 // Dev33's final native proxy has no hook for adding a handler to its returned list.
 var ME_PATTERN_PROXY = 'com/gtocore/\u3164\u08f8\u08e4\u08f6';
 
-function buildCatalogGTRecipes(recipeIndexLocal, beginMethod) {
+function appendRestoreRecipeDuration(instructions, durationGuardLocal) {
+    instructions.add(new VarInsnNode(Opcodes.ALOAD, durationGuardLocal));
+    instructions.add(ASMAPI.buildMethodCall(
+        'com/gtohjs/api/RecipeSourceCatalog',
+        'restoreGTDurationRule',
+        '(L' + RECIPE_TYPE + ';)V',
+        ASMAPI.MethodType.STATIC
+    ));
+}
+
+function buildCatalogGTRecipes(recipeIndexLocal, beginMethod, method) {
     var instructions = new InsnList();
     var check = new LabelNode();
     var end = new LabelNode();
@@ -107,6 +118,24 @@ function buildCatalogGTRecipes(recipeIndexLocal, beginMethod) {
         '(L' + RECIPE_BUILDER + ';I)V',
         ASMAPI.MethodType.STATIC
     ));
+    // Deferred copies may already carry a scaled native duration. Keep the
+    // type's setting scoped to this save, including when native save throws.
+    if (method) {
+        var durationGuardLocal = method.maxLocals++;
+        var saveStart = new LabelNode();
+        var saveEnd = new LabelNode();
+        var restoreOnError = new LabelNode();
+        var saved = new LabelNode();
+        instructions.add(new VarInsnNode(Opcodes.ILOAD, recipeIndexLocal));
+        instructions.add(ASMAPI.buildMethodCall(
+            'com/gtohjs/api/RecipeSourceCatalog',
+            'preserveFinalGTDuration',
+            '(I)L' + RECIPE_TYPE + ';',
+            ASMAPI.MethodType.STATIC
+        ));
+        instructions.add(new VarInsnNode(Opcodes.ASTORE, durationGuardLocal));
+        instructions.add(saveStart);
+    }
     instructions.add(new MethodInsnNode(
         Opcodes.INVOKEVIRTUAL,
         RECIPE_BUILDER,
@@ -114,6 +143,16 @@ function buildCatalogGTRecipes(recipeIndexLocal, beginMethod) {
         '()Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;',
         false
     ));
+    if (method) {
+        instructions.add(saveEnd);
+        appendRestoreRecipeDuration(instructions, durationGuardLocal);
+        instructions.add(new JumpInsnNode(Opcodes.GOTO, saved));
+        instructions.add(restoreOnError);
+        appendRestoreRecipeDuration(instructions, durationGuardLocal);
+        instructions.add(new InsnNode(Opcodes.ATHROW));
+        instructions.add(saved);
+        method.tryCatchBlocks.add(0, new TryCatchBlockNode(saveStart, saveEnd, restoreOnError, null));
+    }
     instructions.add(new VarInsnNode(Opcodes.ILOAD, recipeIndexLocal));
     instructions.add(ASMAPI.buildMethodCall(
         'com/gtohjs/api/RecipeSourceCatalog',
@@ -1067,7 +1106,7 @@ function initializeCoreMod() {
                         node.name === FINISH_RECIPES &&
                         node.desc === '()V') {
                         method.instructions.insertBefore(node,
-                            buildCatalogGTRecipes(recipeIndexLocal, 'beginLateGTRegistration'));
+                            buildCatalogGTRecipes(recipeIndexLocal, 'beginLateGTRegistration', method));
                         var validations = new InsnList();
                         validations.add(ASMAPI.buildMethodCall(
                             'com/gtohjs/api/RecipeSourceCatalog',

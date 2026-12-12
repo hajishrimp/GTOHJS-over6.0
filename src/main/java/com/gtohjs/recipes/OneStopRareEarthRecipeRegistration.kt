@@ -9,6 +9,7 @@ import appeng.api.stacks.AEItemKey
 import com.gregtechceu.gtceu.api.recipe.content.ContentList
 import com.gregtechceu.gtceu.common.data.GTMaterials
 import com.gtocore.common.data.GTOMaterials
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.GTOHJS
 import com.gtohjs.bootstrap.OneStopRareEarthRecipeTypeRegistration
 import com.gtohjs.util.ModLog.error
@@ -249,7 +250,7 @@ object OneStopRareEarthRecipeRegistration {
             !(candidate.recipeCategory == null ||
                     candidate.recipeCategory.getRecipeType() !== OneStopRareEarthRecipeTypeRegistration.definition())
         ) { "Recipe has an incompatible category: " + candidate.id }
-        check(!(candidate.eut != EU_PER_TICK || candidate.duration != spec.duration)) {
+        check(candidate.eut == EU_PER_TICK && RecipeSourceSupport.matchesNativeDuration(candidate, spec.duration)) {
             "Unexpected power or duration for " + candidate.id +
                     ": EUt=" + candidate.eut + ", duration=" + candidate.duration
         }

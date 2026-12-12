@@ -1,5 +1,7 @@
 # GTOHJS Documentation Index
 
+- [Custom GTO recipe duration](DEV33_ADAPTATION.md#custom-gto-recipe-duration)
+  covers the dev33 startup fix and the timing of native-derived recipes.
 - [Embedded FTB Quests chapter](75_embedded_ftb_quests_chapter.md) records the
   clean starter-template installation, existing-file preservation and the
   boundary between the addon-owned chapter and 45 upstream templates.
@@ -141,8 +143,8 @@
 > [!WARNING]
 > This project contains AI-generated or AI-assisted code, documentation, textures, and quest content. Review and test it before use.
 
-The current source version is `6.0-dev5-for-gtocore-0.6.0-dev33`.
-The production JAR is `gtohjs-6.0-dev5-for-gtocore-0.6.0-dev33.jar`.
+The current source version is `6.0-dev6-for-gtocore-0.6.0-dev33`.
+The production JAR is `gtohjs-6.0-dev6-for-gtocore-0.6.0-dev33.jar`.
 
 **Runtime baseline:** Minecraft 1.20.1, Forge 47.4.29, Java 21,
 GTOCore and embedded GTOLib 26.11.10.

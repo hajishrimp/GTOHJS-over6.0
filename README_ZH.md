@@ -9,7 +9,9 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，
 
 项目通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
 
-当前版本为 `6.0-dev5-for-gtocore-0.6.0-dev33`，新增内嵌 FTB Quests 章节的自动安装。完整中英文变更记录见[本版更新日志](CHANGELOG.md#6.0-dev5-for-gtocore-0.6.0-dev33---2026-12-12)。
+适用的 GTOHJS 配方会遵循 GTO 的自定义配方时间乘数。派生配方根据原配方的实际耗时计算，保留原有加工时长比例。[dev33 配方时长适配（英文）](docs/DEV33_ADAPTATION.md#custom-gto-recipe-duration)
+
+当前版本为 `6.0-dev6-for-gtocore-0.6.0-dev33`，修复 GTO 使用自定义配方时长倍率时的启动崩溃。[中英文更新日志](CHANGELOG.md#60-dev6-for-gtocore-060-dev33---2026-12-12)
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[版本发布报告（英文）](docs/74_dev4_release_report.md)。
 
@@ -51,7 +53,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev5-for-gtocore-0.6.0-dev33.jar`。
+生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev6-for-gtocore-0.6.0-dev33.jar`。
 
 本版将大部分 Mod 源码迁移至 Kotlin。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

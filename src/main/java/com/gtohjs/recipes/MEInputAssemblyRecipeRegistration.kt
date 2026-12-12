@@ -4,6 +4,7 @@ import appeng.api.stacks.AEItemKey
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition
 import com.gregtechceu.gtceu.api.recipe.content.ContentList
 import com.gtocore.common.data.GTORecipeTypes
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.GTOHJS
 import com.gtohjs.util.ModLog.error
 import com.gtohjs.util.ModLog.errorf
@@ -124,7 +125,7 @@ object MEInputAssemblyRecipeRegistration {
             !(candidate.recipeCategory == null ||
                     candidate.recipeCategory.getRecipeType() !== GTORecipeTypes.ASSEMBLER_RECIPES)
         ) { "Recipe has an incompatible category: " + candidate.id }
-        check(!(candidate.eut != spec.eut || candidate.duration != spec.duration)) {
+        check(candidate.eut == spec.eut && RecipeSourceSupport.matchesNativeDuration(candidate, spec.duration)) {
             "Unexpected power or duration for " + candidate.id +
                     ": EUt=" + candidate.eut + ", duration=" + candidate.duration
         }

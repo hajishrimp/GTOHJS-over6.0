@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition
 import com.gregtechceu.gtceu.api.registry.GTRegistries
 import com.gto.datasynclib.datastream.DataComponentKey
 import com.gto.datasynclib.datastream.codec.StreamCodec
+import com.gtocore.config.GTORules
 import com.gtolib.api.recipe.RecipeBuilder
 import com.gtolib.api.recipe.RecipeType
 import io.netty.buffer.Unpooled
@@ -17,6 +18,28 @@ import java.util.Base64
 
 /** Runtime helpers used by Java classes written by the in-game recipe generator. */
 object RecipeSourceSupport {
+    /** Matches dev33 RecipeBuilder.save() for recipes that do not generate mana. */
+    internal fun matchesNativeDuration(recipe: GTRecipeDefinition, baseTicks: Int): Boolean {
+        val type = recipe.recipeType as RecipeType
+        val expectedTicks = if (type.`ㅤ࣯ࣴ࣪` || type.isNoSearch || type.isScanner || recipe.eut < 0) {
+            baseTicks
+        } else {
+            (baseTicks * GTORules.RECIPE_DURATION.`ㅤࣦࣵࣥ`()).toInt().coerceAtLeast(1)
+        }
+        return recipe.duration == expectedTicks
+    }
+
+    /** Temporarily opts one save out of the native duration rule. */
+    internal fun preserveFinalDuration(type: RecipeType): RecipeType? {
+        if (type.`ㅤ࣯ࣴ࣪`) return null
+        type.`ㅤ࣯ࣴ࣪` = true
+        return type
+    }
+
+    internal fun restoreDurationRule(type: RecipeType?) {
+        type?.`ㅤ࣯ࣴ࣪` = false
+    }
+
     // GTO's .gtrb codec represents complete definitions rather than references to registered recipes.
     private val draftCodec: StreamCodec<FriendlyByteBuf, List<GTRecipeDefinition>> by lazy {
         val type = Class.forName("com.gtolib.ㅤ࣭ࣨࣷ")

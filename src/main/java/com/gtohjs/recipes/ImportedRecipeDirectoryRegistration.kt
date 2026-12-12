@@ -15,6 +15,7 @@ import com.gtocore.common.data.GTOMaterials
 import com.gtocore.common.data.GTORecipeTypes
 import com.gtocore.common.data.machines.GCYMMachines
 import com.gtocore.common.data.machines.MultiBlockA
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.GTOHJS
 import com.gtohjs.util.ModLog.error
 import com.gtohjs.util.ModLog.errorf
@@ -259,7 +260,7 @@ object ImportedRecipeDirectoryRegistration {
                     candidate.id + ", expected " + expectedId
         }
         check(!(!candidate.registered || candidate.recipeType !== spec.recipeType || candidate.recipeCategory == null || candidate.recipeCategory.getRecipeType() !== spec.recipeType)) { "Imported recipe has an invalid type/category: " + candidate.id }
-        check(!(candidate.eut != spec.eut || candidate.duration != spec.duration)) {
+        check(candidate.eut == spec.eut && RecipeSourceSupport.matchesNativeDuration(candidate, spec.duration)) {
             "Unexpected power or duration for " + candidate.id +
                     ": EUt=" + candidate.eut + ", duration=" + candidate.duration
         }

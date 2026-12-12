@@ -8,6 +8,7 @@ import com.gtocore.common.data.GTORecipeDataKeys
 import com.gtocore.common.data.GTORecipeTypes
 import com.gtocore.common.data.GTOItems
 import com.gtohjs.api.GTRecipeBatchSource
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.bootstrap.HyperdimensionalBiochemicalRecipeTypeRegistration
 import com.gtohjs.item.GTOHJSItems
 import com.gtohjs.util.ModLog
@@ -28,6 +29,8 @@ object HyperdimensionalBiochemicalRecipes : GTRecipeBatchSource {
     private val accepted = ArrayList<GTRecipeDefinition>()
 
     override fun afterNativeRecipes(): Boolean = true
+
+    override fun usesFinalDuration(index: Int): Boolean = true
 
     override fun begin() {
         val families = listOf(
@@ -65,7 +68,7 @@ object HyperdimensionalBiochemicalRecipes : GTRecipeBatchSource {
         val id = RecipeBuilder.getTypeID(ResourceLocation.parse("gtceu:$name"), type)
         val source = RecipeBuilder.get(id)
         check(source != null && source.registered && source.recipeType === type &&
-            source.eut == sourceEut && source.duration == duration &&
+            source.eut == sourceEut && RecipeSourceSupport.matchesNativeDuration(source, duration) &&
             source.data.getInt(GTORecipeDataKeys.MODULE) == 2 && source.data.getInt(GTRecipeDataKeys.EBF_TEMP) > 0 &&
             source.itemInputs.ingredients().count(ChemicalDistortRecipes::isNanite) == 1 &&
             source.itemOutputs.ingredients().count(ChemicalDistortRecipes::isNanite) == 1 &&

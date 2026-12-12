@@ -108,6 +108,18 @@ object RecipeSourceCatalog {
         entry.source.configure(checkedBuilder, entry.localIndex)
     }
 
+    @JvmStatic
+    @Synchronized
+    fun preserveFinalGTDuration(index: Int): RecipeType? {
+        val entry = gtEntry(index)
+        return if (entry.source.usesFinalDuration(entry.localIndex)) {
+            RecipeSourceSupport.preserveFinalDuration(entry.recipeType)
+        } else null
+    }
+
+    @JvmStatic
+    fun restoreGTDurationRule(type: RecipeType?) = RecipeSourceSupport.restoreDurationRule(type)
+
     /** Receives the result of the ASM-invoked RecipeBuilder.save() call. */
     @JvmStatic
     @Synchronized

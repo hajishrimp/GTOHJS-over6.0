@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.recipe.content.ContentList
 import com.gregtechceu.gtceu.api.recipe.content.KeyIngredient
 import com.gregtechceu.gtceu.common.data.GTMaterials
 import com.gtocore.common.data.GTORecipeTypes
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.GTOHJS
 import com.gtohjs.util.ModLog.error
 import com.gtohjs.util.ModLog.errorf
@@ -230,7 +231,7 @@ object ImportedChemicalReactorRecipeRegistration {
                     candidate.recipeCategory.getRecipeType() !== GTORecipeTypes.CHEMICAL_RECIPES)
         ) { "Recipe has an incompatible category: " + candidate.id }
         check(candidate.eut == EU_PER_TICK) { "Unexpected recipe EUt for " + candidate.id + ": " + candidate.eut }
-        check(candidate.duration == spec.duration) {
+        check(RecipeSourceSupport.matchesNativeDuration(candidate, spec.duration)) {
             "Unexpected recipe duration for " + candidate.id + ": " +
                     candidate.duration
         }

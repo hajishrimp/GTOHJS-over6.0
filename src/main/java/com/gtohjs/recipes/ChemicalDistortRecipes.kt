@@ -16,6 +16,7 @@ import com.gtocore.api.data.tag.GTOTagPrefix
 import com.gtocore.common.data.GTORecipeDataKeys
 import com.gtocore.common.data.GTORecipeTypes
 import com.gtohjs.api.GTRecipeBatchSource
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.gtl.GtlPortedRecipeTypeRegistration
 import com.gtohjs.util.ModLog
 import com.gtolib.api.recipe.RecipeBuilder
@@ -53,6 +54,8 @@ object ChemicalDistortRecipes : GTRecipeBatchSource {
     private var heatingCoils: List<ICoilType> = emptyList()
 
     override fun afterNativeRecipes(): Boolean = true
+
+    override fun usesFinalDuration(index: Int): Boolean = index < sources.size
 
     override fun begin() {
         shortcuts = listOf(
@@ -318,7 +321,8 @@ object ChemicalDistortRecipes : GTRecipeBatchSource {
         val spec = shortcuts[index - sources.size]
         val expectedId = RecipeBuilder.getTypeID(rawId(index), recipeType(index))
         check(recipe != null && recipe.registered && expectedId == recipe.id &&
-            recipe.recipeType === recipeType(index) && recipe.eut == spec.eut && recipe.duration == spec.duration &&
+            recipe.recipeType === recipeType(index) && recipe.eut == spec.eut &&
+            RecipeSourceSupport.matchesNativeDuration(recipe, spec.duration) &&
             recipe.tier == GTUtil.getTierByVoltage(spec.eut).toInt() && recipe.priority == 0 && recipe.conditions.isEmpty() &&
             recipe.data.getInt(GTRecipeDataKeys.EBF_TEMP) == spec.temperature &&
             (if (spec.temperature == 0) recipe.data.isEmpty() else

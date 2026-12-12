@@ -3,6 +3,7 @@ package com.gtohjs.recipes
 import appeng.api.stacks.AEItemKey
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition
 import com.gregtechceu.gtceu.api.recipe.content.ContentList
+import com.gtohjs.api.RecipeSourceSupport
 import com.gtohjs.gtl.GtlPortedRecipeTypeRegistration
 import com.gtohjs.util.ModLog.error
 import com.gtohjs.util.ModLog.info
@@ -47,7 +48,9 @@ object PlatinumGroupSludgeRecipeRegistration {
             check(RECIPE_ID == candidate.id) { "Unexpected saved recipe id: " + candidate.id }
             check(candidate.recipeType === GtlPortedRecipeTypeRegistration.platinumRefining()) { "Recipe was not saved to the platinum refining recipe type" }
             check(candidate.eut == 2048L) { "Unexpected recipe EUt: " + candidate.eut }
-            check(candidate.duration == 1000) { "Unexpected recipe duration: " + candidate.duration }
+            check(RecipeSourceSupport.matchesNativeDuration(candidate, 1000)) {
+                "Unexpected recipe duration: " + candidate.duration
+            }
             check(!(!candidate.fluidInputs.isEmpty() || !candidate.fluidOutputs.isEmpty())) { "Platinum refining recipe unexpectedly contains fluids" }
             check(!(candidate.conditions == null || candidate.conditions.size != 0)) { "Platinum refining recipe unexpectedly contains conditions" }
 
