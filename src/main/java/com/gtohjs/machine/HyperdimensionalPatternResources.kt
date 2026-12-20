@@ -26,6 +26,8 @@ object HyperdimensionalPatternResources {
         "hyperdimensional_chemical_factory" to intArrayOf(49, 34, 39),
         "hyperdimensional_biochemical_factory" to intArrayOf(43, 22, 49),
         "advanced_alchemy_cauldron" to intArrayOf(5, 3, 5),
+        "water_purification_plant" to intArrayOf(35, 31, 40),
+        "large_solar_power_station" to intArrayOf(63, 24, 63),
         "large_petal_apothecary" to intArrayOf(5, 3, 5),
         "large_steam_petal_apothecary" to intArrayOf(9, 7, 7),
         "universal_steam_factory" to intArrayOf(5, 5, 5),
@@ -45,9 +47,9 @@ object HyperdimensionalPatternResources {
     fun load(name: String): List<Array<String>> {
         cache[name]?.let { return it }
 
-        // The large Dragon pattern is stored as gzip/base64 text so all formal
-        // resources can be maintained with the project's patch-only workflow.
-        val packed = name == "dragon_field_proliferation_core"
+        // Large patterns use gzip/base64 to preserve space-filled rows.
+        val packed = name == "dragon_field_proliferation_core" || name == "water_purification_plant" ||
+            name == "large_solar_power_station"
         val path = "/data/gtohjs/structures/$name.pattern" + if (packed) ".gz.b64" else ""
         try {
             val stream: InputStream = HyperdimensionalPatternResources::class.java.getResourceAsStream(path)

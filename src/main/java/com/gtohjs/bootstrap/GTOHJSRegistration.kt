@@ -22,6 +22,7 @@ object GTOHJSRegistration {
     fun recipeTypes() {
         if (!RECIPE_TYPES.compareAndSet(false, true)) return
         AdvancedAlchemyCauldronRegistration.registerCycleRecipeType()
+        WaterPurificationPlantRegistration.registerType()
         OneStopRareEarthRecipeTypeRegistration.register()
         HyperdimensionalBiochemicalRecipeTypeRegistration.register()
         LargePetalApothecaryRecipeTypeRegistration.register()
@@ -44,6 +45,8 @@ object GTOHJSRegistration {
         SteamArrayRegistration.register()
         AdvancedSteamArrayRegistration.register()
         AdvancedAlchemyCauldronRegistration.register()
+        WaterPurificationPlantRegistration.register()
+        SolarStationRegistration.register()
         LargePetalApothecaryRegistration.register()
         LargeSteamPetalApothecaryRegistration.register()
         ManaConverterRegistration.register()
@@ -91,6 +94,8 @@ object GTOHJSRegistration {
         SteamArrayRegistration.validateLoaded()
         AdvancedSteamArrayRegistration.validateLoaded()
         AdvancedAlchemyCauldronRegistration.validateLoaded()
+        WaterPurificationPlantRegistration.validateLoaded()
+        SolarStationRegistration.validateLoaded()
         LargePetalApothecaryRegistration.validateLoaded()
         LargeSteamPetalApothecaryRegistration.validateLoaded()
         ManaConverterRegistration.validateLoaded()

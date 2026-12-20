@@ -16,6 +16,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class GTOHJSBlocks {
     public static final String INTEGRAL_BRONZE_FRAMEWORK_ID = "integral_bronze_framework";
+    public static final String LIQUID_STERILIZING_FILTER_CASING_ID = "liquid_sterilizing_filter_casing";
     public static final String INFINITE_WIRELESS_ENERGY_UNIT_ID = "infinite_wireless_energy_storage_unit";
     private static final ResourceLocation EXPECTED_ID = GTOHJS.id(INTEGRAL_BRONZE_FRAMEWORK_ID);
     private static final DeferredRegister<Block> BLOCKS =
@@ -25,6 +26,10 @@ public final class GTOHJSBlocks {
             INTEGRAL_BRONZE_FRAMEWORK_ID,
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
                     .mapColor(MapColor.COLOR_ORANGE)));
+    public static final RegistryObject<Block> LIQUID_STERILIZING_FILTER_CASING = BLOCKS.register(
+            LIQUID_STERILIZING_FILTER_CASING_ID,
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
+                    .mapColor(MapColor.COLOR_GREEN)));
     public static final RegistryObject<InfiniteWirelessEnergyUnitBlock> INFINITE_WIRELESS_ENERGY_UNIT =
             BLOCKS.register(INFINITE_WIRELESS_ENERGY_UNIT_ID,
                     () -> new InfiniteWirelessEnergyUnitBlock(
@@ -47,6 +52,12 @@ public final class GTOHJSBlocks {
                     blockId + ", item=" + itemId);
         }
         ModLog.info("Validated standalone block {}; item={}, tiered=false", blockId, itemId);
+        Block filterCasing = LIQUID_STERILIZING_FILTER_CASING.get();
+        ResourceLocation filterCasingId = LIQUID_STERILIZING_FILTER_CASING.getId();
+        if (!filterCasingId.equals(ForgeRegistries.BLOCKS.getKey(filterCasing))
+                || !filterCasingId.equals(ForgeRegistries.ITEMS.getKey(filterCasing.asItem()))) {
+            throw new IllegalStateException("Liquid sterilizing filter casing registry mismatch");
+        }
         InfiniteWirelessEnergyUnitBlock infinite = INFINITE_WIRELESS_ENERGY_UNIT.get();
         ResourceLocation infiniteId = GTOHJS.id(INFINITE_WIRELESS_ENERGY_UNIT_ID);
         if (!infiniteId.equals(ForgeRegistries.BLOCKS.getKey(infinite))

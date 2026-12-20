@@ -287,7 +287,8 @@ class ManaConverterMachine(holder: MetaMachineBlockEntity) : MultiblockControlle
 
     companion object {
         private const val PREFIX = "gtohjs.mana_converter."
-        private fun energyPort(
+        @JvmStatic
+        fun energyPort(
             energy: IEnergyContainer,
             owner: MetaMachine,
             input: Boolean

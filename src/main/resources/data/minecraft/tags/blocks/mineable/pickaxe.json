@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "gtohjs:integral_bronze_framework"
+    "gtohjs:integral_bronze_framework",
+    "gtohjs:liquid_sterilizing_filter_casing"
   ]
 }

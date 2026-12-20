@@ -12,6 +12,7 @@ import com.gtohjs.machine.ElectromagneticThermalControlHatchPartMachine
 import com.gtohjs.machine.ElectromagneticThermalControlMachine
 import com.gtohjs.machine.HyperdimensionalCoilMachine
 import com.gtohjs.machine.ManaConverterMachine
+import com.gtohjs.machine.solar.SolarStationMachine
 import com.gtohjs.machine.MEInputAssemblyPartMachine
 import com.gtohjs.machine.MEOutputCapablePatternBufferPartMachine
 import com.gtohjs.machine.MEStockingInputAssemblyPartMachine
@@ -118,6 +119,12 @@ object MachineFieldContracts {
         HyperdimensionalCoilMachine::class.java to listOf(
             FieldContract("configuredParallel", "J", save = SaveToDisk(), sync = SyncToClient()),
             FieldContract("configuredThread", "I", save = SaveToDisk(), sync = SyncToClient())
+        ),
+        SolarStationMachine::class.java to listOf(
+            FieldContract("steamMode", "Z", save = SaveToDisk(defaultValue = "false"),
+                    sync = SyncToClient(scheduleUpdate = true)),
+            FieldContract("carryFE", "J", save = SaveToDisk()),
+            FieldContract("paidSteam", "J", save = SaveToDisk())
         ),
         ManaConverterMachine::class.java to listOf(
             FieldContract(

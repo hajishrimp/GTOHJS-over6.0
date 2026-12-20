@@ -3,7 +3,7 @@
 > [!WARNING]
 > 本项目部分代码、文档、材质和任务内容由 AI 辅助生成或制作，可能包含错误、安全问题，或与上游 API 和许可证不兼容。使用、修改或再分发前请先检查和测试。
 
-当前源码版本为 `6.0-dev6_fix2-for-gtocore-0.6.0-dev33`，修复 GTO 后台配方注册尚未完成时触发的客户端启动崩溃。[本版完整更新日志](CHANGELOG.md#60-dev6_fix2-for-gtocore-060-dev33---2026-12-20)
+当前源码版本为 `6.0-pre1-for-gtocore-0.6.0-dev33`，新增大型太阳能发电站、一站式净化水处理厂和液体消毒过滤器机械方块。[本版完整更新日志](CHANGELOG.md#60-pre1-for-gtocore-060-dev33---2026-12-20)
 
 本版将主要 Mod 源码迁移至 Kotlin，并保留既有 Java 注册入口、Mixin、注册 ID 和存档行为。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

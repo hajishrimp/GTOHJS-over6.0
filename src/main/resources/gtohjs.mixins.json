@@ -7,9 +7,12 @@
     "CrossRecipeMultiblockMachineMixin",
     "GTAEMachinesMixin",
     "GTORecipeTypesMixin",
-    "GTOMachinesMixin"
+    "GTOMachinesMixin",
+    "SolarPanelBlockEntityMixin"
   ],
-  "client": [],
+  "client": [
+    "WaterPurificationLanguageMixin"
+  ],
   "injectors": {
     "defaultRequire": 0
   }

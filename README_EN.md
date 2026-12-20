@@ -29,13 +29,29 @@ X/Q service positions. Place a vacuum pump horizontally next to an interface.
 
 The project adds items, blocks, machines, multiblock parts, recipe types and recipes through GTOCore's native registration windows without modifying GTOCore or EMI files.
 
+Build the [Large Solar Power Station](docs/77_solar_power_station.md) at LV.
+Craft each Ad Astra panel by placing a solar heat collector pipe casing
+above a steel frame. Assemble the controller in an LV assembler. The 216
+panels in six rings turn toward the steel tower, then their rods adjust the plate
+heights to focus on the two collectors beneath its steel crown. Formation suspends
+independent generation on those panels. Disassembly restores their normal
+models and generation. Use the controller to switch between power capped at
+1 A EV and steam from water. Its 36 base ports accept input, output and
+dynamo hatches of any tier.
+
+The All-in-One Water Treatment Plant uses the Space Station controller appearance
+and fixed 100-fold batches at the original purification units' voltage tiers
+and successful water yield. It uses a maintenance
+hatch and supports one parallel hatch and one thread hatch.
+[Water Purification Plant recipes and structure](docs/76_water_purification_plant.md)
+
 Eligible GTOHJS recipes follow GTO's custom recipe duration multiplier.
 Derived recipes use the source recipe's effective duration to preserve their
 intended timing. [Dev33 recipe duration compatibility](docs/DEV33_ADAPTATION.md#custom-gto-recipe-duration)
 
-Source version `6.0-dev6_fix2-for-gtocore-0.6.0-dev33` fixes a client
-startup crash that could occur during GTO's background recipe registration.
-[Bilingual changelog](CHANGELOG.md#60-dev6_fix2-for-gtocore-060-dev33---2026-12-20)
+Source version `6.0-pre1-for-gtocore-0.6.0-dev33` adds the Large Solar Power
+Station, the All-in-One Water Treatment Plant and the Liquid Sterilizing Filter
+Casing. [Bilingual changelog](CHANGELOG.md#60-pre1-for-gtocore-060-dev33---2026-12-20)
 
 Cross-recipe machines using the native shared parallel getter now limit effective parallelism to keep the parallel-times-thread execution budget within the signed 64-bit range. The addon reuses the native getter and machine factories. [Review repair and verification](docs/72_dev33_review_and_cross_recipe_budget.md)
 
@@ -76,13 +92,13 @@ $env:JAVA_HOME = '<JDK 21 path>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-The production JAR is written to `build/production-libs/gtohjs-6.0-dev6_fix2-for-gtocore-0.6.0-dev33.jar`.
+The production JAR is written to `build/production-libs/gtohjs-6.0-pre1-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 
 Stop the build and wait for manual dependency handling if a network download fails. Do not package against an unknown or incomplete dependency state.
 
-## Standalone items and block
+## Standalone items and blocks
 
 These are all non-machine entries currently registered in the GTOHJS namespace.
 
@@ -94,6 +110,7 @@ These are all non-machine entries currently registered in the GTOHJS namespace.
 | Normal AE Component Pack | `gtohjs:normal_ae_component_pack` | Preloads 129 normal AE and addon component types. |
 | Super AE Component Pack | `gtohjs:super_ae_component_pack` | Preloads 17 super pattern-buffer and assembler component types. |
 | Integral Bronze Framework | `gtohjs:integral_bronze_framework` | A standalone structure block and block item with its own model, texture, loot table and crafting recipe. |
+| Liquid Sterilizing Filter Casing | `gtohjs:liquid_sterilizing_filter_casing` | A white GTCEu filter casing variant with bright leaf-green slats, available in the Building Blocks creative tab. |
 
 ### World fragments
 

@@ -37,6 +37,10 @@ README_codex.md
 *_codex.md
 **/*_codex.md
 docs/
+!/docs/
+/docs/*
+!/docs/76_water_purification_plant.md
+!/docs/77_solar_power_station.md
 AGENT/
 Agent cache/
 Cache/

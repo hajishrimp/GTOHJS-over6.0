@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtohjs:block/casings/liquid_sterilizing_filter_casing"
+  }
+}

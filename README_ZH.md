@@ -9,9 +9,13 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，
 
 项目通过 GTOCore 原生注册流程添加物品、方块、机器、多方块部件、配方类型和配方，不修改 GTOCore 或 EMI 文件。
 
+[大型太阳能发电站](docs/77_solar_power_station.md)可在 LV 阶段搭建。工作台上方放太阳能集热管道机械方块，下方放钢框架，制成一块 Ad Astra 太阳能板。控制器由 LV 组装机制造。成型后，六圈共 216 块面板先转向钢塔，再通过连杆升降和板面俯仰对准脱氧钢十字塔顶下方的集热器。控制器可切换发电和用水产汽，发电上限为 EV 1 A。塔底 36 个机壳位置可安装任意档位的输入仓、输出仓和动力仓。拆解后面板恢复原模型和独立发电。
+
+一站式净化水处理厂使用空间站控制器外观，底层无需铺水。八条固定配方沿用原版各段电压档位和满额产水比例，处理批量扩大至原方案的 100 倍。需要一个维护仓，可安装一个并行仓和一个线程仓。[结构和配方（英文）](docs/76_water_purification_plant.md)
+
 适用的 GTOHJS 配方会遵循 GTO 的自定义配方时间乘数。派生配方根据原配方的实际耗时计算，保留原有加工时长比例。[dev33 配方时长适配（英文）](docs/DEV33_ADAPTATION.md#custom-gto-recipe-duration)
 
-当前源码版本为 `6.0-dev6_fix2-for-gtocore-0.6.0-dev33`，修复 GTO 后台配方注册尚未完成时触发的客户端启动崩溃。[中英文更新日志](CHANGELOG.md#60-dev6_fix2-for-gtocore-060-dev33---2026-12-20)
+当前源码版本为 `6.0-pre1-for-gtocore-0.6.0-dev33`，新增大型太阳能发电站、一站式净化水处理厂和液体消毒过滤器机械方块。[中英文更新日志](CHANGELOG.md#60-pre1-for-gtocore-060-dev33---2026-12-20)
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[版本发布报告（英文）](docs/74_dev4_release_report.md)。
 
@@ -55,7 +59,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev6_fix2-for-gtocore-0.6.0-dev33.jar`。
+生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-pre1-for-gtocore-0.6.0-dev33.jar`。
 
 本版将大部分 Mod 源码迁移至 Kotlin。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 

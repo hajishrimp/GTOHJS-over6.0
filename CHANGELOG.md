@@ -1,5 +1,21 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-pre1-for-gtocore-0.6.0-dev33 - 2026-12-20
+
+### 中文
+
+#### feat
+
+- 新增 LV 大型太阳能发电站与太阳能板配方。六圈面板先转向，再通过连杆升降对准钢塔，可切换发电和产汽。
+- 新增一站式净化水处理厂、液体消毒过滤器机械方块及其 EV 组装机配方。八条处理配方沿用原版水质档位和满额产水比例，按 100 倍批量处理。
+
+### English
+
+#### feat
+
+- Add the LV Large Solar Power Station and solar panel crafting recipe. Six rings of panels turn toward the steel tower and raise or lower their plates. The controller switches between power and steam.
+- Add the All-in-One Water Treatment Plant and the Liquid Sterilizing Filter Casing with their EV assembler recipes. Eight treatment recipes preserve the native water grades and successful yield at 100 times the batch size.
+
 ## 6.0-dev6_fix2-for-gtocore-0.6.0-dev33 - 2026-12-20
 
 ### 中文

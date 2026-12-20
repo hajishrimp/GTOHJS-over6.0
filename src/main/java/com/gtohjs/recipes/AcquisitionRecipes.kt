@@ -14,15 +14,19 @@ import com.gregtechceu.gtceu.api.recipe.handler.IRecipeHandler
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit
 import com.gregtechceu.gtceu.api.transfer.key.KeyInventory
 import com.gregtechceu.gtceu.api.transfer.key.Keys
+import com.gregtechceu.gtceu.common.data.GTBlocks
 import com.gregtechceu.gtceu.common.data.GTItems
 import com.gregtechceu.gtceu.common.data.GTMaterials
 import com.gregtechceu.gtceu.data.recipe.CustomTags
 import com.hepdd.gtmthings.data.CustomItems
 import com.gtocore.common.data.GTORecipeTypes
 import com.gtocore.common.data.GTOMaterials
+import com.gtocore.common.data.GTOItems
 import com.gtohjs.GTOHJS
 import com.gtohjs.api.GTRecipeBatchSource
 import com.gtohjs.api.RecipeSourceSupport
+import com.gtohjs.bootstrap.SolarStationRegistration
+import com.gtohjs.bootstrap.WaterPurificationPlantRegistration
 import com.gtohjs.util.ModLog
 import com.gtolib.api.recipe.RecipeBuilder
 import com.gtolib.api.recipe.RecipeType
@@ -36,13 +40,13 @@ import net.minecraftforge.registries.ForgeRegistries
 
 /** Approved acquisition parameters; the existing CoreMod alone saves the builders. */
 object AcquisitionRecipes : GTRecipeBatchSource {
-    private const val EXPECTED_RECIPES = 16
+    private const val EXPECTED_RECIPES = 19
 
     private data class ItemInput(val ingredient: KeyIngredient, val amount: Long)
 
     private data class Spec(
         val output: String, val type: RecipeType, val eut: Long, val ticks: Int,
-        val items: List<ItemInput>, val fluids: List<FluidStack>
+        val items: List<ItemInput>, val fluids: List<FluidStack>, val outputCount: Int = 1
     ) {
         fun rawId(): ResourceLocation = GTOHJS.id("acquisition/${ResourceLocation.parse(output).path}")
     }
@@ -55,7 +59,7 @@ object AcquisitionRecipes : GTRecipeBatchSource {
         specs = createSpecs()
         check(specs.size == EXPECTED_RECIPES) { "Unexpected acquisition GT recipe count" }
         for (spec in specs) {
-            requireStack(spec.output, 1)
+            requireStack(spec.output, spec.outputCount)
             val isAssemblyLine = spec.type === GTORecipeTypes.ASSEMBLY_LINE_RECIPES
             val itemLimit = if (isAssemblyLine) 16 else 9
             val fluidLimit = if (isAssemblyLine) 4 else 1
@@ -73,7 +77,7 @@ object AcquisitionRecipes : GTRecipeBatchSource {
         val spec = specs[index]
         spec.items.forEach { builder.inputItems(it.ingredient, it.amount) }
         spec.fluids.forEach { builder.inputFluids(it.copy()) }
-        builder.outputItems(requireStack(spec.output, 1)).EUt(spec.eut).duration(spec.ticks)
+        builder.outputItems(requireStack(spec.output, spec.outputCount)).EUt(spec.eut).duration(spec.ticks)
     }
 
     override fun accept(definition: GTRecipeDefinition, index: Int) {
@@ -112,7 +116,8 @@ object AcquisitionRecipes : GTRecipeBatchSource {
         spec.items.forEach { items.add(it.ingredient, it.amount) }
         val fluids = ContentList.Builder(spec.fluids.size)
         spec.fluids.forEach { fluids.add(KeyIngredient.of(it), it.amount.toLong()) }
-        val output = ContentList.Builder(1).add(KeyIngredient.of(requireStack(spec.output, 1)), 1).build()
+        val output = ContentList.Builder(1)
+            .add(KeyIngredient.of(requireStack(spec.output, spec.outputCount)), spec.outputCount.toLong()).build()
         ChemicalDistortRecipes.validateContents(items.build(), recipe.itemInputs)
         ChemicalDistortRecipes.validateContents(output, recipe.itemOutputs)
         ChemicalDistortRecipes.validateContents(fluids.build(), recipe.fluidInputs)
@@ -208,6 +213,30 @@ object AcquisitionRecipes : GTRecipeBatchSource {
     }
 
     private fun createSpecs(): List<Spec> = listOf(
+                Spec(SolarStationRegistration.id.toString(), GTORecipeTypes.ASSEMBLER_RECIPES, 30L, 400,
+                        listOf(
+                                item("gtceu:lv_machine_hull", 1),
+                                item(SolarStationRegistration.PANEL, 2),
+                                part(GTBlocks.CASING_STEEL_PIPE.get(), 1),
+                                part(GTItems.ELECTRIC_PUMP_LV.get(), 2),
+                                circuit(CustomTags.LV_CIRCUITS, 2)),
+                        emptyList()),
+                Spec("gtohjs:liquid_sterilizing_filter_casing", GTORecipeTypes.ASSEMBLER_RECIPES, 1920L, 200,
+                        listOf(
+                                part(GTBlocks.FILTER_CASING.get(), 4),
+                                part(GTOItems.ACTIVATED_CARBON_FILTER_MESH.get(), 8),
+                                material(TagPrefix.foil, GTMaterials.Titanium, 8)),
+                        listOf(GTMaterials.Chlorine.getFluid(1000)), outputCount = 8),
+                Spec(WaterPurificationPlantRegistration.machineId.toString(), GTORecipeTypes.ASSEMBLER_RECIPES, 1920L, 400,
+                        listOf(
+                                item("gtceu:ev_machine_hull", 1),
+                                item("gtohjs:liquid_sterilizing_filter_casing", 4),
+                                part(GTItems.ELECTRIC_PUMP_EV.get(), 4),
+                                part(GTItems.ELECTRIC_MOTOR_EV.get(), 2),
+                                part(GTItems.SENSOR_EV.get(), 2),
+                                circuit(CustomTags.EV_CIRCUITS, 4),
+                                material(TagPrefix.pipeLargeFluid, GTMaterials.StainlessSteel, 4)),
+                        listOf(GTMaterials.SolderingAlloy.getFluid(576))),
                 Spec("gtocore:mana_converter", GTORecipeTypes.ASSEMBLER_RECIPES, 120L, 400,
                         listOf(
                                 item("gtceu:mv_machine_hull", 1),

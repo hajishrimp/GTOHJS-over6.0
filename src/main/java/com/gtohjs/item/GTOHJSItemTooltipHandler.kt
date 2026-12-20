@@ -29,6 +29,8 @@ object GTOHJSItemTooltipHandler {
         "hyperdimensional_biochemical_factory",
         "advanced_generator_array",
         "advanced_alchemy_cauldron",
+        "ev_water_purification_plant",
+        "large_solar_power_station",
         "large_petal_apothecary",
         "large_steam_petal_apothecary",
         "mana_converter",

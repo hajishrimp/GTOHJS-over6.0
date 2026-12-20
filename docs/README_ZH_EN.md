@@ -1,5 +1,17 @@
 # GTOHJS Documentation Index
 
+- [Large Solar Power Station](77_solar_power_station.md) covers the LV
+  recipes, capped steel cross, panel placement, rod motion, power and steam.
+  大型太阳能发电站可在 LV 阶段搭建，六圈面板转向后由连杆升降聚光，可切换发电和产汽。
+
+- [All-in-One Water Treatment Plant](76_water_purification_plant.md) covers the
+  Space Station controller appearance, eight 100-fold purification shortcuts
+  with native voltage tiers, service hatches and EV assembler recipes.
+  一站式净化水处理厂使用空间站控制器外观，底层无需铺水，八级净化捷径按原版档位运行。
+
+- [Liquid Sterilizing Filter Casing](DEV33_ADAPTATION.md#liquid-sterilizing-filter-casing)
+  keeps the white GTCEu filter housing and uses bright leaf-green slats.
+  液体消毒过滤器机械方块保留 GTCEu 过滤器的白色外壳，内部条纹为亮叶绿色，可在创造模式的建筑方块栏中找到。
 - [Asynchronous client recipe initialization](DEV33_ADAPTATION.md#asynchronous-client-recipe-initialization)
   records the fix for the startup crash when Forge load completion overlaps
   GTO's background recipe registration.

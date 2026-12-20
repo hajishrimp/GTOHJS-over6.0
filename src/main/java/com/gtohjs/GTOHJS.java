@@ -16,6 +16,7 @@ import com.gtohjs.item.GTOHJSItemTooltipHandler;
 import com.gtohjs.config.MEPatternBufferConfig;
 import com.gtohjs.compat.ftbquests.FTBQuestsChapterInstaller;
 import com.gtohjs.machine.FusionParallelSupport;
+import com.gtohjs.machine.solar.SolarLinks;
 import com.gtohjs.machine.wildcard.WildcardRebuildScheduler;
 import com.gtohjs.util.ModLog;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +40,7 @@ public final class GTOHJS {
         GTOHJSBlocks.register(modBus);
         GTOHJSBlockEntities.register(modBus);
         GTOHJSItems.register(modBus);
+        SolarLinks.init();
         MinecraftForge.EVENT_BUS.addListener(GTOHJSItemTooltipHandler::onItemTooltip);
         MinecraftForge.EVENT_BUS.addListener(AdaptiveTemplateCommand::register);
         MinecraftForge.EVENT_BUS.addListener(AdaptiveLedgerScheduler::onServerTick);

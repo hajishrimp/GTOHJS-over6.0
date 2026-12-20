@@ -1,5 +1,29 @@
 # GTOHJS dev33 adaptation
 
+## Large Solar Power Station
+
+The [station](77_solar_power_station.md) uses the existing packed patterns,
+GT acquisition registration and shaped crafting source. Dev33's layout
+resolves the first `PredicateDirections` in a cell for previews and automatic
+placement. The station supplies horizontal states through `StructureBlocks.face`
+while allowing manual placements to match by block. Registering Ad Astra's
+panel entity with `Structure.addWhitelistBlockEntity` preserves its ticker.
+The bound panel's generation hook forwards the native amount exactly once.
+Both animated and settled models use the same base, rod and plate matrices.
+
+## Liquid Sterilizing Filter Casing
+
+`gtohjs:liquid_sterilizing_filter_casing` is a standalone block and block item
+in the Building Blocks creative tab. It drops itself when mined with an iron
+pickaxe or better. Its block and inventory models share the edited GTCEu
+`filter_casing` texture. The base and connected variants replace only the
+two dark slat colors with `#79D43A` and `#9AE955`. All housing and bevel
+pixels retain their upstream colors. The standard Gradle texture decoder
+packages both PNGs, and the base sprite metadata links the LDLib connected
+sprite. The GTCEu-derived textures remain subject to upstream terms.
+The EV assembler produces eight per batch. The casing is used in the
+[Water Purification Plant](76_water_purification_plant.md).
+
 ## Asynchronous client recipe initialization
 
 The startup repair is identified as `6.0-dev6_fix2-for-gtocore-0.6.0-dev33`.

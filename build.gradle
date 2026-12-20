@@ -259,6 +259,18 @@ tasks.register('verifyManaConversion', JavaExec) {
 }
 tasks.named('check') { dependsOn tasks.named('verifyManaConversion') }
 
+// The solar lifecycle check uses the same native block and chunk coordinates as the controller.
+tasks.named('compileTestJava', JavaCompile) { classpath += sourceSets.main.compileClasspath }
+tasks.register('verifySolarStation', JavaExec) {
+    group = 'verification'
+    description = 'Verifies panel geometry, ownership, EV budgeting, steam and water accounting.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.main.runtimeClasspath + sourceSets.test.runtimeClasspath
+    mainClass = 'com.gtohjs.machine.solar.SolarLayoutChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('verifySolarStation') }
+
 tasks.register('verifySteamParallelBudget', JavaExec) {
     group = 'verification'
     description = 'Checks native-steam startup affordability, refill and parallel ceiling boundaries.'
@@ -284,6 +296,8 @@ tasks.named('processResources', ProcessResources).configure {
         (file('src/main/encoded-assets/biochemical_extraction_marker.png.b64')): 'assets/gtohjs/textures/item/biochemical_extraction_marker.png',
         (file('src/main/encoded-assets/biochemical_reaction_marker.png.b64')): 'assets/gtohjs/textures/item/biochemical_reaction_marker.png',
         (file('src/main/encoded-assets/incubator_marker.png.b64')): 'assets/gtohjs/textures/item/incubator_marker.png',
+        (file('src/main/encoded-assets/liquid_sterilizing_filter_casing.png.b64')): 'assets/gtohjs/textures/block/casings/liquid_sterilizing_filter_casing.png',
+        (file('src/main/encoded-assets/liquid_sterilizing_filter_casing_ctm.png.b64')): 'assets/gtohjs/textures/block/casings/liquid_sterilizing_filter_casing_ctm.png',
     ]
     inputs.files(encodedTextures.keySet())
     doLast {

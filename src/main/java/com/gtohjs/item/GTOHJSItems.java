@@ -86,6 +86,9 @@ public final class GTOHJSItems {
     public static final RegistryObject<BlockItem> INTEGRAL_BRONZE_FRAMEWORK = ITEMS.register(
             GTOHJSBlocks.INTEGRAL_BRONZE_FRAMEWORK_ID,
             () -> new BlockItem(GTOHJSBlocks.INTEGRAL_BRONZE_FRAMEWORK.get(), new Item.Properties()));
+    public static final RegistryObject<BlockItem> LIQUID_STERILIZING_FILTER_CASING = ITEMS.register(
+            GTOHJSBlocks.LIQUID_STERILIZING_FILTER_CASING_ID,
+            () -> new BlockItem(GTOHJSBlocks.LIQUID_STERILIZING_FILTER_CASING.get(), new Item.Properties()));
     public static final RegistryObject<WirelessEnergyUnitBlockItem> INFINITE_WIRELESS_ENERGY_UNIT = ITEMS.register(
             GTOHJSBlocks.INFINITE_WIRELESS_ENERGY_UNIT_ID,
             () -> new InfiniteEnergyUnitItem(
@@ -161,6 +164,7 @@ public final class GTOHJSItems {
     private static void addCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (CreativeModeTabs.BUILDING_BLOCKS.equals(event.getTabKey())) {
             event.accept(INTEGRAL_BRONZE_FRAMEWORK.get());
+            event.accept(LIQUID_STERILIZING_FILTER_CASING.get());
             event.accept(INFINITE_WIRELESS_ENERGY_UNIT.get());
         }
         if (CreativeModeTabs.TOOLS_AND_UTILITIES.equals(event.getTabKey())) {
