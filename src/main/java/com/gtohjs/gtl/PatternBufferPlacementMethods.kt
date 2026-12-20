@@ -3,6 +3,7 @@ package com.gtohjs.gtl
 import com.gregtechceu.gtceu.api.pattern.Predicates
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility
 import com.gtocore.api.machine.part.GTOPartAbility
+import com.gtocore.common.data.GTOMachines
 import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate
 import com.gregtechceu.gtceu.api.registry.GTRegistries
 import net.minecraft.resources.ResourceLocation
@@ -19,6 +20,7 @@ object PatternBufferPlacementMethods {
     fun serviceFace(casing: Block): TraceabilityPredicate {
         return Predicates.blocks(casing)
                 .or(Predicates.abilities(PartAbility.MAINTENANCE).setMaxGlobalLimited(1).setPreviewCount(1))
+                .or(Predicates.blocks(GTOMachines.VACUUM_INTERFACE.get()))
                 .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
                 .or(supportedInputs())
                 .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))

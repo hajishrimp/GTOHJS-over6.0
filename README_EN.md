@@ -18,6 +18,10 @@ Incubation filtering follows cleaning/sterile/absolute-clean maintenance tiers.
 See [the implementation record](docs/49_controller_inputs_and_biochemical_recipes.md)
 for the build, deployment and pending runtime verification.
 
+The four IV processing multiblocks accept optional Vacuum Interfaces at their
+X/Q service positions. Place a vacuum pump horizontally next to an interface.
+[Dev33 vacuum interface support](docs/DEV33_ADAPTATION.md#iv-multiblock-vacuum-interfaces)
+
 > [!WARNING]
 > This project contains code, documentation, textures and quest content generated or produced with AI assistance. They may contain errors, security issues, or incompatibilities with upstream APIs and licenses. Review and test them before use, modification, or redistribution; no accuracy, completeness, or fitness is guaranteed.
 
@@ -29,10 +33,9 @@ Eligible GTOHJS recipes follow GTO's custom recipe duration multiplier.
 Derived recipes use the source recipe's effective duration to preserve their
 intended timing. [Dev33 recipe duration compatibility](docs/DEV33_ADAPTATION.md#custom-gto-recipe-duration)
 
-Source version `6.0-dev6_fix1-for-gtocore-0.6.0-dev33` fixes Normal AE
-Component Pack initialization and preloads the Virtual Ingredient Provider
-in newly initialized Super AE Component Packs.
-[Bilingual changelog](CHANGELOG.md#60-dev6_fix1-for-gtocore-060-dev33---2026-12-12)
+Source version `6.0-dev6_fix2-for-gtocore-0.6.0-dev33` fixes a client
+startup crash that could occur during GTO's background recipe registration.
+[Bilingual changelog](CHANGELOG.md#60-dev6_fix2-for-gtocore-060-dev33---2026-12-20)
 
 Cross-recipe machines using the native shared parallel getter now limit effective parallelism to keep the parallel-times-thread execution budget within the signed 64-bit range. The addon reuses the native getter and machine factories. [Review repair and verification](docs/72_dev33_review_and_cross_recipe_budget.md)
 
@@ -73,7 +76,7 @@ $env:JAVA_HOME = '<JDK 21 path>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-The production JAR is written to `build/production-libs/gtohjs-6.0-dev6_fix1-for-gtocore-0.6.0-dev33.jar`.
+The production JAR is written to `build/production-libs/gtohjs-6.0-dev6_fix2-for-gtocore-0.6.0-dev33.jar`.
 
 Most of the mod source has moved to Kotlin in this version. [Kotlin migration notes](docs/review_2026-11-21_round3_kotlin.md)
 
@@ -235,10 +238,11 @@ Expansion preserves all patterns and per-slot settings in linear slot order. Shr
 | `gtceu:one_stop_rare_earth_processing` | Items 6 in/18 out; fluids 9 in/3 out | One-stop rare-earth processing. |
 | `gtceu:large_petal_apothecary` | Items 17 in/1 out; no fluids | Botania petal-apothecary proxy. |
 | `gtceu:fragment_world_collection` | Items 3 in/12 out; fluids 1 in/1 out | World fragments, ores, fluids and special-resource collection. |
+| `gtceu:advanced_alchemy_cycles` | Items 13 in/1 out, fluids 7 in/3 out | Gaia Spirit stabilization and combined Heroic fluids in the Advanced Alchemy Cauldron. |
 
 ## Recipe content
 
-The inventory below covers 768 registered or proxied recipes. [Recipe changes](CHANGELOG.md)
+The inventory below covers 770 registered or proxied recipes. [Recipe changes](CHANGELOG.md)
 
 | Category | Count | Content |
 | --- | ---: | --- |
@@ -251,6 +255,7 @@ The inventory below covers 768 registered or proxied recipes. [Recipe changes](C
 | One-stop rare-earth processing | 3 | Monazite, bastnasite and rare-earth oxide separation recipes at `1920 EU/t`. |
 | ME input assembly crafting | 2 | Normal assembly at `480 EU/t, 300t`; stocking assembly at `30720 EU/t, 300t`. |
 | Imported machine crafting | 3 | Large Petal Apothecary assembler recipe plus assembly-line recipes for the Hyperdimensional Chemical Factory and Smelter; the latter two use a ZPM circuit tag. |
+| Advanced Alchemy Cycles | 2 | Four Gaia Spirits per batch or 2,000 mB each of the three Hero fluids. [Cycle details](docs/DEV33_ADAPTATION.md#advanced-alchemy-cauldron-cycles) |
 
 The Fragment World Collection set omits three probabilistic crystal outputs unavailable in GTO and maps the missing pure-titanium drill head to `gtocore:titanium_ti64_drill_head`. The large collector has no fluid hatch positions, so fluid collection recipes run in the single-block collector.
 

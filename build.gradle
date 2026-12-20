@@ -27,9 +27,11 @@ def dev33Mods = file(providers.gradleProperty('dev33ModsDir')
         .orElse(providers.environmentVariable('GTOHJS_DEV33_MODS'))
         .orElse(providers.provider { localBuildProperties.getProperty('dev33ModsDir') })
         .getOrElse('libs/dev33'))
-def dev33ReferenceDir = providers.gradleProperty('dev33ReferenceDir')
+def dev33ReferenceDir = file(providers.gradleProperty('dev33ReferenceDir')
         .orElse(providers.provider { localBuildProperties.getProperty('dev33ReferenceDir') })
+        .getOrElse('libs/dev33-reference'))
 def dev33CoreJar = new File(dev33Mods, 'gtocore-forge-1.20.1-26.11.10.jar')
+def dev33CompileReference = new File(dev33ReferenceDir, 'gtocore-dev33-compile-reference-26.11.10.jar')
 def dev33FastRecipeSearchJar = new File(dev33Mods, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')
 def dev33LeanObjectJar = new File(dev33Mods, 'leanobject-1.20-26.11.1-forge.jar')
 def requireDev33File = { File input, String description ->
@@ -42,6 +44,7 @@ if (!dev33Mods.isDirectory()) {
     throw new GradleException("Missing dev33 mods directory: ${dev33Mods.absolutePath}")
 }
 requireDev33File(dev33CoreJar, 'dev33 GTOCore JAR')
+requireDev33File(dev33CompileReference, 'dev33 GTOCore compile reference JAR')
 requireDev33File(dev33FastRecipeSearchJar, 'dev33 FastRecipeSearch mod JAR')
 requireDev33File(dev33LeanObjectJar, 'dev33 LeanObject mod JAR')
 
@@ -125,11 +128,9 @@ repositories {
         forRepository { flatDir { dirs dev33Mods } }
         filter { includeGroup 'gtohjs.dev33' }
     }
-    if (dev33ReferenceDir.isPresent()) {
-        exclusiveContent {
-            forRepository { flatDir { dirs file(dev33ReferenceDir.get()) } }
-            filter { includeGroup 'gtohjs.dev33.reference' }
-        }
+    exclusiveContent {
+        forRepository { flatDir { dirs dev33ReferenceDir } }
+        filter { includeGroup 'gtohjs.dev33.reference' }
     }
     mavenCentral()
     maven { url = 'https://maven.aliyun.com/repository/public' }
@@ -159,10 +160,8 @@ dependencies {
     modImplementation 'gtohjs.dev33:configuration-forge:3.1.1-1.20.1'
     modImplementation 'gtohjs.dev33:ldlib-forge-1.20.1:1.0.52.a'
     modImplementation 'gtohjs.dev33:gtceu-1.20.1-forge-1.20.1:26.11.26'
-    if (dev33ReferenceDir.isPresent()) {
-        compileOnly files(dev33WirelessHost)
-        modCompileOnly 'gtohjs.dev33.reference:gtocore-dev33-compile-reference:26.11.10'
-    }
+    compileOnly files(dev33WirelessHost)
+    modCompileOnly 'gtohjs.dev33.reference:gtocore-dev33-compile-reference:26.11.10'
     // The reference exposes readable declarations. Wireless adapters also
     // link directly to the original Core's production classes.
     modCompileOnly 'gtohjs.dev33:gtocore-forge-1.20.1:26.11.10'
@@ -380,9 +379,6 @@ tasks.named('jar', Jar).configure {
 def dev33SrgJar = tasks.named('reobfJar', Jar).flatMap { it.archiveFile }
 def dev33ProductionJar = layout.buildDirectory.file("production-libs/${mod_id}-${mod_version}.jar")
 def dev33ProductionMappings = layout.projectDirectory.file('compat/dev33-production.tiny')
-def dev33CompileReference = dev33ReferenceDir.map { directory ->
-    file("${directory}/gtocore-dev33-compile-reference-26.11.10.jar")
-}
 def dev33RemapDependencies = fileTree(dev33Mods) {
     include '*.jar'
     exclude dev33CoreJar.name, "${mod_id}-*.jar"
@@ -401,9 +397,6 @@ tasks.register('remapDev33Production', JavaExec) {
 
     File remappedJar = new File(temporaryDir, 'remapped-addon.jar')
     doFirst {
-        if (!dev33CompileReference.isPresent() || !dev33CompileReference.get().isFile()) {
-            throw new GradleException('Set -Pdev33ReferenceDir to the directory containing the dev33 compile reference.')
-        }
         Files.deleteIfExists(remappedJar.toPath())
         setArgs([
             dev33SrgJar.get().asFile.absolutePath,
@@ -411,7 +404,7 @@ tasks.register('remapDev33Production', JavaExec) {
             dev33ProductionMappings.asFile.absolutePath,
             'addon',
             'production',
-            dev33CompileReference.get().absolutePath,
+            dev33CompileReference.absolutePath,
         ] + dev33RemapDependencies.files.sort { it.name }*.absolutePath)
     }
     doLast {

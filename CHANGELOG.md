@@ -1,5 +1,19 @@
 # GTO HJS 更新日志 / Changelog
 
+## 6.0-dev6_fix2-for-gtocore-0.6.0-dev33 - 2026-12-20
+
+### 中文
+
+#### fix
+
+- 修复 GTO 后台配方注册尚未完成时触发的客户端启动崩溃。
+
+### English
+
+#### fix
+
+- Fix a client startup crash that could occur while GTO was still registering recipes in the background.
+
 ## 6.0-dev6_fix1-for-gtocore-0.6.0-dev33 - 2026-12-12
 
 ### 中文

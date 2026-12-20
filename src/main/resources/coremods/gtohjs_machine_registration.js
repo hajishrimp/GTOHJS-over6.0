@@ -1107,6 +1107,7 @@ function initializeCoreMod() {
                         node.desc === '()V') {
                         method.instructions.insertBefore(node,
                             buildCatalogGTRecipes(recipeIndexLocal, 'beginLateGTRegistration', method));
+                        // Dev33 can run commonInit on a client worker past Forge load complete.
                         var validations = new InsnList();
                         validations.add(ASMAPI.buildMethodCall(
                             'com/gtohjs/api/RecipeSourceCatalog',
@@ -1117,6 +1118,12 @@ function initializeCoreMod() {
                         validations.add(ASMAPI.buildMethodCall(
                             'com/gtohjs/api/RecipeSourceCatalog',
                             'validateMaterialFinalized',
+                            '()V',
+                            ASMAPI.MethodType.STATIC
+                        ));
+                        validations.add(ASMAPI.buildMethodCall(
+                            'com/gtohjs/api/RecipeSourceCatalog',
+                            'validateCraftingLoaded',
                             '()V',
                             ASMAPI.MethodType.STATIC
                         ));

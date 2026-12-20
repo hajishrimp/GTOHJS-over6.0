@@ -211,10 +211,6 @@ object RecipeSourceCatalog {
         }
     }
 
-    @JvmStatic
-    @Synchronized
-    fun registeredGTRecipeCount(): Int = allGtDefinitions.size
-
     /** Starts the per-material dynamic recipe family selected by an injected material callback. */
     @JvmStatic
     @Synchronized

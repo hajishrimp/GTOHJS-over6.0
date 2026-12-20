@@ -115,6 +115,7 @@ object GtlPortedMachineText {
         line("gtohjs.machine.ported.$originalKey.intro", ChatFormatting.AQUA),
         line("gtohjs.machine.order_iv.thread_hatch", ChatFormatting.GRAY),
         line("gtohjs.machine.order_iv.upgrade_hatches", ChatFormatting.GRAY),
+        line("gtohjs.machine.order_iv.vacuum_interface", ChatFormatting.GRAY),
         line("gtohjs.machine.order_iv.pattern_order", ChatFormatting.AQUA)
     )
 
@@ -185,6 +186,10 @@ object GtlPortedMachineText {
         put("gtohjs.machine.order_iv.upgrade_hatches", Text(
             "服务接口位支持加速仓和超频仓，各最多 1 个。",
             "Service positions support one Accelerate Hatch and one Overclock Hatch."
+        ))
+        put("gtohjs.machine.order_iv.vacuum_interface", Text(
+            "服务接口位可安装真空接口，真空泵须放在接口的水平相邻位置。",
+            "A Vacuum Interface can occupy a service position. Place the pump next to it on the same level."
         ))
         put("gtohjs.diagnostic.order.unknown_slot", Text("样板槽位无法识别", "Pattern slot could not be identified"))
         put("gtohjs.diagnostic.order.unavailable_type", Text("该配方类型不属于本机", "Recipe type is unavailable on this machine"))

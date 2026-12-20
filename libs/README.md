@@ -24,7 +24,8 @@ The required dev33 filenames are:
 The production remap reference is the matching
 `gtocore-dev33-compile-reference-26.11.10.jar` in the separate local
 `libs/dev33-reference/` directory. It must remain version-matched to the
-runtime GTOCore JAR.
+runtime GTOCore JAR. IDEA's Gradle import and the Gradle wrapper use these
+local directories by default. The properties below override those defaults.
 
 The repository ignores JARs and local dependency directories. A local build
 can use:

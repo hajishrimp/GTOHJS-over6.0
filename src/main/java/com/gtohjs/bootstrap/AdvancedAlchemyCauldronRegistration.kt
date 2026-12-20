@@ -1,6 +1,7 @@
 package com.gtohjs.bootstrap
 
 import com.gregtechceu.gtceu.GTCEu
+import com.gregtechceu.gtceu.api.gui.GuiTextures
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility
 import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure
@@ -9,6 +10,7 @@ import com.gregtechceu.gtceu.api.pattern.Predicates
 import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate
 import com.gregtechceu.gtceu.api.registry.GTRegistries
 import com.gregtechceu.gtceu.common.data.GTBlocks
+import com.gregtechceu.gtceu.common.data.GTSoundEntries
 import com.gtocore.api.machine.part.GTOPartAbility
 import com.gtocore.client.renderer.machine.ArrayMachineRenderer
 import com.gtocore.common.data.GTORecipeTypes
@@ -18,6 +20,9 @@ import com.gtohjs.machine.AdvancedAlchemyCauldronMachine
 import com.gtohjs.machine.HyperdimensionalPatternResources
 import com.gtohjs.util.ModLog
 import com.gtolib.api.recipe.GTORecipeModifiers
+import com.gtolib.api.recipe.RecipeType
+import com.gtolib.utils.register.RecipeTypeRegisterUtils
+import com.lowdragmc.lowdraglib.gui.texture.ProgressTexture.FillDirection.LEFT_TO_RIGHT
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.block.Block
@@ -25,6 +30,7 @@ import net.minecraft.world.level.block.Block
 /** Registers the multiblock reconstructed from the advanced cauldron litematic. */
 object AdvancedAlchemyCauldronRegistration {
     private const val PATTERN_NAME = "advanced_alchemy_cauldron"
+    private const val CYCLE_TYPE_PATH = "advanced_alchemy_cycles"
     private const val EXPECTED_FIREBOXES = 25
     private const val EXPECTED_CASINGS = 31
     private const val EXPECTED_PIPES = 4
@@ -46,6 +52,18 @@ object AdvancedAlchemyCauldronRegistration {
 
     @Volatile
     private var definition: MultiblockMachineDefinition? = null
+
+    lateinit var cycleRecipeType: RecipeType
+        private set
+
+    fun registerCycleRecipeType() {
+        val native = GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES
+        cycleRecipeType = RecipeTypeRegisterUtils.register(CYCLE_TYPE_PATH, "高级炼金循环", native.group).apply {
+            setMaxIOSize(13, 1, 7, 3)
+            setProgressBar(GuiTextures.PROGRESS_BAR_BATH, LEFT_TO_RIGHT)
+            setSound(GTSoundEntries.COOLING)
+        }
+    }
 
     @JvmStatic
     @Synchronized
@@ -77,7 +95,7 @@ object AdvancedAlchemyCauldronRegistration {
                                             "gtohjs.machine.advanced_alchemy_cauldron.chance_outputs"),
                                     Component.translatable(
                                             "gtohjs.machine.advanced_alchemy_cauldron.no_bathing"))
-                            recipeTypes(GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES)
+                            recipeTypes(GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES, cycleRecipeType)
                             recipeModifier(GTORecipeModifiers.PARALLEL)
                             block(GTBlocks.CASING_STEEL_SOLID)
                         }
@@ -137,9 +155,11 @@ object AdvancedAlchemyCauldronRegistration {
 
     private fun validate(candidate: MultiblockMachineDefinition?, buildPattern: Boolean) {
         if (candidate == null || candidate.getRecipeTypes() == null ||
-                candidate.getRecipeTypes().size != 1 ||
-                candidate.getRecipeTypes()[0] !== GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES) {
-            throw IllegalStateException("Unexpected advanced alchemy cauldron recipe type")
+                candidate.getRecipeTypes().size != 2 ||
+                candidate.getRecipeTypes()[0] !== GTORecipeTypes.ALCHEMY_CAULDRON_RECIPES ||
+                candidate.getRecipeTypes()[1] !== cycleRecipeType ||
+                GTRegistries.RECIPE_TYPES.get(GTCEu.id(CYCLE_TYPE_PATH)) !== cycleRecipeType) {
+            throw IllegalStateException("Unexpected advanced alchemy cauldron recipe types")
         }
         validateSymbolCount('A', EXPECTED_FIREBOXES)
         validateSymbolCount('B', EXPECTED_CASINGS)

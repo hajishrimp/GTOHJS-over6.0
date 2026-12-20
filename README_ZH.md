@@ -11,13 +11,15 @@ GTO HJS 是 Minecraft 1.20.1 Forge 版 GregTech Odyssey 0.6.0-dev33 的扩展，
 
 适用的 GTOHJS 配方会遵循 GTO 的自定义配方时间乘数。派生配方根据原配方的实际耗时计算，保留原有加工时长比例。[dev33 配方时长适配（英文）](docs/DEV33_ADAPTATION.md#custom-gto-recipe-duration)
 
-当前源码版本为 `6.0-dev6_fix1-for-gtocore-0.6.0-dev33`，修复普通 AE 元件包初始化，并让新初始化的超级 AE 元件包预装虚拟成分提供机。[中英文更新日志](CHANGELOG.md#60-dev6_fix1-for-gtocore-060-dev33---2026-12-12)
+当前源码版本为 `6.0-dev6_fix2-for-gtocore-0.6.0-dev33`，修复 GTO 后台配方注册尚未完成时触发的客户端启动崩溃。[中英文更新日志](CHANGELOG.md#60-dev6_fix2-for-gtocore-060-dev33---2026-12-20)
 
 电路装配线 b 位的皮卡优机械方块，以及装配线和进阶装配线的脱氧钢机械方块，均可替换为任意类型的 ME 样板总成，包括镜像和催化类型，参见[装配线替换支持记录（英文）](docs/70_assembly_line_pattern_buffer_casings.md)。既有闪存修复见[闪存交互与佩戴绑定记录（英文）](docs/68_network_flash_interactions_and_equipped_binding.md)。既有构建和首次进入新存档的记录不代表后续功能均通过游戏验收；材质、界面、传输速率、提示、成型与加工仍以对应功能文档的验证边界为准。既有内容见[移植与架构记录（英文）](docs/45_dev19_to_056_port_and_architecture.md)和[版本发布报告（英文）](docs/74_dev4_release_report.md)。
 
 铂系精炼矩阵的 EMI 配方分类现显示本地化名称 `铂系精炼`，不再显示原始 `gtceu.platinum_refining` 键。
 
 四台加工机器允许使用催化样板总成以外的输入仓，并在控制器上独立选择配方类型。超维度生化工厂派生提取、反应和培养配方，耗时减半、EU/t 不变，机器标记不消耗；培养配方按净化、无菌、绝对洁净维护等级筛选。构建、部署和待验收项目见[控制器输入与生化配方记录（英文）](docs/49_controller_inputs_and_biochemical_recipes.md)。
+
+四台 IV 加工巨构的 X/Q 仓室位可选装真空接口。把真空泵放在接口的水平相邻位置即可为机器提供真空。[dev33 真空接口支持（英文）](docs/DEV33_ADAPTATION.md#iv-multiblock-vacuum-interfaces)
 
 跨配方机器的共享原生并行读取路径现会限制有效并行数，防止“并行数 × 线程数”超出有符号 64 位整数范围。机器继续使用原生读取接口与工厂。[评审修复与验证记录（英文）](docs/72_dev33_review_and_cross_recipe_budget.md)
 
@@ -53,7 +55,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 ./gradlew clean build remapDev33Production -Pdev33ModsDir=libs/dev33 -Pdev33ReferenceDir=libs/dev33-reference --console=plain
 ```
 
-生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev6_fix1-for-gtocore-0.6.0-dev33.jar`。
+生产版 JAR 输出至 `build/production-libs/gtohjs-6.0-dev6_fix2-for-gtocore-0.6.0-dev33.jar`。
 
 本版将大部分 Mod 源码迁移至 Kotlin。[Kotlin 迁移记录（英文）](docs/review_2026-11-21_round3_kotlin.md)
 
@@ -179,10 +181,11 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 | `gtceu:one_stop_rare_earth_processing` | 物品 6 入/18 出，流体 9 入/3 出 | 一站式稀土处理。 |
 | `gtceu:large_petal_apothecary` | 物品 17 入/1 出，无流体 | Botania 花药台代理。 |
 | `gtceu:fragment_world_collection` | 物品 3 入/12 出，流体 1 入/1 出 | 世界碎片、矿石、流体与特殊资源采集。 |
+| `gtceu:advanced_alchemy_cycles` | 物品 13 入/1 出，流体 7 入/3 出 | 高级炼金锅稳定盖亚魂、合批产出三种英雄流体。 |
 
 ## 配方内容
 
-本版保留的 768 条注册或代理配方如下；后续变更见[中英文变更记录](CHANGELOG.md)与[开发文档索引（英文）](docs/README_ZH_EN.md)。
+本页列出 770 条注册或代理配方。相关资料见[中英文变更记录](CHANGELOG.md)与[开发文档索引（英文）](docs/README_ZH_EN.md)。
 
 | 类别 | 数量 | 内容 |
 | --- | ---: | --- |
@@ -195,6 +198,7 @@ $env:JAVA_HOME = '<JDK 21 路径>'
 | 一站式稀土处理 | 3 | 独居石、氟碳镧铈矿、稀土氧化物分离，`1920 EU/t`。 |
 | ME 输入总成合成 | 2 | 普通总成 `480 EU/t, 300t`；储备总成 `30720 EU/t, 300t`。 |
 | 导入机器合成 | 3 | 大型花药台组装机配方；超维度化工厂和冶炼炉装配线配方，后二者使用 ZPM 电路标签。 |
+| 高级炼金循环 | 2 | 每批产出 4 个盖亚魂，或同时产出三种英雄流体各 2,000 mB。[循环详情（英文）](docs/DEV33_ADAPTATION.md#advanced-alchemy-cauldron-cycles) |
 
 碎片采集省略 GTO 中不存在的三种概率晶体输出；缺失的纯钛钻头映射为 `gtocore:titanium_ti64_drill_head`。大型采集机没有流体仓位置，流体采集在单方块机器中运行。
 

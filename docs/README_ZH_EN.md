@@ -1,5 +1,10 @@
 # GTOHJS Documentation Index
 
+- [Asynchronous client recipe initialization](DEV33_ADAPTATION.md#asynchronous-client-recipe-initialization)
+  records the fix for the startup crash when Forge load completion overlaps
+  GTO's background recipe registration.
+- [Advanced Alchemy Cauldron cycle recipes](DEV33_ADAPTATION.md#advanced-alchemy-cauldron-cycles)
+  records the combined Gaia Spirit and Hero fluid batches for dev33.
 - [Dev33 AE component packs](28_preloaded_ae_component_packs.md#dev33-me-interface-ii-compatibility)
   records the native ME Interface (II) replacements, normal-pack initialization
   retry behavior, and the Virtual Ingredient Provider in the super pack.
@@ -164,6 +169,10 @@ and retained shared hatch limits, read `automatic_radiation_hatch.md`.
 For unrestricted inputs/controller recipe-type selection on the four processing
 machines and the three derived biochemical families with maintenance filtering,
 read `49_controller_inputs_and_biochemical_recipes.md`.
+
+The four IV processing multiblocks accept optional Vacuum Interfaces at their
+existing X/Q service positions. See the
+[dev33 machine list and placement rules](DEV33_ADAPTATION.md#iv-multiblock-vacuum-interfaces).
 
 For the Deep Chemical Distorter structure, dedicated native-derived recipes,
 three-tier voltage/coil reductions and animated GTL attribution, read

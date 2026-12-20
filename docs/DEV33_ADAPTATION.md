@@ -1,5 +1,49 @@
 # GTOHJS dev33 adaptation
 
+## Asynchronous client recipe initialization
+
+The startup repair is identified as `6.0-dev6_fix2-for-gtocore-0.6.0-dev33`.
+
+Dev33 can run `Data.commonInit()` on a client worker while Forge dispatches
+`FMLLoadCompleteEvent`. Recipe checks run on the same thread as registration,
+immediately after the native `RecipeBuilder.finish()` call. The existing
+CoreMod hook verifies the GT recipe tables, material recipes and shaped
+recipe registration state. The Forge event checks machine, block and item
+registration. The server-start check still verifies shaped recipes in the
+live recipe manager.
+
+The Java 21 online clean build and production remap passed. An offline probe
+applied the packaged CoreMod to the pinned dev33 `Data.commonInit()` method,
+checked the three calls after native finish and verified both Forge listener
+entry points in the production JAR. Startup in the reported client is pending.
+
+## Advanced Alchemy Cauldron cycles
+
+Select Advanced Alchemy Cycles (`gtceu:advanced_alchemy_cycles`) on the
+existing `gtocore:advanced_alchemy_cauldron` controller. Its original mode
+remains the default. The new mode provides 13 item and seven fluid input slots,
+with one item and three fluid output slots, using the existing hatches.
+
+| Recipe ID | Per batch | Base timing |
+| --- | --- | --- |
+| `gtohjs:advanced_alchemy_cycles/gaia_spirit_batch` | Four Gaia Cores, four Manipulation Essence, 16 Mana Powder, 16 Pixie Dust and 32,000 mB Gaia Soul Solvent produce four Gaia Spirits. Provide one Gaia Pylon, one Block of Gaia and four existing Gaia Spirits as reusable catalysts. | 800 ticks at 100 mana/t |
+| `gtohjs:advanced_alchemy_cycles/heroic_fluids_batch` | Three Hero's Souls, the original essences and gems, 6,000 mB Well of Wisdom water, 500 mB Flowing Ciphers and five 100 mB liquid element inputs produce 2,000 mB of each of the three Hero fluids. The three original gems serve as reusable catalysts. | 200 ticks at 96 mana/t |
+
+The Gaia batch uses the material totals from four unstable-spirit recipes and
+the 80,000 mana cost of four industrial Mana Infuser operations. Providing
+four existing Gaia Spirits preserves the original cycle's starter requirement.
+The Hero batch uses the combined materials and 19,200 mana cost of the three
+original fluid recipes, including the Apotheosis essences tied to the
+Primordial Reconstructor. Use the original mode for standalone fluid batches
+and Hero Medal assembly, which takes 1,000 mB of each fluid per medal.
+
+The late recipe catalog reads the native definitions and uses their ingredient
+filters, including gem NBT and essence tags. Repeated consumables such as
+Hero's Souls and Well of Wisdom water are combined. The catalog validates the
+registered definitions and applies the native duration setting to the authored
+base times. The existing controller, structure and hatch rules apply to both
+modes.
+
 ## AE Component Packs
 
 The normal pack uses the dev33 ME Interface (II) block and cable part in
@@ -83,10 +127,13 @@ methods, static `CASING` field, and public vacuum-cover signatures.
 The repository root is now the dev33 Gradle project; the former nested
 `GTOHJS-dev33` directory was removed. The root wrapper was run through the
 IDEA terminal with Java 21. The ignored project-local `local.properties` can
-set `dev33ModsDir` and `dev33ReferenceDir`. Precedence
-is Gradle property, environment variable, local property, then `libs/dev33`
-for the mods directory. Configuration fails early with the exact missing
-mod-folder, Core JAR, FastRecipeSearch JAR or LeanObject JAR path.
+set `dev33ModsDir` and `dev33ReferenceDir`. The mods directory defaults to
+`libs/dev33` after Gradle, environment and local property overrides. The
+compile-reference directory defaults to `libs/dev33-reference` after Gradle
+and local property overrides. Both IDEA's Gradle import and command-line
+Gradle resolve the same local reference by default. Configuration reports
+the exact path of a missing dependency. When reopening a migrated checkout,
+link the repository root as its Gradle project.
 
 The isolated port starts from the old GTOHJS `6.0-refactor` commit `291fec1`.
 The production contract is GTOCore and embedded GTOLib `26.11.10`, build
@@ -209,6 +256,38 @@ scrolling mode page for the universal steam factory. The five native fusion
 definitions accept one optional parallel hatch at the existing outer casing
 positions, with their original controllers and heat logic. See the
 [fusion integration record](native_fusion_parallel.md).
+
+## IV multiblock vacuum interfaces
+
+The following machines accept the native GTOCore Vacuum Interface
+(`gtocore:vacuum_interface`) at their existing X/Q service positions.
+
+| Machine | Registry ID |
+| --- | --- |
+| Magnetic Confinement Plasma Machine Tool | `gtocore:plasma_machine_tool` |
+| Hadron Flow Catalytic Refinery Tower | `gtocore:hadron_catalytic_refinery` |
+| Quantum Field Mass Spectrometry Dissociation Array | `gtocore:quantum_mass_spectrum_array` |
+| Superconducting Magnetic Confinement Fusion Assembler | `gtocore:superconducting_fusion_assembler` |
+
+`PatternBufferPlacementMethods.serviceFace()` adds the native interface block
+to the existing shared casing predicate. Installation is optional. Other
+utility blocks keep their existing placement rules. The controller and its
+recipe types use the existing native execution path. For recipes that require
+vacuum, GTOCore checks the tier supplied by an interface in the formed
+structure. Put a powered vacuum pump horizontally adjacent to the interface
+and let it reach the required tier. The shared machine tooltip explains where
+to place the pump.
+
+The Java 21 online clean build and production remap passed through IDEA MCP.
+The production JAR passed CRC verification. Its four registrations use the
+same predicate at X and Q and retain their original patterns. Each pattern
+has eight X and 26 Q positions with room for a horizontally adjacent pump.
+Bytecode inspection confirmed the explicit native block branch and both
+tooltip translations.
+
+In-game formation and processing remain unverified. Let the pump reach the
+required tier before supplying inputs during a client check. A controller
+that has gone idle can require a new input event to start another search.
 
 ## JSON resources
 

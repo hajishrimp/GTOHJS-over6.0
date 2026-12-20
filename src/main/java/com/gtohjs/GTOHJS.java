@@ -66,12 +66,8 @@ public final class GTOHJS {
         event.enqueueWork(FusionParallelSupport::install);
         AdaptiveTowerStructure.validateLoaded();
 
-        RecipeSourceCatalog.validateGTFinalized();
-        RecipeSourceCatalog.validateMaterialFinalized();
-        RecipeSourceCatalog.validateCraftingLoaded();
-        ModLog.info("Load complete; methodModeGTRecipes={}, fragmentWorldMachines=[{}, {}], " +
+        ModLog.info("Load complete; fragmentWorldMachines=[{}, {}], " +
                         "largePetalRecipeType={}, thermalHatch={}, intakeHatch={}",
-                RecipeSourceCatalog.registeredGTRecipeCount(),
                 FragmentWorldCollectionMachineRegistration.singleDefinition(),
                 FragmentWorldCollectionMachineRegistration.largeDefinition(),
                 LargePetalApothecaryRecipeTypeRegistration.definition(),

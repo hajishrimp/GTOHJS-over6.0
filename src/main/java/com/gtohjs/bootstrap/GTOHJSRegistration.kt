@@ -21,6 +21,7 @@ object GTOHJSRegistration {
     @JvmStatic
     fun recipeTypes() {
         if (!RECIPE_TYPES.compareAndSet(false, true)) return
+        AdvancedAlchemyCauldronRegistration.registerCycleRecipeType()
         OneStopRareEarthRecipeTypeRegistration.register()
         HyperdimensionalBiochemicalRecipeTypeRegistration.register()
         LargePetalApothecaryRecipeTypeRegistration.register()
